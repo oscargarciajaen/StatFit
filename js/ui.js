@@ -1,27 +1,16 @@
-import {
-    biceps,
-    piernas,
-    pecho,
-    espalda,
-    hombros,
-    triceps,
-    abdomen,
-    dorsales,
-    trapecio,
-    antebrazo
-} from "./datos.js";
+const datos = await (await fetch("./db.json")).json();
 
 const listaGrupos = [
-    { nombre: "Biceps", lista: biceps },
-    { nombre: "Piernas", lista: piernas },
-    { nombre: "Pecho", lista: pecho },
-    { nombre: "Espalda", lista: espalda },
-    { nombre: "Hombros", lista: hombros },
-    { nombre: "Triceps", lista: triceps },
-    { nombre: "Abdomen", lista: abdomen },
-    { nombre: "Dorsales", lista: dorsales },
-    { nombre: "Trapecio", lista: trapecio },
-    { nombre: "Antebrazo", lista: antebrazo }
+    { nombre: "Biceps", lista: datos.biceps },
+    { nombre: "Piernas", lista: datos.piernas },
+    { nombre: "Pecho", lista: datos.pecho },
+    { nombre: "Espalda", lista: datos.espalda },
+    { nombre: "Hombros", lista: datos.hombros },
+    { nombre: "Triceps", lista: datos.triceps },
+    { nombre: "Abdomen", lista: datos.abdomen },
+    { nombre: "Dorsales", lista: datos.dorsales },
+    { nombre: "Trapecio", lista: datos.trapecio },
+    { nombre: "Antebrazo", lista: datos.antebrazo }
 ];
 
 let listaOriginal = []
