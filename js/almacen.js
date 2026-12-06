@@ -56,3 +56,11 @@ export async function borrar(coleccion, id) {
         throw new Error(`Error ${respuesta.status} al eliminar ${coleccion}/${id}`)
     }
 }
+
+export async function cargarAyuda(ruta) {
+  const respuesta = await fetch(ruta);
+  if (!respuesta.ok) {
+    throw new Error(`Error ${respuesta.status} al cargar ${ruta}`);
+  }
+  return respuesta.text(); 
+}

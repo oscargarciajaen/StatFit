@@ -605,4 +605,50 @@ body {
   text-decoration: underline;
 }
 
+.select-grupo,
+.select-tipo {
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  width: 100%;
+  max-width: 200px;
+  border-radius: 0.4rem;
+  border: none;
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.select-grupo option,
+.select-tipo option {
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+}
+
+.contenedor-filtros {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn-filtrar {
+  padding: 0.6rem 1rem;
+  border-radius: 0.4rem;
+  border: none;
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  font-family: "Inter", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-filtrar:hover {
+  opacity: 0.9;
+}
+
 /*# sourceMappingURL=main.css.map */

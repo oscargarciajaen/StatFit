@@ -283,8 +283,9 @@ function pintarMensaje(datos) {
     lista.appendChild(article)
 }
 
-function mostrarTodos() {
-    obtenerTodos(COLECCION).forEach(pintarMensaje)
+async function mostrarTodos() {
+    const mensajes = await obtenerTodos(COLECCION)
+    mensajes.forEach(pintarMensaje)
 }
 
 function vaciarFormulario() {

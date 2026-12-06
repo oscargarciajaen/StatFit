@@ -9,11 +9,14 @@ import {
 import {
     obtenerTodos,
     crear,
-    borrar, actualizar
+    borrar, 
+    actualizar,
+    cargarAyuda
 } from "./almacen.js";
 
 const COLECCION = "usuarios"
 
+const contenedor = document.querySelector("#texto-ayuda")
 const formulario = document.querySelector("#form-registro")
 const nombre = document.querySelector("#nombre")
 const correo = document.querySelector("#correo")
@@ -23,7 +26,7 @@ const fecha = document.querySelector("#fecha")
 const condiciones = document.querySelector(".formulario__grupo--condiciones input[type='checkbox']")
 const boton = document.querySelector(".formulario__boton")
 
-nombre.addEventListener("blur", (e) => {
+nombre.addEventListener("blur", () => {
     nombre.dataset.tocado = "true"
     const error = validarNombre(nombre)
     if (error !== null) {
@@ -33,7 +36,7 @@ nombre.addEventListener("blur", (e) => {
     }
 })
 
-nombre.addEventListener("input", (e) => {
+nombre.addEventListener("input", () => {
     if (nombre.dataset.tocado === "true") {
         const error = validarNombre(nombre)
         if (error !== null) {
@@ -64,7 +67,7 @@ function limpiarErrorNombre() {
     }
 }
 
-correo.addEventListener("input", (e) => {
+correo.addEventListener("input", () => {
     if (correo.dataset.tocado === "true") {
         const error = validarCorreo(correo)
         if (error !== null){
@@ -75,7 +78,7 @@ correo.addEventListener("input", (e) => {
     }
 })
 
-correo.addEventListener("blur", (e) => {
+correo.addEventListener("blur", () => {
     correo.dataset.tocado = "true"
     const error = validarCorreo(correo)
     if (error !== null){
@@ -104,7 +107,7 @@ function limpiarErrorCorreo() {
     }
 }
 
-password.addEventListener("blur", (e) => {
+password.addEventListener("blur", () => {
     password.dataset.tocado = "true"
     const error = validarContraseña(password)
     if (error !== null){
@@ -114,7 +117,7 @@ password.addEventListener("blur", (e) => {
     }
 })
 
-password.addEventListener("input", (e) => {
+password.addEventListener("input", () => {
     if (password.dataset.tocado === "true") {
         const error = validarContraseña(password)
         if (error !== null){
@@ -145,7 +148,7 @@ function limpiarErrorContraseña() {
     }
 }
 
-cpassword.addEventListener("blur", (e) => {
+cpassword.addEventListener("blur", () => {
     cpassword.dataset.tocado = "true"
     const error = validarContraseñaConfirmacion(cpassword, password)
     if (error !== null){
@@ -155,7 +158,7 @@ cpassword.addEventListener("blur", (e) => {
     }
 })
 
-cpassword.addEventListener("input", (e) => {
+cpassword.addEventListener("input", () => {
     if (cpassword.dataset.tocado === "true") {
         const error = validarContraseñaConfirmacion(cpassword, password)
         if (error !== null){
@@ -186,7 +189,7 @@ function limpiarErrorContraseñaConfirmacion() {
     }
 }
 
-fecha.addEventListener("blur", (e) => {
+fecha.addEventListener("blur", () => {
     fecha.dataset.tocado = "true"
     const error = validarFecha(fecha)
     if (error !== null){
@@ -196,7 +199,7 @@ fecha.addEventListener("blur", (e) => {
     }
 })
 
-fecha.addEventListener("input", (e) => {
+fecha.addEventListener("input", () => {
     if (fecha.dataset.tocado === "true") {
         const error = validarFecha(fecha)
         if (error !== null){
@@ -439,3 +442,31 @@ function vaciarFormulario() {
 }
 
 mostrarUsuarios()
+
+async function mostrarAyuda() {
+  contenedor.hidden = false;
+  contenedor.textContent = 'Cargando ayuda…';
+  btnAyuda.textContent = "Ocultar"
+  try {
+    const texto = await cargarAyuda('ayuda.txt');
+    contenedor.textContent = texto;
+  } catch (error) {
+    contenedor.textContent = 'No se pudo cargar la ayuda.';
+    console.error(error);
+  }
+}
+
+function ocultarAyuda(){
+    contenedor.textContent = ""
+    contenedor.hidden = true
+    btnAyuda.textContent = "Mostrar ayuda"
+}
+
+const btnAyuda = document.querySelector("#boton-ayuda")
+btnAyuda.addEventListener('click', () => {
+    if (btnAyuda.textContent !== "Ocultar"){
+        mostrarAyuda()
+    } else {
+        ocultarAyuda()
+    }
+})

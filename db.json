@@ -151,6 +151,13 @@
       "descripcion": "El curl de muñeca en supinación consiste en apoyar los antebrazos con las palmas hacia arriba y flexionar las muñecas llevando el peso hacia adentro para enfocar los flexores del antebrazo."
     }
   ],
-  "usuarios": [],
+  "usuarios": [
+    {
+      "nombre": "oscar",
+      "correo": "garcia@gmai.com",
+      "fechaNacimiento": "2006-01-01",
+      "id": 1
+    }
+  ],
   "mensajes": []
 }

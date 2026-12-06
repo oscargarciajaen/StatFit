@@ -55,34 +55,9 @@ function limpiarDetalles() {
     }
 }
 
-export function implementarEjercicios(musculo, esFiltrada = false) {
+export function implementarEjercicios(musculo) {
     limpiar();
     listadoOculto.appendChild(ponerX(implementarMusculos));
-
-
-
-    if (!esFiltrada) {
-        listaOriginal = [...musculo];
-    }
-
-
-    const input = document.createElement("input")
-    input.type = "text"
-    input.placeholder = "Escribe un ejercicios aquí"
-
-    let ejerciciosFiltrados = []
-
-    input.addEventListener("blur", (e) => {
-        const musculoSeleccionado = e.target.value
-        if (musculoSeleccionado !== null){
-            ejerciciosFiltrados = listaOriginal.filter(it => it.nombre.includes(musculoSeleccionado) )
-            if (ejerciciosFiltrados.length !== 0){
-                implementarEjercicios(ejerciciosFiltrados, true)
-            }else {
-                mostrarError(grupo)
-            }
-    }
-    });
 
     const grupo = document.createElement("section");
     grupo.className = "mostrarEjercicios__grupo";
@@ -95,7 +70,6 @@ export function implementarEjercicios(musculo, esFiltrada = false) {
         const item = crearLiEjercicio(element)
         ul.appendChild(item);
     });
-        grupo.appendChild(input)
         grupo.appendChild(ul);
         listadoOculto.appendChild(grupo);
 
@@ -129,24 +103,46 @@ export function implementarMusculos() {
     limpiar();
     listadoOculto.appendChild(ponerX(ocultar));
 
-    const inputGrupo = document.createElement("input")
-    inputGrupo.placeholder = "Escribe un grupo aqui"
-    inputGrupo.type = "text"
-
     const input = document.createElement("input")
     input.type = "text"
     input.placeholder = "Escribe un ejercicios aquí"
 
     listadoOculto.appendChild(input)
-    listadoOculto.appendChild(inputGrupo)
     input.addEventListener("blur", (e) => {
         buscarEjercicio(e.target.value)
     })
 
-    inputGrupo.addEventListener("blur", (e) => {
-        const grupo = buscarGrupo(e.target.value)
-        implementarEjercicios(grupo)
+    const contenedorFiltros = document.createElement("div")
+    contenedorFiltros.className = "contenedor-filtros"
+
+    const selectGrupo = document.createElement("select")
+    selectGrupo.className = "select-grupo"
+    listaGrupos.forEach((it) => {
+        const opcion = document.createElement("option")
+        opcion.value = it.nombre
+        opcion.textContent = it.nombre
+        selectGrupo.appendChild(opcion)
     })
+
+    const tipos = ["casa", "calistenia", "gimnasio"]
+    const selectTipo = document.createElement("select")
+    selectTipo.className = "select-tipo"
+    tipos.forEach((tipo) => {
+        const opcion = document.createElement("option")
+        opcion.value = tipo
+        opcion.textContent = tipo
+        selectTipo.appendChild(opcion)
+    })
+
+    const btnFiltrar = document.createElement("button")
+    btnFiltrar.type = "button"
+    btnFiltrar.textContent = "Filtrar"
+    btnFiltrar.className = "btn-filtrar"
+
+    contenedorFiltros.appendChild(selectGrupo)
+    contenedorFiltros.appendChild(selectTipo)
+    contenedorFiltros.appendChild(btnFiltrar)
+    listadoOculto.appendChild(contenedorFiltros)
 
     listaGrupos.forEach((it) => {
         const grupo = document.createElement("div");
@@ -167,15 +163,12 @@ export function implementarMusculos() {
     });
 }
 
-for (let grupo of listaGrupos){
-    console.log(`${grupo.nombre} ${grupo.lista.length}` );
-}
-
 function buscarEjercicio(nombre){
+  const filtro = nombre.toLowerCase()
   const ejercicioEncontrado = []
   listaGrupos.forEach((it) => {
     it.lista.forEach((item) => {
-      if (item.nombre.includes(nombre)){
+      if (item.nombre.toLowerCase().includes(filtro)){
         ejercicioEncontrado.push(item)
       }
     })
