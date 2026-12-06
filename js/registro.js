@@ -269,7 +269,7 @@ function limpiarErrorCondiciones() {
     }
 }
 
-boton.addEventListener("click", (e) => {
+boton.addEventListener("click", async (e) => {
     e.preventDefault()
 
     const errorNombre = validarNombre(nombre)
@@ -303,14 +303,14 @@ boton.addEventListener("click", (e) => {
             fechaNacimiento: fecha.value.trim(),
         }
 
-        crear(COLECCION, nuevoUsuario)
+        await crear(COLECCION, nuevoUsuario)
         vaciarFormulario()
         mostrarUsuarios()
     }
 })
 
-function mostrarUsuarios() {
-    const todos = obtenerTodos(COLECCION)
+async function mostrarUsuarios() {
+    const todos = await obtenerTodos(COLECCION)
     const listaUsuarios = document.querySelector("#lista-usuarios")
     while (listaUsuarios.firstChild) {
         listaUsuarios.removeChild(listaUsuarios.lastChild)
@@ -349,7 +349,7 @@ function mostrarUsuarios() {
             botonActualizar.textContent = "Actualizar"
             boton.style.visibility = "hidden"
             formulario.appendChild(botonActualizar)
-            botonActualizar.addEventListener("click", (e) => {
+            botonActualizar.addEventListener("click", async (e) => {
                 e.preventDefault()
 
                 const errorNombre = validarNombre(nombre)
@@ -383,7 +383,7 @@ function mostrarUsuarios() {
                         fechaNacimiento: fecha.value.trim(),
                     }
 
-                    actualizar(COLECCION, it.id, usuarioActualizado)
+                    await actualizar(COLECCION, it.id, usuarioActualizado)
                     vaciarFormulario()
                     mostrarUsuarios()
                     botonActualizar.style.visibility = "hidden"
@@ -396,9 +396,9 @@ function mostrarUsuarios() {
         borrarButton.className = "mensaje-card__borrar"
         borrarButton.textContent= "Borrar"
 
-        borrarButton.addEventListener("click", () => {
+        borrarButton.addEventListener("click", async () => {
             alert("¿Seguro que quieres borar?")
-            borrar(COLECCION, it.id)
+            await borrar(COLECCION, it.id)
             mostrarUsuarios()
         })
 

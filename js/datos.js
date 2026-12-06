@@ -1,6 +1,12 @@
 const curlBiceps = {
     img: "assets/biceps.jpeg",
-    nombre: "Curl de bíceps",
+    nombre: "Curl de biceps",
+    descripcion: "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados."
+};
+
+const curlAlterno = {
+    img: "assets/biceps.jpeg",
+    nombre: "Curl de biceps",
     descripcion: "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados."
 };
 
@@ -72,13 +78,13 @@ const elevacionesLaterales = {
 
 const extensionTricepsPolea = {
     img: "assets/tricepsPolea.jpg",
-    nombre: "Extensión de tríceps en polea",
+    nombre: "Extension de triceps en polea",
     descripcion: "La extensión de tríceps en polea consiste en mantener los codos pegados a los costados y extender los antebrazos hacia abajo empujando el agarre hasta bloquear el recorrido."
 };
 
 const pressFrances = {
     img: "assets/pressFrances.jpeg",
-    nombre: "Press francés",
+    nombre: "Press frances",
     descripcion: "El press francés consiste en tumbarte boca arriba y flexionar los codos para llevar el peso hacia la frente o detrás de la cabeza, extendiendo luego los brazos para trabajar el tríceps."
 };
 
@@ -90,7 +96,7 @@ const crunchAbdominal = {
 
 const jalonAlPecho = {
     img: "assets/jalonAlPecho.jpeg",
-    nombre: "Jalón al pecho",
+    nombre: "Jalon al pecho",
     descripcion: "El jalón al pecho consiste en tirar de la barra de la polea hacia la parte superior del pecho llevando los codos hacia abajo y atrás, manteniendo el torso ligeramente inclinado y el pecho alto."
 };
 
@@ -114,20 +120,21 @@ const encogimientosConBarra = {
 
 const curlMunecaPronacion = {
     img: "assets/curlMuñeca.jpg",
-    nombre: "Curl de muñeca en pronación",
+    nombre: "Curl de muñeca en pronacion",
     descripcion: "El curl de muñeca en pronación consiste en apoyar los antebrazos sobre un banco con las palmas hacia abajo y extender las muñecas hacia arriba para trabajar los extensores del antebrazo."
 };
 
 const curlMunecaSupinacion = {
     img: "assets/curlMunecaSupino.jpg",
-    nombre: "Curl de muñeca en supinación",
+    nombre: "Curl de muñeca en supinacion",
     descripcion: "El curl de muñeca en supinación consiste en apoyar los antebrazos con las palmas hacia arriba y flexionar las muñecas llevando el peso hacia adentro para enfocar los flexores del antebrazo."
 };
 
 export const biceps = [
     curlBiceps,
     curlMartillo,
-    curlPredicador
+    curlPredicador,
+    curlAlterno
 ];
 
 export const piernas = [

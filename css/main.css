@@ -110,11 +110,19 @@ body {
   height: 16%;
   width: 16%;
 }
+.cabecera .cabecera__imgInicioSesion {
+  margin-right: 2rem;
+  margin-top: 0.25rem;
+  align-items: center;
+  height: 80%;
+  width: 10%;
+}
 
 .cabecera__navegador {
   display: flex;
   justify-content: left;
-  width: 40%;
+  width: 50%;
+  height: 100%;
 }
 .cabecera__imgInicioSesion {
   width: 15%;
@@ -125,14 +133,15 @@ body {
 .navegador__cabeceraUl {
   align-items: center;
   justify-content: left;
-  padding: 2rem;
   display: flex;
+  width: 100%;
+  height: 100%;
 }
 
 .cabeceraUl__cabeceraLi {
   list-style: none;
   color: var(--color-surface);
-  width: 33%;
+  width: 50%;
   margin-right: 2rem;
   margin-left: 2rem;
 }
@@ -175,6 +184,12 @@ body {
   font-weight: 500;
 }
 
+.caloriasDiarias__sectionP {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 85%;
+}
 .caloriasDiarias__progressBar {
   -webkit-appearance: none;
   -moz-appearance: none;
@@ -234,7 +249,7 @@ body {
   background-color: var(--color-primary);
   padding: 1rem;
   border-radius: 0.5rem;
-  height: 45%;
+  height: 50%;
   width: 45%;
   font-family: "Inter", sans-serif;
   font-size: 1.2rem;
@@ -244,7 +259,7 @@ body {
   background-color: var(--color-surface);
   padding: 1rem;
   border-radius: 0.5rem;
-  height: 45%;
+  height: 50%;
   width: 45%;
   justify-content: center;
   font-family: "Inter", sans-serif;
@@ -283,9 +298,10 @@ body {
 
 .sectionCrearRutina__rutinas {
   display: flex;
+  align-items: center;
   justify-content: space-around;
   width: 90%;
-  height: 80%;
+  height: 70%;
 }
 
 .contenedorRutina__rutina {

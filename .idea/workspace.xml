@@ -6,6 +6,20 @@
   <component name="ChangeListManager">
     <list default="true" id="9ed0da11-06d0-40db-8f22-97ba42266567" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/css/main.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/css/main.css.map" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/datos.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/datos.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/ui.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/ui.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/node_modules/.package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/node_modules/.package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/registro.html" beforeDir="false" afterPath="$PROJECT_DIR$/registro.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scss/components/_header.scss" beforeDir="false" afterPath="$PROJECT_DIR$/scss/components/_header.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scss/components/_inicio.scss" beforeDir="false" afterPath="$PROJECT_DIR$/scss/components/_inicio.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scss/components/_nav.scss" beforeDir="false" afterPath="$PROJECT_DIR$/scss/components/_nav.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scss/components/_rutinas.scss" beforeDir="false" afterPath="$PROJECT_DIR$/scss/components/_rutinas.scss" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scss/components/_sectionInicio.scss" beforeDir="false" afterPath="$PROJECT_DIR$/scss/components/_sectionInicio.scss" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,61 +46,64 @@
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0000000016548727" />
-      <entry key="S2" value="1.0332396979185208" />
-      <entry key="S5" value="2.013753281727748" />
-      <entry key="S10" value="4.253803459892284" />
-      <entry key="S30" value="15.444063193359032" />
-      <entry key="S60" value="38.33851781833219" />
-      <entry key="M2" value="72.97961963453628" />
-      <entry key="M5" value="123.22528501110968" />
-      <entry key="M10" value="160.02326413103512" />
-      <entry key="M15" value="183.43302578424297" />
-      <entry key="M30" value="243.6270696379632" />
-      <entry key="H1" value="358.63217777338167" />
-      <entry key="H2" value="528.7456869146325" />
-      <entry key="H4" value="791.1170272063689" />
-      <entry key="D1" value="2683.6753327907295" />
-      <entry key="W1" value="4203.806806843903" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.000000119926851" />
+      <entry key="H1" value="1.0083681961280266" />
+      <entry key="H2" value="3.661251017759787" />
+      <entry key="H4" value="58.730117840326265" />
+      <entry key="D1" value="1762.1593152480768" />
+      <entry key="W1" value="4027.191299960873" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="1.8879289534518845E-199" />
-      <entry key="S5" value="4.1009985466997415E-80" />
-      <entry key="S10" value="2.742293191888196E-40" />
-      <entry key="S30" value="1.0205573105735353E-13" />
-      <entry key="S60" value="4.511833752520752E-7" />
-      <entry key="M2" value="9.496600955121786E-4" />
-      <entry key="M5" value="0.10021617850278464" />
-      <entry key="M10" value="0.9665484293911508" />
-      <entry key="M15" value="3.351299259253778" />
-      <entry key="M30" value="16.303253366003535" />
-      <entry key="H1" value="42.258068385887015" />
-      <entry key="H2" value="73.19867622899838" />
-      <entry key="H4" value="107.93749160850152" />
-      <entry key="D1" value="338.5897412046943" />
-      <entry key="W1" value="558.9333278041021" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="1.6964362056205965E-262" />
+      <entry key="M2" value="2.589550441810571E-131" />
+      <entry key="M5" value="1.3387011805199673E-52" />
+      <entry key="M10" value="2.4641503476113698E-26" />
+      <entry key="M15" value="1.6129722300159947E-17" />
+      <entry key="M30" value="1.820255261095463E-8" />
+      <entry key="H1" value="0.0011879703959739453" />
+      <entry key="H2" value="0.3916573365208762" />
+      <entry key="H4" value="8.161744797046374" />
+      <entry key="D1" value="225.01314385526973" />
+      <entry key="W1" value="538.7456399652527" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.16724094434826398" />
-      <entry key="MS500" value="0.6993080430106265" />
-      <entry key="S2" value="0.9476384234328562" />
-      <entry key="S5" value="1.9778143400442438" />
-      <entry key="S10" value="4.234792955138186" />
-      <entry key="S30" value="15.436058441162105" />
-      <entry key="S60" value="38.33253607033932" />
-      <entry key="M2" value="72.97592383268254" />
-      <entry key="M5" value="123.32224991734286" />
-      <entry key="M10" value="160.98482229815545" />
-      <entry key="M15" value="186.77448696317288" />
-      <entry key="M30" value="259.9079544000318" />
-      <entry key="H1" value="400.8616996112397" />
-      <entry key="H2" value="601.9194157170285" />
-      <entry key="H4" value="899.0350187907059" />
-      <entry key="D1" value="3022.2518861435206" />
-      <entry key="W1" value="4762.7368407982985" />
+      <entry key="MS100" value="6.09536400830865E-4" />
+      <entry key="MS500" value="0.22750970602022477" />
+      <entry key="S2" value="0.6906372240719284" />
+      <entry key="S5" value="0.8623826151052026" />
+      <entry key="S10" value="0.9286455809969715" />
+      <entry key="S30" value="0.9756259249753851" />
+      <entry key="S60" value="0.9877377814862531" />
+      <entry key="M2" value="0.9938499793662287" />
+      <entry key="M5" value="0.997535438069174" />
+      <entry key="M10" value="0.9987669588393351" />
+      <entry key="M15" value="0.9991778035346339" />
+      <entry key="M30" value="0.9995889553375359" />
+      <entry key="H1" value="1.0093497125594724" />
+      <entry key="H2" value="4.052665773424795" />
+      <entry key="H4" value="66.89029503916173" />
+      <entry key="D1" value="1987.1637030131046" />
+      <entry key="W1" value="4565.933771801803" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 4,
@@ -97,27 +114,27 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "DefaultHtmlFileTemplate": "HTML File",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
-    "javascript.preferred.runtime.type.id": "node",
-    "last_opened_file_path": "/home/mago_pop/2Daw/Cliente/Tema2/19-LocalStorage",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.jshint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.jshint": "",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "ts.external.directory.path": "/snap/webstorm/721/plugins/javascript-plugin/jsLanguageServicesImpl/external"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;DefaultHtmlFileTemplate&quot;: &quot;HTML File&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/home/mago_pop/2Daw/Diseño/StatFit&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;ts.external.directory.path&quot;: &quot;/snap/webstorm/721/plugins/javascript-plugin/jsLanguageServicesImpl/external&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$/js" />
@@ -174,6 +191,9 @@
       <workItem from="1795598496787" duration="8515000" />
       <workItem from="1795627031821" duration="9255000" />
       <workItem from="1795678705141" duration="1215000" />
+      <workItem from="1796036701513" duration="6442000" />
+      <workItem from="1796215270488" duration="1336000" />
+      <workItem from="1796501896602" duration="1137000" />
     </task>
     <servers />
   </component>

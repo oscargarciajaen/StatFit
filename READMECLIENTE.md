@@ -81,3 +81,26 @@ Ordenadas de más a menos prioridad, según dependencias y aporte a la app.
 
 - Entender que solicitaba exactamente la práctica.
 - Aprender el uso del localStorage.
+
+
+## Puesta en marcha
+
+Necesitas tener instalado [Node.js](https://nodejs.org). El proyecto usa **json-server** como API falsa, así que hacen falta dos procesos a la vez, cada uno en su terminal.
+
+1. **Instalar las dependencias** (solo la primera vez), desde la carpeta del proyecto:
+
+   ```bash
+   npm install
+   ```
+
+2. **Terminal 1: arrancar la API falsa.** Déjala abierta mientras uses la web:
+
+   ```bash
+   npm run api
+   ```
+
+   La API queda disponible en `http://localhost:3000`. Por ejemplo, `http://localhost:3000/biceps` devuelve los ejercicios de bíceps. Los datos se leen y se guardan en el fichero `db.json`.
+
+3. **Terminal 2 (o desde el editor): abrir la web.** Sirve la carpeta del proyecto con un servidor local, por ejemplo abriendo `ejercicios.html` con Live Server o con el servidor integrado de WebStorm.
+
+Si paras `npm run api`, la web seguirá abriéndose, pero mostrará un mensaje de error al cargar, guardar o borrar datos.

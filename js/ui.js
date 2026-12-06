@@ -12,17 +12,19 @@ import {
 } from "./datos.js";
 
 const listaGrupos = [
-    { nombre: "Bíceps", lista: biceps },
+    { nombre: "Biceps", lista: biceps },
     { nombre: "Piernas", lista: piernas },
     { nombre: "Pecho", lista: pecho },
     { nombre: "Espalda", lista: espalda },
     { nombre: "Hombros", lista: hombros },
-    { nombre: "Tríceps", lista: triceps },
+    { nombre: "Triceps", lista: triceps },
     { nombre: "Abdomen", lista: abdomen },
     { nombre: "Dorsales", lista: dorsales },
     { nombre: "Trapecio", lista: trapecio },
     { nombre: "Antebrazo", lista: antebrazo }
 ];
+
+let listaOriginal = []
 
 export const listadoOculto = document.querySelector('.rutina__mostrarEjercicios');
 const detalles = document.querySelector('.detalleEjercicio');
@@ -64,12 +66,16 @@ function limpiarDetalles() {
     }
 }
 
-export function implementarEjercicios(musculo) {
+export function implementarEjercicios(musculo, esFiltrada = false) {
     limpiar();
     listadoOculto.appendChild(ponerX(implementarMusculos));
-    
-    const li = document.createElement("li")
-    li.className = "mostrarEjercicios__item"
+
+
+
+    if (!esFiltrada) {
+        listaOriginal = [...musculo];
+    }
+
 
     const input = document.createElement("input")
     input.type = "text"
@@ -77,19 +83,15 @@ export function implementarEjercicios(musculo) {
 
     let ejerciciosFiltrados = []
 
-    if (musculo.length === 0){
-        const error = document.createElement("p")
-        error.style.color = "red"
-        error.textContent = "No hay coincidencias"
-        listadoOculto.appendChild(error)
-    }
-
     input.addEventListener("blur", (e) => {
         const musculoSeleccionado = e.target.value
         if (musculoSeleccionado !== null){
-            ejerciciosFiltrados = musculo.filter(it => it.nombre === musculoSeleccionado)
-            if (ejerciciosFiltrados.length !== 0)
-                implementarEjercicios(ejerciciosFiltrados)
+            ejerciciosFiltrados = listaOriginal.filter(it => it.nombre.includes(musculoSeleccionado) )
+            if (ejerciciosFiltrados.length !== 0){
+                implementarEjercicios(ejerciciosFiltrados, true)
+            }else {
+                mostrarError(grupo)
+            }
     }
     });
 
@@ -99,35 +101,17 @@ export function implementarEjercicios(musculo) {
     const ul = document.createElement("ul");
     ul.className = "mostrarEjercicios__lista";
 
-    if (ejerciciosFiltrados.length === 0){
-        musculo.forEach(it => {ejerciciosFiltrados.push(it)})
-    }
-
-    if (musculo !== undefined){
+    if (musculo.length !== 0){
         musculo.forEach(element => {
-        const item = document.createElement("li");
-        item.className = "mostrarEjercicios__item";
-
-        const nombre = document.createElement("span");
-        nombre.className = "mostrarEjercicios__nombre";
-        nombre.textContent = element.nombre;
-
-        const descripcion = document.createElement("p");
-        descripcion.className = "mostrarEjercicios__descripcion";
-        descripcion.textContent = element.descripcion;
-
-        item.addEventListener("click", () => {
-            construirDetalles(element);
-            mostrarDetalles();
-        });
-
-        item.append(nombre, descripcion);
+        const item = crearLiEjercicio(element)
         ul.appendChild(item);
     });
+        grupo.appendChild(input)
+        grupo.appendChild(ul);
+        listadoOculto.appendChild(grupo);
 
-    grupo.appendChild(input)
-    grupo.appendChild(ul);
-    listadoOculto.appendChild(grupo);
+    } else {
+        mostrarError(grupo)
     }
     
 }
@@ -156,13 +140,23 @@ export function implementarMusculos() {
     limpiar();
     listadoOculto.appendChild(ponerX(ocultar));
 
+    const inputGrupo = document.createElement("input")
+    inputGrupo.placeholder = "Escribe un grupo aqui"
+    inputGrupo.type = "text"
+
     const input = document.createElement("input")
     input.type = "text"
     input.placeholder = "Escribe un ejercicios aquí"
 
     listadoOculto.appendChild(input)
+    listadoOculto.appendChild(inputGrupo)
     input.addEventListener("blur", (e) => {
         buscarEjercicio(e.target.value)
+    })
+
+    inputGrupo.addEventListener("blur", (e) => {
+        const grupo = buscarGrupo(e.target.value)
+        implementarEjercicios(grupo)
     })
 
     listaGrupos.forEach((it) => {
@@ -198,4 +192,49 @@ function buscarEjercicio(nombre){
     })
   })
   implementarEjercicios(ejercicioEncontrado)
+}
+
+function buscarGrupo(nombre){
+    let grupoFiltrado = listaGrupos.find((item) => item.nombre.toLowerCase() === nombre.toLowerCase())
+    if (grupoFiltrado !== undefined){
+        return grupoFiltrado.lista
+    } else 
+        grupoFiltrado = []
+        return grupoFiltrado
+}
+
+function mostrarError(seccion){
+    const errorExiste = seccion.querySelector(".error")
+    if (errorExiste === null){
+        const error = document.createElement("p")
+        error.className="error"
+        error.style.color = "red"
+        error.textContent = "No hay coincidencias"
+        seccion.insertBefore(error, seccion.children[1] || null)
+
+        listadoOculto.appendChild(seccion)
+    }else {
+        errorExiste.textContent="No hay coincidencias"
+    }
+}
+
+function crearLiEjercicio(element){
+    const item = document.createElement("li");
+        item.className = "mostrarEjercicios__item";
+
+        const nombre = document.createElement("span");
+        nombre.className = "mostrarEjercicios__nombre";
+        nombre.textContent = element.nombre;
+
+        const descripcion = document.createElement("p");
+        descripcion.className = "mostrarEjercicios__descripcion";
+        descripcion.textContent = element.descripcion;
+
+        item.addEventListener("click", () => {
+            construirDetalles(element);
+            mostrarDetalles();
+        }); 
+
+        item.append(nombre, descripcion);
+        return item
 }

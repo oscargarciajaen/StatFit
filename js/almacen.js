@@ -1,33 +1,58 @@
-export function obtenerTodos(coleccion) {
-    return JSON.parse(localStorage.getItem(coleccion)) ?? []
+const URL_API = 'http://localhost:3000'
+
+export async function obtenerTodos(coleccion) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}`)
+    if (!respuesta.ok){
+        throw new Error(`Error ${respuesta.status} al leer la ${coleccion}`); 
+    }
+    return respuesta.json()
 }
 
-export function obtenerPorId(coleccion, id) {
-    return obtenerTodos(coleccion).find((item) => item.id === id)
+export async function obtenerPorId(coleccion, id) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`)
+    if (respuesta.status === 404){
+        return undefined
+    }
+    if (!respuesta.ok){
+        throw new Error(`Error ${respuesta.status} al leer la ${coleccion}/${id}`); 
+    }
+    return respuesta.json()
 }
 
-export function crear(coleccion, dato) {
-    const datos = obtenerTodos(coleccion)
+export async function crear(coleccion, dato) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}`,{
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dato),
+    })
 
-    let id
-    do {
-        id = Math.floor(Math.random() * 100000) + 1
-    } while (datos.some((item) => item.id === id))
+    if (!respuesta.ok){
+        throw new Error(`Error ${respuesta.status} al escribir en ${coleccion}`)
+    }
 
-    dato.id = id
-    datos.push(dato)
-    localStorage.setItem(coleccion, JSON.stringify(datos))
-    return dato
+    return respuesta.json()
 }
 
-export function actualizar(coleccion, id, dato) {
-    const datos = obtenerTodos(coleccion).map((item) =>
-        item.id === id ? { ...item, ...dato, id } : item
-    )
-    localStorage.setItem(coleccion, JSON.stringify(datos))
+export async function actualizar(coleccion, id, dato) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+        method: "PATCH",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(dato)
+    })
+
+    if (!respuesta.ok){
+        throw new Error (`Error ${respuesta.status} al actualizar ${coleccion}/${id}`)
+    }
+
+    return respuesta.json()
 }
 
-export function borrar(coleccion, id) {
-    const nuevoArray = obtenerTodos(coleccion).filter((item) => item.id !== id)
-    localStorage.setItem(coleccion, JSON.stringify(nuevoArray))
+export async function borrar(coleccion, id) {
+    const respuesta = await fetch(`${URL_API}/${coleccion}/${id}`, {
+        method: "DELETE"
+    })
+
+    if (!respuesta.ok){
+        throw new Error(`Error ${respuesta.status} al eliminar ${coleccion}/${id}`)
+    }
 }
