@@ -1,16 +1,16 @@
-const datos = await (await fetch("./db.json")).json();
+import { obtenerTodos } from "./almacen.js";
 
 const listaGrupos = [
-    { nombre: "Biceps", lista: datos.biceps },
-    { nombre: "Piernas", lista: datos.piernas },
-    { nombre: "Pecho", lista: datos.pecho },
-    { nombre: "Espalda", lista: datos.espalda },
-    { nombre: "Hombros", lista: datos.hombros },
-    { nombre: "Triceps", lista: datos.triceps },
-    { nombre: "Abdomen", lista: datos.abdomen },
-    { nombre: "Dorsales", lista: datos.dorsales },
-    { nombre: "Trapecio", lista: datos.trapecio },
-    { nombre: "Antebrazo", lista: datos.antebrazo }
+    "Biceps",
+    "Piernas",
+    "Pecho",
+    "Espalda",
+    "Hombros",
+    "Triceps",
+    "Abdomen",
+    "Dorsales",
+    "Trapecio",
+    "Antebrazo"
 ];
 
 let listaOriginal = []
@@ -55,28 +55,32 @@ function limpiarDetalles() {
     }
 }
 
-export function implementarEjercicios(musculo) {
+export async function implementarEjercicios(grupoNombre) {
     limpiar();
     listadoOculto.appendChild(ponerX(implementarMusculos));
 
-    const grupo = document.createElement("section");
-    grupo.className = "mostrarEjercicios__grupo";
+    const params = new URLSearchParams();
+    if (grupoNombre) {
+        params.set('grupo', grupoNombre);
+    }
+
+    const ejercicios = await obtenerTodos('ejercicios', params);
 
     const ul = document.createElement("ul");
     ul.className = "mostrarEjercicios__lista";
 
-    if (musculo.length !== 0){
-        musculo.forEach(element => {
-        const item = crearLiEjercicio(element)
-        ul.appendChild(item);
-    });
-        grupo.appendChild(ul);
-        listadoOculto.appendChild(grupo);
-
+    if (ejercicios.length !== 0){
+        ejercicios.forEach(element => {
+            const item = crearLiEjercicio(element)
+            ul.appendChild(item);
+        });
+        listadoOculto.appendChild(ul);
     } else {
-        mostrarError(grupo)
+        const grupo = document.createElement("section");
+        grupo.className = "mostrarEjercicios__grupo";
+        mostrarError(grupo);
+        listadoOculto.appendChild(grupo);
     }
-    
 }
 
 function construirDetalles(e) {
@@ -103,30 +107,35 @@ export function implementarMusculos() {
     limpiar();
     listadoOculto.appendChild(ponerX(ocultar));
 
-    const input = document.createElement("input")
-    input.type = "text"
-    input.placeholder = "Escribe un ejercicios aquí"
-
-    listadoOculto.appendChild(input)
-    input.addEventListener("blur", (e) => {
-        buscarEjercicio(e.target.value)
-    })
-
     const contenedorFiltros = document.createElement("div")
     contenedorFiltros.className = "contenedor-filtros"
 
     const selectGrupo = document.createElement("select")
     selectGrupo.className = "select-grupo"
+    const opcionGrupo = document.createElement("option")
+    opcionGrupo.value = ""
+    opcionGrupo.textContent = "Seleccionar grupo..."
+    opcionGrupo.disabled = true
+    opcionGrupo.selected = true
+    opcionGrupo.hidden = true
+    selectGrupo.appendChild(opcionGrupo)
     listaGrupos.forEach((it) => {
         const opcion = document.createElement("option")
-        opcion.value = it.nombre
-        opcion.textContent = it.nombre
+        opcion.value = it
+        opcion.textContent = it
         selectGrupo.appendChild(opcion)
     })
 
     const tipos = ["casa", "calistenia", "gimnasio"]
     const selectTipo = document.createElement("select")
     selectTipo.className = "select-tipo"
+    const opcionTipo = document.createElement("option")
+    opcionTipo.value = ""
+    opcionTipo.textContent = "Seleccionar tipo..."
+    opcionTipo.disabled = true
+    opcionTipo.selected = true
+    opcionTipo.hidden = true
+    selectTipo.appendChild(opcionTipo)
     tipos.forEach((tipo) => {
         const opcion = document.createElement("option")
         opcion.value = tipo
@@ -134,13 +143,63 @@ export function implementarMusculos() {
         selectTipo.appendChild(opcion)
     })
 
+    const dificultades = ["asc", "desc"]
+    const selectOrden = document.createElement("select")
+    selectOrden.className = "select-orden"
+    const opcionOrden = document.createElement("option")
+    opcionOrden.value = ""
+    opcionOrden.textContent = "Seleccionar orden..."
+    opcionOrden.disabled = true
+    opcionOrden.selected = true
+    opcionOrden.hidden = true
+    selectOrden.appendChild(opcionOrden)
+    dificultades.forEach((ord) => {
+        const opcion = document.createElement("option")
+        opcion.value = ord
+        opcion.textContent = ord === "asc" ? "Dificultad menor a mayor" : "Dificultad mayor a menor"
+        selectOrden.appendChild(opcion)
+    })
+
     const btnFiltrar = document.createElement("button")
     btnFiltrar.type = "button"
     btnFiltrar.textContent = "Filtrar"
     btnFiltrar.className = "btn-filtrar"
+    btnFiltrar.addEventListener("click", async () => {
+        const params = new URLSearchParams()
+        const grupo = selectGrupo.value
+        const tipo = selectTipo.value
+        const orden = selectOrden.value
+        if (grupo !== "") params.set('grupo', grupo)
+        if (tipo !== "") params.set('tipo', tipo)
+        if (orden !== "") {
+            params.set('_sort', 'dificultad')
+            params.set('_order', orden)
+        }
+
+        const ejercicios = await obtenerTodos('ejercicios', params)
+        limpiar()
+        listadoOculto.appendChild(ponerX(implementarMusculos))
+
+        const ul = document.createElement("ul")
+        ul.className = "mostrarEjercicios__lista"
+
+        if (ejercicios.length !== 0) {
+            ejercicios.forEach(element => {
+                const item = crearLiEjercicio(element)
+                ul.appendChild(item)
+            })
+            listadoOculto.appendChild(ul)
+        } else {
+            const grupoSec = document.createElement("section")
+            grupoSec.className = "mostrarEjercicios__grupo"
+            mostrarError(grupoSec)
+            listadoOculto.appendChild(grupoSec)
+        }
+    })
 
     contenedorFiltros.appendChild(selectGrupo)
     contenedorFiltros.appendChild(selectTipo)
+    contenedorFiltros.appendChild(selectOrden)
     contenedorFiltros.appendChild(btnFiltrar)
     listadoOculto.appendChild(contenedorFiltros)
 
@@ -150,39 +209,16 @@ export function implementarMusculos() {
 
         const btnMusculo = document.createElement("button");
         btnMusculo.type = "button";
-        btnMusculo.textContent = it.nombre;
+        btnMusculo.textContent = it;
         btnMusculo.className = "mostrarEjercicios__musculo";
 
         btnMusculo.addEventListener("click", () => {
-            implementarEjercicios(it.lista);
-            mostrar();
+            implementarEjercicios(it);
         });
 
         grupo.appendChild(btnMusculo);
         listadoOculto.appendChild(grupo);
     });
-}
-
-function buscarEjercicio(nombre){
-  const filtro = nombre.toLowerCase()
-  const ejercicioEncontrado = []
-  listaGrupos.forEach((it) => {
-    it.lista.forEach((item) => {
-      if (item.nombre.toLowerCase().includes(filtro)){
-        ejercicioEncontrado.push(item)
-      }
-    })
-  })
-  implementarEjercicios(ejercicioEncontrado)
-}
-
-function buscarGrupo(nombre){
-    let grupoFiltrado = listaGrupos.find((item) => item.nombre.toLowerCase() === nombre.toLowerCase())
-    if (grupoFiltrado !== undefined){
-        return grupoFiltrado.lista
-    } else 
-        grupoFiltrado = []
-        return grupoFiltrado
 }
 
 function mostrarError(seccion){

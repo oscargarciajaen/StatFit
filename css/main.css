@@ -606,7 +606,8 @@ body {
 }
 
 .select-grupo,
-.select-tipo {
+.select-tipo,
+.select-orden {
   margin-top: 0.5rem;
   padding: 0.6rem 0.9rem;
   width: 100%;
@@ -621,7 +622,8 @@ body {
 }
 
 .select-grupo option,
-.select-tipo option {
+.select-tipo option,
+.select-dificultad option {
   background-color: var(--color-on-surface);
   color: var(--color-primary);
 }

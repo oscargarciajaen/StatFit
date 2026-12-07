@@ -4,25 +4,29 @@
       "id": 1,
       "img": "assets/biceps.jpeg",
       "nombre": "Curl de biceps",
-      "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados."
+      "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
+      "dificultad": 1
     },
     {
       "id": 2,
       "img": "assets/martillo.jpg",
       "nombre": "Curl martillo",
-      "descripcion": "El curl martillo es un ejercicio de brazos que consiste en flexionar los codos sosteniendo mancuernas con las palmas enfrentadas entre sí (agarre neutro) durante todo el recorrido."
+      "descripcion": "El curl martillo es un ejercicio de brazos que consiste en flexionar los codos sosteniendo mancuernas con las palmas enfrentadas entre sí (agarre neutro) durante todo el recorrido.",
+      "dificultad": 2
     },
     {
       "id": 3,
       "img": "assets/curlPredicador.jpg",
       "nombre": "Curl predicador",
-      "descripcion": "El curl predicador (también llamado curl en banco Scott) es un ejercicio de aislamiento diseñado para trabajar el bíceps braquial. Al apoyar la parte posterior de los brazos sobre una almohadilla inclinada, se bloquea el movimiento de los hombros y se evita el balanceo del torso."
+      "descripcion": "El curl predicador (también llamado curl en banco Scott) es un ejercicio de aislamiento diseñado para trabajar el bíceps braquial. Al apoyar la parte posterior de los brazos sobre una almohadilla inclinada, se bloquea el movimiento de los hombros y se evita el balanceo del torso.",
+      "dificultad": 3
     },
     {
       "id": 4,
       "img": "assets/biceps.jpeg",
       "nombre": "Curl de biceps",
-      "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados."
+      "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
+      "dificultad": 1
     }
   ],
   "piernas": [
@@ -30,13 +34,15 @@
       "id": 1,
       "img": "assets/sentadilla.jpeg",
       "nombre": "Sentadilla",
-      "descripcion": "La sentadilla consiste en flexionar caderas y rodillas bajando los glúteos hacia atrás y abajo con la espalda neutra, para luego empujar el suelo y volver a subir."
+      "descripcion": "La sentadilla consiste en flexionar caderas y rodillas bajando los glúteos hacia atrás y abajo con la espalda neutra, para luego empujar el suelo y volver a subir.",
+      "dificultad": 2
     },
     {
       "id": 2,
       "img": "assets/zancada.jpeg",
       "nombre": "Zancadas",
-      "descripcion": "Las zancadas (lunges) son un ejercicio clave de fuerza para trabajar piernas y glúteos de forma unilateral. Al entrenar cada pierna por separado, ganas equilibrio y corriges descompensaciones musculares."
+      "descripcion": "Las zancadas (lunges) son un ejercicio clave de fuerza para trabajar piernas y glúteos de forma unilateral. Al entrenar cada pierna por separado, ganas equilibrio y corriges descompensaciones musculares.",
+      "dificultad": 3
     }
   ],
   "pecho": [
@@ -44,13 +50,15 @@
       "id": 1,
       "img": "assets/flexiones.avif",
       "nombre": "Flexiones",
-      "descripcion": "Las flexiones consisten en bajar el pecho hacia el suelo flexionando los codos mientras mantienes el cuerpo en línea recta, y empujar hasta extender los brazos."
+      "descripcion": "Las flexiones consisten en bajar el pecho hacia el suelo flexionando los codos mientras mantienes el cuerpo en línea recta, y empujar hasta extender los brazos.",
+      "dificultad": 1
     },
     {
       "id": 2,
       "img": "assets/pressPlano.jpg",
       "nombre": "Press Plano",
-      "descripcion": "El press de banca plano es un ejercicio básico de fuerza en el que te tumbas boca arriba sobre un banco horizontal para empujar un peso (barra o mancuernas) desde el pecho hacia arriba. Su objetivo principal es desarrollar el pectoral mayor, trabajando de forma secundaria los hombros anteriores y los tríceps."
+      "descripcion": "El press de banca plano es un ejercicio básico de fuerza en el que te tumbas boca arriba sobre un banco horizontal para empujar un peso (barra o mancuernas) desde el pecho hacia arriba. Su objetivo principal es desarrollar el pectoral mayor, trabajando de forma secundaria los hombros anteriores y los tríceps.",
+      "dificultad": 2
     }
   ],
   "espalda": [
@@ -58,13 +66,15 @@
       "id": 1,
       "img": "assets/deadlift.jpeg",
       "nombre": "Peso muerto",
-      "descripcion": "El peso muerto consiste en llevar la cadera hacia atrás manteniendo la espalda recta para bajar el peso hasta media tibia y extender la cadera para volver a la posición inicial."
+      "descripcion": "El peso muerto consiste en llevar la cadera hacia atrás manteniendo la espalda recta para bajar el peso hasta media tibia y extender la cadera para volver a la posición inicial.",
+      "dificultad": 3
     },
     {
       "id": 2,
       "img": "assets/remoConMancuernas.jpg",
       "nombre": "Remo con mancuernas",
-      "descripcion": "El remo bajo con mancuernas es un ejercicio de tracción horizontal ideal para ganar fuerza y volumen en la espalda (dorsal ancho, romboides y trapecio), trabajando además los bíceps y la zona media como estabilizadores."
+      "descripcion": "El remo bajo con mancuernas es un ejercicio de tracción horizontal ideal para ganar fuerza y volumen en la espalda (dorsal ancho, romboides y trapecio), trabajando además los bíceps y la zona media como estabilizadores.",
+      "dificultad": 1
     }
   ],
   "hombros": [
@@ -72,13 +82,15 @@
       "id": 1,
       "img": "assets/pressMilitar.jpg",
       "nombre": "Press militar",
-      "descripcion": "El press militar consiste en empujar una barra o mancuernas desde la altura de los hombros hacia arriba por encima de la cabeza manteniendo el core firme y evitando arquear la zona lumbar."
+      "descripcion": "El press militar consiste en empujar una barra o mancuernas desde la altura de los hombros hacia arriba por encima de la cabeza manteniendo el core firme y evitando arquear la zona lumbar.",
+      "dificultad": 2
     },
     {
       "id": 2,
       "img": "assets/elevacionesLaterales.jpg",
       "nombre": "Elevaciones laterales",
-      "descripcion": "Las elevaciones laterales consisten en subir los brazos hacia los lados con una ligera flexión de codos hasta la altura de los hombros, enfocando el trabajo en el deltoides lateral."
+      "descripcion": "Las elevaciones laterales consisten en subir los brazos hacia los lados con una ligera flexión de codos hasta la altura de los hombros, enfocando el trabajo en el deltoides lateral.",
+      "dificultad": 3
     }
   ],
   "triceps": [
@@ -86,13 +98,15 @@
       "id": 1,
       "img": "assets/tricepsPolea.jpg",
       "nombre": "Extension de triceps en polea",
-      "descripcion": "La extensión de tríceps en polea consiste en mantener los codos pegados a los costados y extender los antebrazos hacia abajo empujando el agarre hasta bloquear el recorrido."
+      "descripcion": "La extensión de tríceps en polea consiste en mantener los codos pegados a los costados y extender los antebrazos hacia abajo empujando el agarre hasta bloquear el recorrido.",
+      "dificultad": 1
     },
     {
       "id": 2,
       "img": "assets/pressFrances.jpeg",
       "nombre": "Press frances",
-      "descripcion": "El press francés consiste en tumbarte boca arriba y flexionar los codos para llevar el peso hacia la frente o detrás de la cabeza, extendiendo luego los brazos para trabajar el tríceps."
+      "descripcion": "El press francés consiste en tumbarte boca arriba y flexionar los codos para llevar el peso hacia la frente o detrás de la cabeza, extendiendo luego los brazos para trabajar el tríceps.",
+      "dificultad": 2
     }
   ],
   "abdomen": [
@@ -100,13 +114,15 @@
       "id": 1,
       "img": "assets/crunchAbdominal.jpeg",
       "nombre": "Crunch abdominal",
-      "descripcion": "El crunch abdominal consiste en flexionar el tronco acercando las costillas hacia la pelvis desde una posición tumbada boca arriba, manteniendo la zona lumbar apoyada y evitando tirar del cuello."
+      "descripcion": "El crunch abdominal consiste en flexionar el tronco acercando las costillas hacia la pelvis desde una posición tumbada boca arriba, manteniendo la zona lumbar apoyada y evitando tirar del cuello.",
+      "dificultad": 3
     },
     {
       "id": 2,
       "img": "assets/plancha.jpeg",
       "nombre": "Plancha abdominal",
-      "descripcion": "La plancha consiste en sostener el cuerpo apoyado en antebrazos y puntas de los pies, alineando hombros, cadera y talones mientras activas el abdomen y los glúteos."
+      "descripcion": "La plancha consiste en sostener el cuerpo apoyado en antebrazos y puntas de los pies, alineando hombros, cadera y talones mientras activas el abdomen y los glúteos.",
+      "dificultad": 1
     }
   ],
   "dorsales": [
@@ -114,13 +130,15 @@
       "id": 1,
       "img": "assets/jalonAlPecho.jpeg",
       "nombre": "Jalon al pecho",
-      "descripcion": "El jalón al pecho consiste en tirar de la barra de la polea hacia la parte superior del pecho llevando los codos hacia abajo y atrás, manteniendo el torso ligeramente inclinado y el pecho alto."
+      "descripcion": "El jalón al pecho consiste en tirar de la barra de la polea hacia la parte superior del pecho llevando los codos hacia abajo y atrás, manteniendo el torso ligeramente inclinado y el pecho alto.",
+      "dificultad": 2
     },
     {
       "id": 2,
       "img": "assets/dominadas.avif",
       "nombre": "Dominadas",
-      "descripcion": "Las dominadas consisten en colgarse de una barra y traccionar del cuerpo hacia arriba hasta superar la barbilla, controlando el descenso hasta extender los brazos."
+      "descripcion": "Las dominadas consisten en colgarse de una barra y traccionar del cuerpo hacia arriba hasta superar la barbilla, controlando el descenso hasta extender los brazos.",
+      "dificultad": 3
     }
   ],
   "trapecio": [
@@ -128,13 +146,15 @@
       "id": 1,
       "img": "assets/encogimientos.jpeg",
       "nombre": "Encogimientos con mancuernas",
-      "descripcion": "Los encogimientos con mancuernas consisten en elevar los hombros hacia las orejas de forma vertical y controlada para trabajar el trapecio superior, bajando despacio hasta estirar."
+      "descripcion": "Los encogimientos con mancuernas consisten en elevar los hombros hacia las orejas de forma vertical y controlada para trabajar el trapecio superior, bajando despacio hasta estirar.",
+      "dificultad": 1
     },
     {
       "id": 2,
       "img": "assets/encogimientosBarra.jpg",
       "nombre": "Encogimientos con barra",
-      "descripcion": "Los encogimientos con barra consisten en sostener una barra frente a los muslos y elevar los hombros sin flexionar los codos para enfocar el trabajo en el trapecio."
+      "descripcion": "Los encogimientos con barra consisten en sostener una barra frente a los muslos y elevar los hombros sin flexionar los codos para enfocar el trabajo en el trapecio.",
+      "dificultad": 2
     }
   ],
   "antebrazo": [
@@ -142,13 +162,15 @@
       "id": 1,
       "img": "assets/curlMuñeca.jpg",
       "nombre": "Curl de muñeca en pronacion",
-      "descripcion": "El curl de muñeca en pronación consiste en apoyar los antebrazos sobre un banco con las palmas hacia abajo y extender las muñecas hacia arriba para trabajar los extensores del antebrazo."
+      "descripcion": "El curl de muñeca en pronación consiste en apoyar los antebrazos sobre un banco con las palmas hacia abajo y extender las muñecas hacia arriba para trabajar los extensores del antebrazo.",
+      "dificultad": 3
     },
     {
       "id": 2,
       "img": "assets/curlMunecaSupino.jpg",
       "nombre": "Curl de muñeca en supinacion",
-      "descripcion": "El curl de muñeca en supinación consiste en apoyar los antebrazos con las palmas hacia arriba y flexionar las muñecas llevando el peso hacia adentro para enfocar los flexores del antebrazo."
+      "descripcion": "El curl de muñeca en supinación consiste en apoyar los antebrazos con las palmas hacia arriba y flexionar las muñecas llevando el peso hacia adentro para enfocar los flexores del antebrazo.",
+      "dificultad": 1
     }
   ],
   "usuarios": [
@@ -159,5 +181,205 @@
       "id": 1
     }
   ],
-  "mensajes": []
+  "mensajes": [],
+  "ejercicios": [
+    {
+      "id": 1,
+      "nombre": "Curl de biceps",
+      "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
+      "img": "assets/biceps.jpeg",
+      "grupo": "Biceps",
+      "tipo": "gimnasio",
+      "dificultad": 1
+    },
+    {
+      "id": 2,
+      "nombre": "Curl martillo",
+      "descripcion": "El curl martillo es un ejercicio de brazos que consiste en flexionar los codos sosteniendo mancuernas con las palmas enfrentadas entre sí (agarre neutro) durante todo el recorrido.",
+      "img": "assets/martillo.jpg",
+      "grupo": "Biceps",
+      "tipo": "gimnasio",
+      "dificultad": 2
+    },
+    {
+      "id": 3,
+      "nombre": "Curl predicador",
+      "descripcion": "El curl predicador (también llamado curl en banco Scott) es un ejercicio de aislamiento diseñado para trabajar el bíceps braquial. Al apoyar la parte posterior de los brazos sobre una almohadilla inclinada, se bloquea el movimiento de los hombros y se evita el balanceo del torso.",
+      "img": "assets/curlPredicador.jpg",
+      "grupo": "Biceps",
+      "tipo": "gimnasio",
+      "dificultad": 3
+    },
+    {
+      "id": 4,
+      "nombre": "Curl de biceps",
+      "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
+      "img": "assets/biceps.jpeg",
+      "grupo": "Biceps",
+      "tipo": "gimnasio",
+      "dificultad": 1
+    },
+    {
+      "id": 5,
+      "nombre": "Sentadilla",
+      "descripcion": "La sentadilla consiste en flexionar caderas y rodillas bajando los glúteos hacia atrás y abajo con la espalda neutra, para luego empujar el suelo y volver a subir.",
+      "img": "assets/sentadilla.jpeg",
+      "grupo": "Piernas",
+      "tipo": "gimnasio",
+      "dificultad": 2
+    },
+    {
+      "id": 6,
+      "nombre": "Zancadas",
+      "descripcion": "Las zancadas (lunges) son un ejercicio clave de fuerza para trabajar piernas y glúteos de forma unilateral. Al entrenar cada pierna por separado, ganas equilibrio y corriges descompensaciones musculares.",
+      "img": "assets/zancada.jpeg",
+      "grupo": "Piernas",
+      "tipo": "gimnasio",
+      "dificultad": 3
+    },
+    {
+      "id": 7,
+      "nombre": "Flexiones",
+      "descripcion": "Las flexiones consisten en bajar el pecho hacia el suelo flexionando los codos mientras mantienes el cuerpo en línea recta, y empujar hasta extender los brazos.",
+      "img": "assets/flexiones.avif",
+      "grupo": "Pecho",
+      "tipo": "calistenia",
+      "dificultad": 1
+    },
+    {
+      "id": 8,
+      "nombre": "Press Plano",
+      "descripcion": "El press de banca plano es un ejercicio básico de fuerza en el que te tumbas boca arriba sobre un banco horizontal para empujar un peso (barra o mancuernas) desde el pecho hacia arriba. Su objetivo principal es desarrollar el pectoral mayor, trabajando de forma secundaria los hombros anteriores y los tríceps.",
+      "img": "assets/pressPlano.jpg",
+      "grupo": "Pecho",
+      "tipo": "gimnasio",
+      "dificultad": 2
+    },
+    {
+      "id": 9,
+      "nombre": "Peso muerto",
+      "descripcion": "El peso muerto consiste en llevar la cadera hacia atrás manteniendo la espalda recta para bajar el peso hasta media tibia y extender la cadera para volver a la posición inicial.",
+      "img": "assets/deadlift.jpeg",
+      "grupo": "Espalda",
+      "tipo": "gimnasio",
+      "dificultad": 3
+    },
+    {
+      "id": 10,
+      "nombre": "Remo con mancuernas",
+      "descripcion": "El remo bajo con mancuernas es un ejercicio de tracción horizontal ideal para ganar fuerza y volumen en la espalda (dorsal ancho, romboides y trapecio), trabajando además los bíceps y la zona media como estabilizadores.",
+      "img": "assets/remoConMancuernas.jpg",
+      "grupo": "Espalda",
+      "tipo": "gimnasio",
+      "dificultad": 1
+    },
+    {
+      "id": 11,
+      "nombre": "Press militar",
+      "descripcion": "El press militar consiste en empujar una barra o mancuernas desde la altura de los hombros hacia arriba por encima de la cabeza manteniendo el core firme y evitando arquear la zona lumbar.",
+      "img": "assets/pressMilitar.jpg",
+      "grupo": "Hombros",
+      "tipo": "gimnasio",
+      "dificultad": 2
+    },
+    {
+      "id": 12,
+      "nombre": "Elevaciones laterales",
+      "descripcion": "Las elevaciones laterales consisten en subir los brazos hacia los lados con una ligera flexión de codos hasta la altura de los hombros, enfocando el trabajo en el deltoides lateral.",
+      "img": "assets/elevacionesLaterales.jpg",
+      "grupo": "Hombros",
+      "tipo": "gimnasio",
+      "dificultad": 3
+    },
+    {
+      "id": 13,
+      "nombre": "Extension de triceps en polea",
+      "descripcion": "La extensión de tríceps en polea consiste en mantener los codos pegados a los costados y extender los antebrazos hacia abajo empujando el agarre hasta bloquear el recorrido.",
+      "img": "assets/tricepsPolea.jpg",
+      "grupo": "Triceps",
+      "tipo": "gimnasio",
+      "dificultad": 1
+    },
+    {
+      "id": 14,
+      "nombre": "Press frances",
+      "descripcion": "El press francés consiste en tumbarte boca arriba y flexionar los codos para llevar el peso hacia la frente o detrás de la cabeza, extendiendo luego los brazos para trabajar el tríceps.",
+      "img": "assets/pressFrances.jpeg",
+      "grupo": "Triceps",
+      "tipo": "gimnasio",
+      "dificultad": 2
+    },
+    {
+      "id": 15,
+      "nombre": "Crunch abdominal",
+      "descripcion": "El crunch abdominal consiste en flexionar el tronco acercando las costillas hacia la pelvis desde una posición tumbada boca arriba, manteniendo la zona lumbar apoyada y evitando tirar del cuello.",
+      "img": "assets/crunchAbdominal.jpeg",
+      "grupo": "Abdomen",
+      "tipo": "gimnasio",
+      "dificultad": 3
+    },
+    {
+      "id": 16,
+      "nombre": "Plancha abdominal",
+      "descripcion": "La plancha consiste en sostener el cuerpo apoyado en antebrazos y puntas de los pies, alineando hombros, cadera y talones mientras activas el abdomen y los glúteos.",
+      "img": "assets/plancha.jpeg",
+      "grupo": "Abdomen",
+      "tipo": "gimnasio",
+      "dificultad": 1
+    },
+    {
+      "id": 17,
+      "nombre": "Jalon al pecho",
+      "descripcion": "El jalón al pecho consiste en tirar de la barra de la polea hacia la parte superior del pecho llevando los codos hacia abajo y atrás, manteniendo el torso ligeramente inclinado y el pecho alto.",
+      "img": "assets/jalonAlPecho.jpeg",
+      "grupo": "Dorsales",
+      "tipo": "gimnasio",
+      "dificultad": 2
+    },
+    {
+      "id": 18,
+      "nombre": "Dominadas",
+      "descripcion": "Las dominadas consisten en colgarse de una barra y traccionar del cuerpo hacia arriba hasta superar la barbilla, controlando el descenso hasta extender los brazos.",
+      "img": "assets/dominadas.avif",
+      "grupo": "Dorsales",
+      "tipo": "gimnasio",
+      "dificultad": 3
+    },
+    {
+      "id": 19,
+      "nombre": "Encogimientos con mancuernas",
+      "descripcion": "Los encogimientos con mancuernas consisten en elevar los hombros hacia las orejas de forma vertical y controlada para trabajar el trapecio superior, bajando despacio hasta estirar.",
+      "img": "assets/encogimientos.jpeg",
+      "grupo": "Trapecio",
+      "tipo": "gimnasio",
+      "dificultad": 1
+    },
+    {
+      "id": 20,
+      "nombre": "Encogimientos con barra",
+      "descripcion": "Los encogimientos con barra consisten en sostener una barra frente a los muslos y elevar los hombros sin flexionar los codos para enfocar el trabajo en el trapecio.",
+      "img": "assets/encogimientosBarra.jpg",
+      "grupo": "Trapecio",
+      "tipo": "gimnasio",
+      "dificultad": 2
+    },
+    {
+      "id": 21,
+      "nombre": "Curl de muñeca en pronacion",
+      "descripcion": "El curl de muñeca en pronación consiste en apoyar los antebrazos sobre un banco con las palmas hacia abajo y extender las muñecas hacia arriba para trabajar los extensores del antebrazo.",
+      "img": "assets/curlMuñeca.jpg",
+      "grupo": "Antebrazo",
+      "tipo": "gimnasio",
+      "dificultad": 3
+    },
+    {
+      "id": 22,
+      "nombre": "Curl de muñeca en supinacion",
+      "descripcion": "El curl de muñeca en supinación consiste en apoyar los antebrazos con las palmas hacia arriba y flexionar las muñecas llevando el peso hacia adentro para enfocar los flexores del antebrazo.",
+      "img": "assets/curlMunecaSupino.jpg",
+      "grupo": "Antebrazo",
+      "tipo": "gimnasio",
+      "dificultad": 1
+    }
+  ]
 }

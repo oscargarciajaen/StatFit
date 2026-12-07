@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>StatFit — Iniciar sesión</title>
+</head>
+<body>
+<script src="js/acceso.js" type="module"></script>
+<header class="cabecera">
+    <section>
+        <img class="logo" src="assets/logo.png" alt="Logo">
+    </section>
+    <nav class="cabecera__navegador">
+        <ul class="navegador__cabeceraUl">
+            <li class="cabeceraUl__cabeceraLi"><a href="index.html">Inicio</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html">Ejercicios</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="registro.html">Registro</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html">Contacto</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html">Calorías</a></li>
+        </ul>
+        <img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion">
+    </nav>
+</header>
+<main class="main-formularios main-formularios--acceso">
+    <section class="main-formularios__registro" aria-labelledby="titulo-acceso">
+        <form class="formulario" id="form-acceso" action="#" method="POST" novalidate>
+            <header class="formulario__cabecera">
+                <img class="formulario__logo" src="assets/logo.png" alt="Logo">
+                <h1 class="formulario__titulo" id="titulo-acceso">Iniciar sesión</h1>
+                <p class="formulario__error" id="error-acceso" hidden></p>
+                <p class="formulario__exito" id="exito-acceso" hidden></p>
+            </header>
+
+            <article class="formulario__grupo">
+                <label class="formulario__etiqueta" for="nombre-acceso">Nombre de usuario</label>
+                <input class="formulario__campo" type="text" id="nombre-acceso" name="nombre" placeholder="Ej. Carlos Garcia" minlength="4" maxlength="10" required>
+            </article>
+
+            <article class="formulario__grupo">
+                <label class="formulario__etiqueta" for="correo-acceso">Correo</label>
+                <input class="formulario__campo" type="email" id="correo-acceso" name="correo" aria-label="Correo electrónico" placeholder="Ej. carlosgarcia@gmail.com" required>
+            </article>
+
+            <button class="formulario__boton" type="submit">Iniciar sesión</button>
+
+        </form>
+    </section>
+
+    <section class="sesion-activa" id="sesion-activa" hidden>
+        <h2 class="sesion-activa__titulo">Sesión iniciada</h2>
+        <p class="sesion-activa__nombre" id="usuario-sesion-nombre"></p>
+        <button class="formulario__boton" id="btn-cerrar-sesion" type="button">Cerrar sesión</button>
+    </section>
+</main>
+</body>
+</html>

@@ -1,7 +1,11 @@
 const URL_API = 'http://localhost:3000'
 
-export async function obtenerTodos(coleccion) {
-    const respuesta = await fetch(`${URL_API}/${coleccion}`)
+export async function obtenerTodos(coleccion, parametros) {
+    let url = `${URL_API}/${coleccion}`
+    if (parametros) {
+        url = `${url}?${parametros.toString()}`
+    }
+    const respuesta = await fetch(url)
     if (!respuesta.ok){
         throw new Error(`Error ${respuesta.status} al leer la ${coleccion}`); 
     }

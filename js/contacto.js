@@ -285,6 +285,10 @@ function pintarMensaje(datos) {
 
 async function mostrarTodos() {
     const mensajes = await obtenerTodos(COLECCION)
+    const listaMensajes = document.querySelector("#lista-mensajes")
+    while (listaMensajes.firstChild) {
+        listaMensajes.removeChild(listaMensajes.lastChild)
+    }
     mensajes.forEach(pintarMensaje)
 }
 
@@ -298,7 +302,7 @@ function vaciarFormulario() {
 
 }
 
-boton.addEventListener("click", (e) => {
+boton.addEventListener("click", async (e) => {
     e.preventDefault()
 
     const errorNombre = validarNombre(nombre)
@@ -332,9 +336,9 @@ boton.addEventListener("click", (e) => {
             mensaje: mensaje.value.trim()
         }
 
-        const guardado = crear(COLECCION, nuevoMensaje)
-        pintarMensaje(guardado)
+        await crear(COLECCION, nuevoMensaje)
         vaciarFormulario()
+        mostrarTodos()
     }
 })
 
