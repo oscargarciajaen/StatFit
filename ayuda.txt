@@ -1,7 +1,5 @@
 AYUDA DE FitStats
 
-- Buscar: escribe en el buscador y el listado se actualiza solo.
 - Filtrar y ordenar: usa los desplegables. Se pueden combinar.
-- Iniciar sesión: usuario y correo, sin contraseña. Solo con sesión
-  puedes crear, editar o borrar.
+- Iniciar sesión: usuario y correo, sin contraseña. Siempre puede borar y editar usuarios.
 - Si hay error de conexión: arranca la API con "npm run api".
