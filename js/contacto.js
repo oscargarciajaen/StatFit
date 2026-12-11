@@ -21,6 +21,14 @@ const contadorCaracteres = document.querySelector("#contador-caracteres")
 const boton = document.querySelector(".formulario__boton")
 
 
+nombre.addEventListener("input", () =>{
+    localStorage.setItem("nombre", nombre.value)
+} )
+
+correo.addEventListener("input", () => {
+    localStorage.setItem("correo", correo.value)
+})
+
 nombre.addEventListener("blur", (e) => {
     nombre.dataset.tocado = "true"
     const error = validarNombre(nombre)
@@ -300,6 +308,12 @@ function vaciarFormulario() {
     motivo.value = ""
     mensaje.value = ""
 
+    localStorage.removeItem("nombre")
+    localStorage.removeItem("correo")
+
+    nombre.dataset.tocado = "false"
+    correo.dataset.tocado = "false"
+
 }
 
 boton.addEventListener("click", async (e) => {
@@ -341,5 +355,25 @@ boton.addEventListener("click", async (e) => {
         mostrarTodos()
     }
 })
+
+nombre.value = localStorage.getItem("nombre") ?? ""
+
+if (nombre.value !== ""){
+    nombre.dataset.tocado = "true"
+    const error = validarNombre(nombre)
+    if (error !== null){
+        mostrarErrorNombre(error)
+    }
+}
+
+correo.value = localStorage.getItem("correo") ?? ""
+
+if (correo.value !== ""){
+    correo.dataset.tocado = "true"
+    const error = validarCorreo(correo)
+    if (error !== null){
+        mostrarErrorCorreo(error)
+    }
+}
 
 mostrarTodos()

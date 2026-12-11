@@ -1,5 +1,5 @@
-AYUDA DE FitStats
-
 - Filtrar y ordenar: usa los desplegables. Se pueden combinar.
+
 - Iniciar sesión: usuario y correo, sin contraseña. Siempre puede borar y editar usuarios.
+
 - Si hay error de conexión: arranca la API con "npm run api".

@@ -1,23 +1,23 @@
 // 1. Settings
-@use 'settings/variables';
+@use "settings/variables";
 
-// 3. Generic
-@use 'generic/reset';
+// 2. Generic
+@use "generic/reset";
 
-// 4. Elements
-@use 'elements/elements';
+// 3. Elements
+@use "elements/elements";
 
-// 5. Objects
-@use 'objects/layout';
+// 4. Objects
+@use "objects/layout";
 
-// 6. Components
-@use 'components/header';
-@use 'components/nav';
-@use 'components/inicio';
-@use 'components/_sectionInicio';
-@use 'components/rutinas';
-
-@use "components/mostrarEjercicios";
+// 5. Components
 @use "components/detalleEjercicio";
-
+@use "components/formulario";
 @use "components/formularioRegistro";
+@use "components/header";
+@use "components/inicio";
+@use "components/mensajes";
+@use "components/mostrarEjercicios";
+@use "components/nav";
+@use "components/rutinas";
+@use "components/sectionInicio";

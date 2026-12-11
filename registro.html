@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/main.css">
     <title>StatFit — Regístrate</title>
 </head>
 <body>
@@ -24,6 +24,13 @@
     </nav>
 </header>
 <main class="main-formularios main-formularios--registro">
+    <section class="main-formularios__mensajes" aria-labelledby="titulo-usuarios">
+        <section class="mensajes-enviados">
+            <h2 class="mensajes-enviados__titulo" id="titulo-usuarios">Usuarios registrados</h2>
+            <section class="mensajes-enviados__lista" id="lista-usuarios">
+            </section>
+        </section>
+    </section>
     <section class="main-formularios__registro" aria-labelledby="titulo-registro">
         <form class="formulario" id="form-registro" action="#" method="POST" novalidate>
             <header class="formulario__cabecera">
@@ -65,21 +72,14 @@
 
         </form>
     </section>
-
-    <section class="main-formularios__mensajes" aria-labelledby="titulo-usuarios">
-        <section class="mensajes-enviados">
-            <h2 class="mensajes-enviados__titulo" id="titulo-usuarios">Usuarios registrados</h2>
-            <section class="mensajes-enviados__lista" id="lista-usuarios">
-            </section>
-        </section>
-    </section>
-
     <section class="ayuda" aria-labelledby="titulo-ayuda">
-        <h2 class="ayuda__titulo" id="titulo-ayuda">Ayuda</h2>
-        <button class="ayuda__boton" id="boton-ayuda" type="button"
-                aria-expanded="false" aria-controls="texto-ayuda">
-            Mostrar ayuda
-        </button>
+        <article class="ayuda__tituloBoton">
+            <h2 class="tituloBoton__titulo" id="titulo-ayuda">Ayuda</h2>
+            <button class="tituloBoton__boton" id="boton-ayuda" type="button"
+                    aria-expanded="false" aria-controls="texto-ayuda">
+                Mostrar ayuda
+            </button>
+        </article>
         <p class="ayuda__texto" id="texto-ayuda" hidden></p>
     </section>
     </section>

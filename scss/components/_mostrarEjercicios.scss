@@ -3,8 +3,8 @@
   flex-direction: column;
   position: absolute;
   margin-top: 28rem;
-  width: 615px;
-  height: 500px;
+  width: 38.5rem;
+  height: 31.25rem;
   overflow-y: auto;
   padding: 1rem;
   gap: 1rem;
@@ -12,6 +12,7 @@
   color: var(--color-on-surface);
   border-radius: 0.5rem;
   visibility: hidden;
+  border: solid 0.2rem var(--color-on-surface);
 
   &--visible {
     visibility: visible;
@@ -19,23 +20,30 @@
 }
 
 .mostrarEjercicios__grupo {
+  font-size: 0.8rem;
+  margin: 0.5rem;
+  padding: 1.5rem;
+  background-color: var(--color-on-surface);
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-primary);
+  border-radius: 0.5rem;
 }
 
 .mostrarEjercicios__musculo {
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  padding: 0.75rem 1rem;
+  width: 40%;
+  padding: 0.5rem;
   text-align: left;
   font-family: "Inter", sans-serif;
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 600;
-  color: var(--color-on-surface);
-  background-color: var(--color-surface);
+  color: var(--color-surface);
+  background-color: var(--color-on-surface);
   border-radius: 0.5rem;
   cursor: pointer;
 }
@@ -52,21 +60,85 @@
 .mostrarEjercicios__item {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.65rem 0.85rem;
-  background-color: var(--color-surface);
+  padding: 0.5rem;
+  background-color: var(--color-on-surface);
   border-radius: 0.5rem;
   cursor: pointer;
 }
 
 .mostrarEjercicios__nombre {
   font-weight: 600;
-  color: var(--color-on-surface);
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
 }
 
 .mostrarEjercicios__descripcion {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.4;
+  font-size: 1.1rem;
+  color: var(--color-surface);
+}
+
+.contenedor-buscador {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.input-buscador {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+
+  &:focus {
+    border-color: var(--color-primary);
+  }
+}
+
+.contenedor-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.select-grupo,
+.select-tipo,
+.select-orden {
+  width: 25%;
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.5rem;
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.btn-filtrar {
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary);
   color: var(--color-on-surface);
+  cursor: pointer;
+  min-width: 100px;
+
+  &:hover {
+    filter: brightness(0.9);
+  }
+}
+
+.item__botonDetalles {
+  width: 25%;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.5rem;
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  cursor: pointer;
 }

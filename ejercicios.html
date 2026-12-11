@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/main.css">
     <title>StatFit - Ejercicios</title>
 </head>
 <body>
@@ -18,8 +18,8 @@
             <li class="cabeceraUl__cabeceraLi"><a href="registro.html">Registro</a></li>
             <li class="cabeceraUl__cabeceraLi"><a href="contacto.html">Contacto</a></li>
             <li class="cabeceraUl__cabeceraLi"><a href="calorias.html">Calorías</a></li>
-            <img class="cabeceraUl__imgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion">
         </ul>
+        <img class="cabecera__imgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion">
     </nav>
 </header>
 
@@ -30,7 +30,7 @@
             <p class="tituloInicioBotones__subtituloSeciones subtitulo">Registra aquí tus entrenamientos para mantener un seguimiento</p>
         </article>
         <article class="sectionInicioBotones__articleBotones">
-            <button class="articleBotones__botonPrimary">Crea aquí tu rutina</button>
+            <a href="rutinas.html" class="articleBotones__botonPrimary">Elige estilo de rutina</a>
         </article>
     </section>
 
@@ -38,17 +38,14 @@
         <section class="sectionInicioCaloriasEjercicios__sectionCrearRutina">
             <h1 class="sectionCrearRutina__tituloSeciones titulo">Creación de rutinas</h1>
             <section class="sectionCrearRutina__rutinas">
-                <article class="rutinas__articuloRutina">
-                    <img class="articuloRutina__tipoEjercicio" src="assets/calisteniaOscuro.png" alt="Calistenia">
-                    <p class="articuloRutina__subtituloSecciones subtitulo">Calistenia</p>
+                <article class="rutinas__articuloRutina ejercicios__card">
+                    <img class="ejercicios__imagen" src="assets/calisteniaOscuro.png" alt="Calistenia">
                 </article>
-                <article class="rutinas__articuloRutina">
-                    <img class="articuloRutina__tipoEjercicio" src="assets/casaOscuro.png" alt="Casa">
-                    <p class="articuloRutina__subtituloSecciones subtitulo">Casa</p>
+                <article class="rutinas__articuloRutina ejercicios__card">
+                    <img class="ejercicios__imagen" src="assets/casaOscuro.png" alt="Casa">
                 </article>
-                <article class="rutinas__articuloRutina">
-                    <img class="articuloRutina__tipoEjercicio" src="assets/gimnasioOscuro.png" alt="Gimnasio">
-                    <p class="articuloRutina__subtituloSecciones subtitulo">Gimnasio</p>
+                <article class="rutinas__articuloRutina ejercicios__card">
+                    <img class="ejercicios__imagen" src="assets/gimnasioOscuro.png" alt="Gimnasio">
                 </article>
             </section>
         </section>
@@ -58,13 +55,13 @@
             <article class="EjercicioAñadirPeso__registroPeso">
                 <section class="registroPeso__sectionP">
                     <p class="registroPeso__texto calorias">Día de pecho</p>
-                    <p class="registroPeso__accion calorias">Registrar pesos ></p>
+                    <button class="registroPeso__btn">Registrar pesos ></button>
                 </section>
             </article>
             <article class="EjercicioAñadirPeso__registroPeso2">
                 <section class="registroPeso__sectionP">
                     <p class="registroPeso__texto calorias">Día de espalda</p>
-                    <p class="registroPeso__accion calorias">Registrar pesos ></p>
+                    <button class="registroPeso__btn">Registrar pesos ></button>
                 </section>
             </article>
         </section>

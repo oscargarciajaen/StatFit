@@ -1,18 +1,18 @@
 @charset "UTF-8";
-@import url("https://googleapis.com");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap");
 :root {
   --color-primary: #52FFB8;
   --color-surface: #CABAC8;
   --color-on-surface: #2F323A;
   --color-background: #1F2228;
+  --color-error: #FF0F0F;
+  --color-actualizar: #FFC067;
 }
 
 @media (prefers-color-scheme: light) {
   :root {
-    --color-primary: #CBD4C2;
-    --color-surface: #FFFCFF;
-    --color-on-surface: #50514F;
-    --color-background: #989B9E;
+    --color-error: #FF0F0F;
+    --color-actualizar: #FFC067;
   }
 }
 * {
@@ -35,6 +35,7 @@ a {
 body {
   background-color: var(--color-background);
   height: 100vh;
+  font-family: "Inter", sans-serif;
 }
 
 .mainInicio {
@@ -96,361 +97,6 @@ body {
   height: 70%;
 }
 
-.cabecera {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  height: 10%;
-  background-color: var(--color-on-surface);
-}
-.cabecera .logo {
-  margin-left: 2rem;
-  align-items: center;
-  height: 16%;
-  width: 16%;
-}
-.cabecera .cabecera__imgInicioSesion {
-  margin-right: 2rem;
-  margin-top: 0.25rem;
-  align-items: center;
-  height: 80%;
-  width: 10%;
-}
-
-.cabecera__navegador {
-  display: flex;
-  justify-content: left;
-  width: 50%;
-  height: 100%;
-}
-.cabecera__imgInicioSesion {
-  width: 15%;
-  height: 100%;
-  align-items: center;
-}
-
-.navegador__cabeceraUl {
-  align-items: center;
-  justify-content: left;
-  display: flex;
-  width: 100%;
-  height: 100%;
-}
-
-.cabeceraUl__cabeceraLi {
-  list-style: none;
-  color: var(--color-surface);
-  width: 50%;
-  margin-right: 2rem;
-  margin-left: 2rem;
-}
-
-.sectionInicioCaloriasEjercicios__sectionCrearRutina {
-  padding-top: 1rem;
-  justify-content: space-around;
-  border-radius: 0.5rem;
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 47%;
-  background-color: var(--color-on-surface);
-}
-
-.sectionCaloriasInicio__caloriasDiarias {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  margin-top: 2rem;
-  background-color: var(--color-surface);
-  width: 80%;
-  border-radius: 0.5rem;
-  height: 25%;
-}
-.sectionCaloriasInicio__caloriasPersonales {
-  margin-top: 2rem;
-  background-color: var(--color-surface);
-  width: 80%;
-  border-radius: 0.5rem;
-  height: 20%;
-}
-
-.calorias {
-  padding-top: 1.5rem;
-  padding-left: 7%;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-}
-
-.caloriasDiarias__sectionP {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  width: 85%;
-}
-.caloriasDiarias__progressBar {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  width: 80%;
-  accent-color: var(--color-primary);
-  margin-top: 0.5rem;
-  margin-bottom: 2rem;
-  margin-left: 7%;
-  border-radius: 0.5rem;
-  background-color: var(--color-on-surface);
-}
-.caloriasDiarias__progressBar::-moz-progress-bar {
-  background-color: var(--color-primary);
-}
-.caloriasDiarias__progressBar::-webkit-progress-value {
-  background-color: var(--color-primary);
-}
-.caloriasDiarias__progressBar::-webkit-progress-bar {
-  background-color: var(--color-on-surface);
-}
-
-.rutinas__articuloRutina {
-  border-radius: 0.5rem;
-  margin-top: 1rem;
-  background-color: var(--color-surface);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  height: 60%;
-  width: 28%;
-}
-
-.articuloRutina__tipoEjercicio {
-  width: 50%;
-  height: 50%;
-}
-
-.sectionInicioBotones__articleBotones {
-  width: 40%;
-  display: flex;
-  justify-content: space-around;
-  height: 40%;
-  align-items: center;
-}
-.sectionInicioBotones__tituloInicioBotones {
-  height: 50%;
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  color: var(--color-surface);
-  justify-content: space-around;
-}
-
-.articleBotones__botonPrimary {
-  background-color: var(--color-primary);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  height: 50%;
-  width: 45%;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-}
-.articleBotones__botonSurface {
-  background-color: var(--color-surface);
-  padding: 1rem;
-  border-radius: 0.5rem;
-  height: 50%;
-  width: 45%;
-  justify-content: center;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-}
-.articleBotones__boton {
-  width: 45%;
-  height: 100%;
-}
-
-.boton__botonPrimaryCrearRutina {
-  margin-bottom: 3rem;
-  background-color: var(--color-primary);
-  padding-bottom: 0.2rem;
-  border-radius: 0.5rem;
-  height: 35%;
-  width: 100%;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-}
-
-.titulo {
-  color: var(--color-surface);
-  font-family: "Inter", sans-serif;
-  font-size: 3rem;
-  font-weight: 700;
-}
-
-.subtitulo {
-  font-family: "Inter", sans-serif;
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-
-.sectionCrearRutina__rutinas {
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  width: 90%;
-  height: 70%;
-}
-
-.contenedorRutina__rutina {
-  height: 90%;
-  display: flex;
-  flex-direction: column;
-  margin-top: 2rem;
-  width: 85%;
-}
-
-.rutina__ejercicioCreado {
-  height: 10%;
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-top: 1.5rem;
-  background-color: var(--color-surface);
-  width: 100%;
-  border-radius: 0.5rem;
-}
-.rutina__ejercicioCreado2 {
-  height: 10%;
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  margin-top: 1.5rem;
-  background-color: var(--color-primary);
-  width: 100%;
-  border-radius: 0.5rem;
-}
-.rutina__crearEjercicio {
-  height: 10%;
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  margin-top: 1.5rem;
-  background-color: var(--color-surface);
-  width: 100%;
-  border-radius: 0.5rem;
-}
-.rutina__crearEjercicio2 {
-  height: 10%;
-  align-items: center;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  margin-top: 1.5rem;
-  background-color: var(--color-primary);
-  width: 100%;
-  border-radius: 0.5rem;
-}
-
-.ejercicioTexto {
-  margin-left: 2rem;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-}
-
-.ejercicioSeries {
-  margin-right: 2rem;
-  margin-left: 2rem;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-}
-
-.ejercicioAñadir {
-  margin-left: 2rem;
-  font-family: "Inter", sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
-}
-
-.rutina__mostrarEjercicios {
-  display: flex;
-  flex-direction: column;
-  position: absolute;
-  margin-top: 28rem;
-  width: 615px;
-  height: 500px;
-  overflow-y: auto;
-  padding: 1rem;
-  gap: 1rem;
-  background-color: var(--color-surface);
-  color: var(--color-on-surface);
-  border-radius: 0.5rem;
-  visibility: hidden;
-}
-.rutina__mostrarEjercicios--visible {
-  visibility: visible;
-}
-
-.mostrarEjercicios__grupo {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.mostrarEjercicios__musculo {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 100%;
-  padding: 0.75rem 1rem;
-  text-align: left;
-  font-family: "Inter", sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--color-on-surface);
-  background-color: var(--color-surface);
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-.mostrarEjercicios__lista {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.mostrarEjercicios__item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.65rem 0.85rem;
-  background-color: var(--color-surface);
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-.mostrarEjercicios__nombre {
-  font-weight: 600;
-  color: var(--color-on-surface);
-}
-
-.mostrarEjercicios__descripcion {
-  margin: 0;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  color: var(--color-on-surface);
-}
-
 .detalleEjercicio {
   position: fixed;
   inset: 0;
@@ -459,56 +105,282 @@ body {
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background-color: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(4px);
+  background-color: var(--color-on-surface);
   visibility: visible;
 }
 .detalleEjercicio--oculto {
   visibility: hidden;
 }
 .detalleEjercicio__modal {
-  width: min(100%, 460px);
+  width: min(100%, 28.75rem);
   max-height: 90vh;
   overflow-y: auto;
   padding: 1.5rem;
   border-radius: 0.75rem;
-  background-color: var(--color-surface, #2f323a);
-  color: var(--color-on-surface, #f4f6f8);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-  font-family: "Inter", system-ui, sans-serif;
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  border: 0.1rem solid var(--color-primary);
+  font-family: "Inter";
   display: flex;
   flex-direction: column;
-  gap: 1rem;
 }
 .detalleEjercicio__nombre {
-  margin: 0;
   font-size: 1.35rem;
   font-weight: 700;
-  color: var(--color-on-surface, #f4f6f8);
+  color: var(--color-surface);
+  margin-bottom: 1rem;
 }
 .detalleEjercicio__img {
   width: 100%;
-  max-height: 280px;
-  object-fit: cover;
+  max-height: 17.5rem;
   border-radius: 0.5rem;
-  background-color: #ffffff;
+  margin-bottom: 1rem;
 }
 .detalleEjercicio__descripcion {
   margin: 0;
-  line-height: 1.55;
-  font-size: 0.95rem;
-  color: var(--color-on-surface, #f4f6f8);
+  line-height: 1.5;
+  font-size: 1rem;
+  color: var(--color-surface);
 }
 
 .boton__volver {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.2rem;
   align-self: flex-end;
   margin: 0;
   cursor: pointer;
   font-weight: 700;
   font-size: 1.2rem;
   line-height: 1;
-  color: var(--color-on-surface, #f4f6f8);
+  border: solid 0.2rem var(--color-error);
+  border-radius: 0.5rem;
+  color: var(--color-error);
+}
+
+.main-formularios {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  overflow-y: auto;
+}
+.main-formularios--contacto {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.main-formularios--contacto > .main-formularios__registro {
+  margin-top: -1.5rem;
+}
+.main-formularios--registro {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+.main-formularios__registro {
+  width: 100%;
+  max-width: 48rem;
+}
+.main-formularios__mensajes {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.formulario {
+  height: auto;
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  padding: 5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  font-family: "Inter";
+}
+.formulario__boton {
+  background-color: var(--color-primary);
+  padding: 1.2rem 2.5rem;
+  width: 100%;
+  align-self: center;
+  border-radius: 0.5rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.formulario__cabecera {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.formulario__logo {
+  width: 5rem;
+  height: 5rem;
+  object-fit: contain;
+}
+.formulario__titulo {
+  font-size: 1.8rem;
+}
+.formulario__error, .formulario__exito {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.formulario__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.formulario__grupo--condiciones {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+.formulario__etiqueta-cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.formulario__etiqueta {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-surface);
+}
+.formulario__etiqueta--inline {
+  margin: 0;
+  cursor: pointer;
+}
+.formulario__contador {
+  font-size: 0.8rem;
+  color: var(--color-surface);
+  opacity: 0.8;
+}
+.formulario__campo {
+  width: 100%;
+  padding: 1.2rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: "Inter", sans-serif;
+  font-size: 1.15rem;
+}
+.formulario__campo--textarea {
+  resize: vertical;
+  min-height: 5.5rem;
+}
+.formulario__campo:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.formulario__checkbox {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+.formulario__error, .formulario__exito {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.formulario__error {
+  color: var(--color-error);
+}
+.formulario__exito {
+  color: var(--color-primary);
+}
+.formulario__pie {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.formulario__texto-pie {
+  font-size: 0.9rem;
+  color: var(--color-surface);
+}
+.formulario__enlace {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.sesion-activa {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: "Inter", sans-serif;
+  text-align: center;
+  max-width: 27.5rem;
+}
+.sesion-activa__titulo {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+}
+.sesion-activa__nombre {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+}
+
+.grupo__error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+.grupo__editar {
+  color: var(--color-actualizar);
+  font-size: 0.85rem;
+}
+
+.ayuda {
+  width: 20%;
+  background-color: var(--color-on-surface);
+  border-radius: 0.5rem;
+  color: var(--color-surface);
+}
+
+.ayuda__texto {
+  margin: 1rem;
+  height: 15rem;
+  font-size: 1.1rem;
+  white-space: pre-wrap;
+}
+
+.ayuda__tituloBoton {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.tituloBoton__titulo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-surface);
+  margin-left: 1rem;
+}
+
+.tituloBoton__boton {
+  margin: 0.5rem;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 0.5rem;
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  border: solid 0.1rem var(--color-primary);
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .mainFormularios {
@@ -605,52 +477,696 @@ body {
   text-decoration: underline;
 }
 
-.select-grupo,
-.select-tipo,
-.select-orden {
+.cabecera {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  height: 10%;
+  background-color: var(--color-on-surface);
+}
+.cabecera .logo {
+  margin-left: 2rem;
+  align-items: center;
+  height: 16%;
+  width: 16%;
+}
+.cabecera .cabecera__imgInicioSesion {
+  margin-right: 2rem;
+  margin-top: 0.25rem;
+  align-items: center;
+  height: 80%;
+  width: 10%;
+}
+
+.sectionInicioCaloriasEjercicios__sectionCrearRutina {
+  padding-top: 1rem;
+  justify-content: space-around;
+  border-radius: 0.5rem;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 47%;
+  background-color: var(--color-on-surface);
+}
+
+.sectionCaloriasInicio__caloriasDiarias {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4rem;
+  border: 0.1rem solid var(--color-surface);
+  background-color: var(--color-on-surface);
+  width: 80%;
+  border-radius: 0.5rem;
+  height: 25%;
+}
+.sectionCaloriasInicio__caloriasPersonales {
+  margin-top: 4rem;
+  background-color: var(--color-on-surface);
+  border: 0.1rem solid var(--color-primary);
+  width: 80%;
+  border-radius: 0.5rem;
+  min-height: 5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem 7%;
+  gap: 12rem;
+}
+.sectionCaloriasInicio__caloriasPersonales .calorias {
+  padding: 0;
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.calorias {
+  padding-top: 1.5rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--color-surface);
+}
+
+.caloriasDiarias .calorias {
+  color: var(--color-surface);
+}
+
+.caloriasDiarias__sectionP {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  width: 85%;
+  gap: 12rem;
+}
+.caloriasDiarias__progressBar {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 80%;
+  accent-color: var(--color-primary);
   margin-top: 0.5rem;
-  padding: 0.6rem 0.9rem;
-  width: 100%;
-  max-width: 200px;
-  border-radius: 0.4rem;
-  border: none;
+  margin-bottom: 2rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+}
+.caloriasDiarias__progressBar::-moz-progress-bar {
+  background-color: var(--color-primary);
+}
+.caloriasDiarias__progressBar::-webkit-progress-value {
+  background-color: var(--color-primary);
+}
+.caloriasDiarias__progressBar::-webkit-progress-bar {
+  background-color: var(--color-surface);
+}
+
+.rutinas__articuloRutina {
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+  background-color: var(--color-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+  height: 80%;
+  width: 32%;
+  overflow: hidden;
+  box-shadow: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  padding: 1rem;
+  gap: 0.75rem;
+}
+.rutinas__articuloRutina:hover {
+  transform: translateY(-0.25rem);
+  box-shadow: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.4);
+}
+.rutinas__subtituloSecciones {
+  color: var(--color-on-surface);
+}
+
+.articuloRutina__tipoEjercicio {
+  width: 50%;
+  height: 50%;
+  background-color: var(--color-surface);
+}
+
+.ejercicios__imagen {
+  width: 50%;
+  height: 50%;
+  background-color: var(--color-surface);
+  display: block;
+  margin: 0 auto;
+}
+
+.ejercicios__card {
+  justify-content: center;
+}
+
+.rutinas__descripcion {
+  font-family: "Inter", sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--color-on-surface);
+  text-align: center;
+  margin-top: 0.75rem;
+  padding: 0 1rem;
+  line-height: 1.4;
+}
+
+.sectionCrearRutina__tituloSeciones {
+  color: var(--color-on-surface);
+}
+
+.mainInicio__EjercicioAñadirPeso {
+  padding-top: 1rem;
+  border-radius: 0.5rem;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 47%;
+  background-color: var(--color-on-surface);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mainInicio__EjercicioAñadirPeso:hover {
+  filter: brightness(1.1);
+}
+
+.EjercicioAñadirPeso__registroPeso {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 1.5rem;
+  border: 0.1rem solid var(--color-primary);
   background-color: var(--color-on-surface);
   color: var(--color-primary);
+  width: 80%;
+  border-radius: 0.5rem;
+  height: 25%;
+}
+
+.EjercicioAñadirPeso__registroPeso2 {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 1.5rem;
+  border: 0.1rem solid var(--color-surface);
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  width: 80%;
+  border-radius: 0.5rem;
+  height: 25%;
+}
+
+.registroPeso__sectionP {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  width: 90%;
+}
+
+.registroPeso__btn {
+  border: 0.1rem solid currentColor;
+  background-color: inherit;
+  color: inherit;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 500;
+  margin-left: 2rem;
+  transition: all 0.2s ease;
+}
+
+.registroPeso__btn:hover {
+  filter: brightness(1.1);
+}
+
+.registroPeso__texto {
+  padding-top: 0;
+  padding-bottom: 0;
+  color: inherit;
+  margin-left: 3rem;
+}
+
+.registroPeso__accion {
+  padding-top: 0;
+  padding-bottom: 0;
+  color: inherit;
+}
+
+.mensajes-enviados {
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  padding: 1.5rem 2rem;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
   font-family: "Inter", sans-serif;
-  font-size: 0.95rem;
+}
+.mensajes-enviados__titulo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+.mensajes-enviados__lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mensaje-card {
+  border: solid 0.1rem var(--color-primary);
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  padding: 0.8rem;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+}
+.mensaje-card__cabecera {
+  color: var(--color-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.mensaje-card__motivo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+.mensaje-card__borrar {
+  background-color: transparent;
+  border: 0.1rem solid var(--color-error);
+  color: var(--color-error);
+  padding: 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 0.2rem;
+}
+.mensaje-card__autor {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.mensaje-card__texto {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.mensaje-card__editar {
+  background-color: transparent;
+  border: 0.1rem solid var(--color-actualizar);
+  color: var(--color-actualizar);
+  padding: 0.4rem;
+  border-radius: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-right: 0.2rem;
+}
+.mensaje-card__editar:hover {
+  background-color: var(--color-actualizar);
+  color: var(--color-on-surface);
+}
+.mensaje-card__borrar:hover {
+  background-color: var(--color-error);
+  color: var(--color-on-surface);
+}
+
+.main-formularios--contacto > .main-formularios__mensajes {
+  margin-top: -1.5rem;
+}
+
+.rutina__mostrarEjercicios {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  margin-top: 28rem;
+  width: 38.5rem;
+  height: 31.25rem;
+  overflow-y: auto;
+  padding: 1rem;
+  gap: 1rem;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  border-radius: 0.5rem;
+  visibility: hidden;
+  border: solid 0.2rem var(--color-on-surface);
+}
+.rutina__mostrarEjercicios--visible {
+  visibility: visible;
+}
+
+.mostrarEjercicios__grupo {
+  font-size: 0.8rem;
+  margin: 0.5rem;
+  padding: 1.5rem;
+  background-color: var(--color-on-surface);
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-primary);
+  border-radius: 0.5rem;
+}
+
+.mostrarEjercicios__musculo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  padding: 0.5rem;
+  text-align: left;
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-surface);
+  background-color: var(--color-on-surface);
+  border-radius: 0.5rem;
   cursor: pointer;
 }
 
-.select-grupo option,
-.select-tipo option,
-.select-dificultad option {
+.mostrarEjercicios__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mostrarEjercicios__item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  background-color: var(--color-on-surface);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.mostrarEjercicios__nombre {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.mostrarEjercicios__descripcion {
+  font-size: 1.1rem;
+  color: var(--color-surface);
+}
+
+.contenedor-buscador {
+  width: 100%;
+  margin-bottom: 1rem;
+}
+
+.input-buscador {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border-radius: 0.5rem;
   background-color: var(--color-on-surface);
   color: var(--color-primary);
+}
+.input-buscador:focus {
+  border-color: var(--color-primary);
 }
 
 .contenedor-filtros {
   display: flex;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
   flex-wrap: wrap;
-  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.select-grupo,
+.select-tipo,
+.select-orden {
+  width: 25%;
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.5rem;
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  cursor: pointer;
 }
 
 .btn-filtrar {
-  padding: 0.6rem 1rem;
-  border-radius: 0.4rem;
-  border: none;
-  background-color: var(--color-primary);
-  color: var(--color-on-surface);
-  font-family: "Inter", sans-serif;
+  padding: 0.5rem;
   font-size: 0.95rem;
   font-weight: 600;
+  border-radius: 0.5rem;
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
   cursor: pointer;
-  white-space: nowrap;
+  min-width: 100px;
+}
+.btn-filtrar:hover {
+  filter: brightness(0.9);
 }
 
-.btn-filtrar:hover {
-  opacity: 0.9;
+.item__botonDetalles {
+  width: 25%;
+  padding: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  border: 1px solid var(--color-primary);
+  border-radius: 0.5rem;
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.cabecera__navegador {
+  display: flex;
+  justify-content: left;
+  width: 50%;
+  height: 100%;
+}
+.cabecera__imgInicioSesion {
+  width: 15%;
+  height: 100%;
+  align-items: center;
+}
+
+.navegador__cabeceraUl {
+  align-items: center;
+  justify-content: left;
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+.cabeceraUl__cabeceraLi {
+  list-style: none;
+  color: var(--color-surface);
+  width: 50%;
+  margin-right: 2rem;
+  margin-left: 2rem;
+}
+
+.titulo {
+  color: var(--color-surface);
+  font-family: "Inter", sans-serif;
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.subtitulo {
+  font-family: "Inter", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.sectionCrearRutina__rutinas {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 90%;
+  height: 70%;
+}
+
+.contenedorRutina__rutina {
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+  width: 85%;
+}
+
+.rutina__ejercicioCreado {
+  height: 10%;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  border: 0.1rem solid var(--color-primary);
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.rutina__ejercicioCreado2 {
+  height: 10%;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  border: 0.1rem solid var(--color-surface);
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.rutina__crearEjercicio {
+  height: 10%;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 1.5rem;
+  border: 0.1rem solid var(--color-surface);
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  width: 100%;
+  border-radius: 0.5rem;
+}
+.rutina__crearEjercicio2 {
+  height: 10%;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 1.5rem;
+  background-color: var(--color-primary);
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.ejercicioTexto {
+  margin-left: 2rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+.ejercicioSeries {
+  margin-right: 2rem;
+  margin-left: 2rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+.ejercicioAñadir {
+  margin-left: 2rem;
+  font-family: "Inter";
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+.articleColor {
+  height: 10%;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  background-color: var(--color-surface);
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.articleColor2 {
+  height: 10%;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  background-color: var(--color-primary);
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+.sectionInicioBotones__articleBotones {
+  width: 40%;
+  display: flex;
+  justify-content: space-around;
+  height: 40%;
+  align-items: center;
+}
+.sectionInicioBotones__tituloInicioBotones {
+  height: 50%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  color: var(--color-surface);
+  justify-content: space-around;
+}
+
+.articleBotones__botonPrimary {
+  background-color: var(--color-primary);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  height: 50%;
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+}
+.articleBotones__botonSurface {
+  background-color: var(--color-surface);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  height: 50%;
+  width: 45%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: inherit;
+}
+.articleBotones__boton {
+  width: 45%;
+  height: 100%;
+}
+
+.boton__botonPrimaryCrearRutina {
+  margin-bottom: 3rem;
+  background-color: var(--color-primary);
+  padding-bottom: 0.2rem;
+  border-radius: 0.5rem;
+  height: 35%;
+  width: 100%;
+  font-family: "Inter", sans-serif;
+  font-size: 1.2rem;
+  font-weight: 500;
 }
 
 /*# sourceMappingURL=main.css.map */

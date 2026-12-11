@@ -1,0 +1,252 @@
+.main-formularios {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem;
+  overflow-y: auto;
+
+  &--contacto {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2rem;
+
+    > .main-formularios__registro {
+      margin-top: -1.5rem;
+    }
+  }
+
+  &--registro {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+
+  &__registro {
+    width: 100%;
+    max-width: 48rem;
+  }
+  &__mensajes {
+    width: 100%;
+    max-width: 32rem;
+  }
+}
+
+.formulario {
+  height: auto;
+  background-color: var(--color-on-surface);
+  color: var(--color-surface);
+  padding: 5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  font-family: 'Inter';
+
+  &__boton {
+    background-color: var(--color-primary);
+    padding: 1.2rem 2.5rem;
+    width: 100%;
+    align-self: center;
+    border-radius: 0.5rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  &__cabecera {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  &__logo {
+    width: 5rem;
+    height: 5rem;
+    object-fit: contain;
+  }
+
+  &__titulo {
+    font-size: 1.8rem;
+  }
+
+  &__error,
+  &__exito {
+    margin-top: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+
+  &__grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    &--condiciones {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+  }
+
+  &__etiqueta-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  &__etiqueta {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-surface);
+
+    &--inline {
+      margin: 0;
+      cursor: pointer;
+    }
+  }
+
+  &__contador {
+    font-size: 0.8rem;
+    color: var(--color-surface);
+    opacity: 0.8;
+  }
+
+  &__campo {
+    width: 100%;
+    padding: 1.2rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: 'Inter', sans-serif;
+    font-size: 1.15rem;
+
+    &--textarea {
+      resize: vertical;
+      min-height: 5.5rem;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-primary);
+    }
+  }
+
+  &__checkbox {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+  }
+
+  &__error,
+  &__exito {
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  &__error {
+    color: var(--color-error);
+  }
+
+  &__exito {
+    color: var(--color-primary);
+  }
+
+  &__pie {
+    margin-top: 0.5rem;
+    text-align: center;
+  }
+
+  &__texto-pie {
+    font-size: 0.9rem;
+    color: var(--color-surface);
+  }
+
+  &__enlace {
+    color: var(--color-primary);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+.sesion-activa {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  max-width: 27.5rem;
+
+  &__titulo {
+    margin-top: 0.5rem;
+    font-size: 1.2rem;
+  }
+
+  &__nombre {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+  }
+}
+
+.grupo__error {
+  color: var(--color-error);
+  font-size: 0.85rem;
+}
+
+.grupo__editar {
+  color: var(--color-actualizar);
+  font-size: 0.85rem;
+}
+
+.ayuda {
+  width: 20%;
+  background-color: var(--color-on-surface);
+  border-radius: 0.5rem;
+  color: var(--color-surface);
+}
+
+.ayuda__texto {
+  margin: 1rem;
+  height: 15rem;
+  font-size: 1.1rem;
+  white-space: pre-wrap;
+}
+
+.ayuda__tituloBoton {
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.tituloBoton__titulo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-surface);
+    margin-left: 1rem;
+}
+
+.tituloBoton__boton {
+    margin: 0.5rem;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 0.5rem;
+    background-color: var(--color-on-surface);
+    color: var(--color-primary);
+    border: solid 0.1rem var(--color-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+  }

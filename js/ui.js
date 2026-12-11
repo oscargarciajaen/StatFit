@@ -13,8 +13,6 @@ const listaGrupos = [
     "Antebrazo"
 ];
 
-let listaOriginal = []
-
 export const listadoOculto = document.querySelector('.rutina__mostrarEjercicios');
 const detalles = document.querySelector('.detalleEjercicio');
 const card = document.querySelector('.detalleEjercicio__modal');
@@ -60,8 +58,8 @@ function limpiarDetalles() {
 }
 
 export async function implementarEjercicios(grupoNombre) {
-    limpiar();
-    listadoOculto.appendChild(ponerX(implementarMusculos));
+    ocultarDetalles();
+    limpiarDetalles();
 
     const params = new URLSearchParams();
     if (grupoNombre) {
@@ -70,13 +68,15 @@ export async function implementarEjercicios(grupoNombre) {
 
     const ejercicios = await obtenerTodos('ejercicios', params);
 
+    limpiar();
+    listadoOculto.appendChild(ponerX(() => implementarMusculos()));
+
     const ul = document.createElement("ul");
     ul.className = "mostrarEjercicios__lista";
 
-    if (ejercicios.length !== 0){
+    if (ejercicios.length !== 0) {
         ejercicios.forEach(element => {
-            const item = crearLiEjercicio(element)
-            ul.appendChild(item);
+            ul.appendChild(crearLiEjercicio(element));
         });
         listadoOculto.appendChild(ul);
     } else {
@@ -220,19 +220,23 @@ export function implementarMusculos(gruposAMostrar = null) {
     listadoOculto.appendChild(contenedorFiltros);
 
     grupos.forEach((it) => {
-        const grupo = document.createElement("div");
+        const grupo = document.createElement("article");
         grupo.className = "mostrarEjercicios__grupo";
 
+        const h1 = document.createElement("h1")
+        h1.textContent = it
         const btnMusculo = document.createElement("button");
         btnMusculo.type = "button";
-        btnMusculo.textContent = it;
+        btnMusculo.textContent =  "Mostrar ejercicios";
         btnMusculo.className = "mostrarEjercicios__musculo";
 
-        btnMusculo.addEventListener("click", () => {
+        btnMusculo.addEventListener("click", (e) => {
+            e.stopPropagation();
             implementarEjercicios(it);
         });
 
-        grupo.appendChild(btnMusculo);
+        grupo.appendChild(h1);
+        grupo.appendChild(btnMusculo)
         listadoOculto.appendChild(grupo);
     });
 
@@ -281,7 +285,7 @@ export function implementarMusculos(gruposAMostrar = null) {
 function mostrarError(seccion){
     const errorExiste = seccion.querySelector(".error")
     if (errorExiste === null){
-        const error = document.createElement("p")
+        const error = document.createElement("p") 
         error.className="error"
         error.style.color = "red"
         error.textContent = "No hay coincidencias"
@@ -305,11 +309,15 @@ function crearLiEjercicio(element){
         descripcion.className = "mostrarEjercicios__descripcion";
         descripcion.textContent = element.descripcion;
 
-        item.addEventListener("click", () => {
+        const botonDetalles = document.createElement("button");
+        botonDetalles.className = "item__botonDetalles"
+        botonDetalles.textContent = "Mostrar Detalles"
+
+        botonDetalles.addEventListener("click", () => {
             construirDetalles(element);
             mostrarDetalles();
         }); 
 
-        item.append(nombre, descripcion);
+        item.append(nombre, descripcion, botonDetalles);
         return item
 }

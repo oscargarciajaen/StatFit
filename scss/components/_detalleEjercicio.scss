@@ -6,8 +6,7 @@
   align-items: center;
   justify-content: center;
   padding: 1.5rem;
-  background-color: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(4px);
+  background-color: var(--color-on-surface);
   visibility: visible;
 
   &--oculto {
@@ -15,50 +14,53 @@
   }
 
   &__modal {
-    width: min(100%, 460px);
+    width: min(100%, 28.75rem);
     max-height: 90vh;
     overflow-y: auto;
     padding: 1.5rem;
     border-radius: 0.75rem;
-    background-color: var(--color-surface, #2f323a);
-    color: var(--color-on-surface, #f4f6f8);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    font-family: "Inter", system-ui, sans-serif;
+    background-color: var(--color-on-surface);
+    color: var(--color-surface);
+    border: 0.1rem solid var(--color-primary);
+    font-family: "Inter";
     display: flex;
     flex-direction: column;
-    gap: 1rem;
   }
 
   &__nombre {
-    margin: 0;
     font-size: 1.35rem;
     font-weight: 700;
-    color: var(--color-on-surface, #f4f6f8);
+    color: var(--color-surface);
+    margin-bottom: 1rem;
   }
 
   &__img {
     width: 100%;
-    max-height: 280px;
-    object-fit: cover;
+    max-height: 17.5rem;
     border-radius: 0.5rem;
-    background-color: #ffffff;
+    margin-bottom: 1rem;
   }
 
   &__descripcion {
     margin: 0;
-    line-height: 1.55;
-    font-size: 0.95rem;
-    color: var(--color-on-surface, #f4f6f8);
+    line-height: 1.5;
+    font-size: 1rem;
+    color: var(--color-surface);
   }
 }
 
 .boton__volver {
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.2rem;
   align-self: flex-end;
   margin: 0;
   cursor: pointer;
   font-weight: 700;
   font-size: 1.2rem;
   line-height: 1;
-  color: var(--color-on-surface, #f4f6f8);
+  border: solid 0.2rem var(--color-error);
+  border-radius: 0.5rem;
+  color: var(--color-error);
 }
