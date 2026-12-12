@@ -1,5 +1,7 @@
-.sectionInicioCaloriasEjercicios {
-  &__sectionCrearRutina {
+@use "../../tools/mixins" as *;
+
+.seccionEjercicios {
+  &__crearRutina {
     padding-top: 1rem;
     justify-content: space-around;
     border-radius: 0.5rem;
@@ -12,8 +14,8 @@
   }
 }
 
-.sectionCaloriasInicio {
-  &__caloriasDiarias {
+.seccionCalorias {
+  &__diarias {
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -26,7 +28,7 @@
     height: 25%;
   }
 
-  &__caloriasPersonales {
+  &__personales {
     margin-top: 4rem;
     background-color: var(--color-on-surface);
     border: 0.1rem solid var(--color-primary);
@@ -40,7 +42,7 @@
     padding: 1rem 7%;
     gap: 12rem;
 
-    .calorias {
+    .etiquetaCalorias {
       padding: 0;
       margin: 0;
       color: var(--color-primary);
@@ -48,21 +50,21 @@
   }
 }
 
-.calorias {
+.etiquetaCalorias {
   padding-top: 1.5rem;
-  font-family: 'Inter', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 500;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
   color: var(--color-surface);
 }
 
-.caloriasDiarias .calorias {
+.diarias .etiquetaCalorias {
   color: var(--color-surface);
 }
 
-.caloriasDiarias {
+.diarias {
 
-  &__sectionP {
+  &__resumen {
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -71,7 +73,7 @@
     gap: 12rem;
   }
 
-  &__progressBar {
+  &__barra {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -93,5 +95,41 @@
     &::-webkit-progress-bar {
       background-color: var(--color-surface);
     }
+  }
+}
+
+@include until($bp-md) {
+  .seccionCalorias__titulo {
+    font-size: var(--font-size-xl);
+  }
+
+  .seccionCalorias__diarias {
+    margin-top: 0;
+    width: 95%;
+    height: auto;
+  }
+
+  .seccionCalorias__personales {
+    margin-top: 0;
+    width: 95%;
+    min-height: 5rem;
+    padding: 0.75rem 2rem;
+    gap: 2rem;
+  }
+
+  .etiquetaCalorias {
+    font-size: var(--font-size-sm);
+    padding-top: 0.5rem;
+  }
+
+  .diarias__resumen {
+    gap: 2rem;
+    width: 95%;
+  }
+
+  .diarias__barra {
+    width: 90%;
+    margin-top: 0.5rem;
+    margin-bottom: 1rem;
   }
 }

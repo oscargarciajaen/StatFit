@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Inicia sesión en StatFit para acceder a tus rutinas.">
     <link rel="stylesheet" href="css/main.css">
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
     <title>StatFit — Iniciar sesión</title>
@@ -14,28 +16,28 @@
         <img class="logo" src="assets/logo.png" alt="Logo">
     </section>
     <nav class="cabecera__navegador">
-        <ul class="navegador__cabeceraUl">
-            <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
-            <li class="cabeceraUl__cabeceraLi btn-tema-li">
-                <button id="btnTema" class="btn-tema">
-                    <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+        <ul class="navegador__lista">
+            <li class="navegador__item"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+            <li class="navegador__item"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+            <li class="navegador__item"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+            <li class="navegador__item"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+            <li class="navegador__item navegador__itemTema">
+                <button class="tema__boton" type="button" aria-label="Cambiar tema">
+                    <span class="iconify tema__icono" data-icon="mingcute:full-moon-fill" aria-hidden="true"></span>
                 </button>
             </li>
         </ul>
-        <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
+        <a href="acceso.html"><img class="cabecera__imagenSesion" src="/assets/iconoSesion.png" alt="Iniciar sesión"></a>
     </nav>
 </header>
-<main class="main-formularios main-formularios--acceso">
-    <section class="main-formularios__registro" aria-labelledby="titulo-acceso">
-        <form class="formulario" id="form-acceso" action="#" method="POST" novalidate>
+<main class="formularios formularios--acceso">
+    <section class="formularios__registro" aria-labelledby="titulo-acceso">
+        <form class="formulario" action="#" method="POST" novalidate>
             <header class="formulario__cabecera">
                 <img class="formulario__logo" src="assets/logo.png" alt="Logo">
                 <h1 class="formulario__titulo" id="titulo-acceso">Iniciar sesión</h1>
-                <p class="formulario__error" id="error-acceso" hidden></p>
-                <p class="formulario__exito" id="exito-acceso" hidden></p>
+                <p class="formulario__error" hidden></p>
+                <p class="formulario__exito" hidden></p>
             </header>
 
             <article class="formulario__grupo">
@@ -56,17 +58,17 @@
             <button class="formulario__boton" type="submit">Iniciar sesión</button>
 
             <p class="formulario__pie">
-              <span class="formulario__texto-pie">¿No tienes cuenta?</span>
+              <span class="formulario__textoPie">¿No tienes cuenta?</span>
               <a href="registro.html" class="formulario__enlace">Regístrate</a>
             </p>
 
         </form>
     </section>
 
-    <section class="sesion-activa" id="sesion-activa" hidden>
-        <h2 class="sesion-activa__titulo">Sesión iniciada</h2>
-        <p class="sesion-activa__nombre" id="usuario-sesion-nombre"></p>
-        <button class="formulario__boton" id="btn-cerrar-sesion" type="button">Cerrar sesión</button>
+    <section class="sesion" hidden>
+        <h2 class="sesion__titulo">Sesión iniciada</h2>
+        <p class="sesion__nombre"></p>
+        <button class="formulario__boton sesion__botonCerrar" type="button">Cerrar sesión</button>
     </section>
 </main>
 <script src="js/tema.js"></script>

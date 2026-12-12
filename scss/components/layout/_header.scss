@@ -1,3 +1,5 @@
+@use "../../tools/mixins" as *;
+
 .cabecera {
   display: flex;
   flex-direction: row;
@@ -30,9 +32,9 @@
     }
   }
 
-  &__imgInicioSesion,
-  &__ImgInicioSesion,
-  .cabeceraUl__imgInicioSesion {
+  &__imagenSesionAntigua,
+  &__imagenSesion,
+  .navegador__imagenSesion {
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -41,23 +43,25 @@
     display: block;
   }
 
-  @media (max-width: 768px) {
+  @include until($bp-md) {
     flex-direction: row;
     flex-wrap: nowrap;
     height: auto;
-    padding: 0.4rem 0.2rem;
+    padding: 0.8rem 0.2rem;
     gap: 0.3rem;
     align-items: center;
     justify-content: center;
 
     .logo {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 3rem;
+      height: 3rem;
       margin-left: 0;
     }
 
     &__navegador {
       width: auto;
+      height: auto;
+      align-items: center;
       justify-content: center;
       gap: 0.05rem;
       padding: 0 0.05rem;
@@ -65,12 +69,11 @@
       order: 2;
     }
 
-    &__imgInicioSesion,
-    &__ImgInicioSesion,
-    .cabeceraUl__imgInicioSesion {
+    &__imagenSesionAntigua,
+    &__imagenSesion,
+    .navegador__imagenSesion {
       width: 2rem;
       height: 2rem;
-      margin-top: 0.2rem;
       margin-right: 0.4rem;
       order: 3;
     }
@@ -80,10 +83,10 @@
     }
   }
 
-  @media (max-width: 480px) {
+  @include until($bp-sm) {
     .logo {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 3rem;
+      height: 3rem;
     }
 
     &__navegador {
@@ -91,12 +94,39 @@
       gap: 0.1rem;
     }
 
-    &__imgInicioSesion,
-    &__ImgInicioSesion,
-    .cabeceraUl__imgInicioSesion {
+    &__imagenSesionAntigua,
+    &__imagenSesion,
+    .navegador__imagenSesion {
       width: 2.5rem;
       height: 2.5rem;
       margin-right: 0.5rem;
+    }
+  }
+}
+
+@include from($bp-md) {
+  .cabecera {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-rows: minmax(0, 1fr);
+
+    > section {
+      justify-self: start;
+    }
+
+    > .cabecera__navegador {
+      display: contents;
+
+      > a {
+        grid-column: 3;
+        justify-self: end;
+        width: 7rem;
+      }
+    }
+
+    .navegador__lista {
+      grid-column: 2;
+      width: auto;
     }
   }
 }

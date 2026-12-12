@@ -10,11 +10,11 @@ const COLECCION = "usuarios"
 const nombre = document.querySelector("#nombre-acceso")
 const correo = document.querySelector("#correo-acceso")
 const boton = document.querySelector(".formulario__boton")
-const errorAcceso = document.querySelector("#error-acceso")
-const exitoAcceso = document.querySelector("#exito-acceso")
-const sesionActiva = document.querySelector("#sesion-activa")
-const nombreSesion = document.querySelector("#usuario-sesion-nombre")
-const btnCerrar = document.querySelector("#btn-cerrar-sesion")
+const errorAcceso = document.querySelector(".formulario__error")
+const exitoAcceso = document.querySelector(".formulario__exito")
+const sesionActiva = document.querySelector(".sesion")
+const nombreSesion = document.querySelector(".sesion__nombre")
+const btnCerrar = document.querySelector(".sesion__botonCerrar")
 
 nombre.addEventListener("blur", () => {
     nombre.dataset.tocado = "true"
@@ -40,10 +40,8 @@ nombre.addEventListener("input", () => {
 function mostrarErrorNombre(error) {
     limpiarErrorNombre()
     const grupo = nombre.parentElement
-    const idError = "error-nombre"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -82,10 +80,8 @@ correo.addEventListener("input", () => {
 function mostrarErrorCorreo(error) {
     limpiarErrorCorreo()
     const grupo = correo.parentElement
-    const idError = "error-correo"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)

@@ -17,7 +17,7 @@ import {
 const COLECCION = "usuarios"
 
 const contenedor = document.querySelector("#texto-ayuda")
-const formulario = document.querySelector("#form-registro")
+const formulario = document.querySelector(".formulario--registro")
 const nombre = document.querySelector("#nombre")
 const correo = document.querySelector("#correo")
 const password = document.querySelector("#password")
@@ -50,10 +50,8 @@ nombre.addEventListener("input", () => {
 function mostrarErrorNombre(error) {
     limpiarErrorNombre()
     const grupo = document.querySelector(".formulario__grupo")
-    const idError = "error-nombre"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -91,10 +89,8 @@ correo.addEventListener("blur", () => {
 function mostrarErrorCorreo(error) {
     limpiarErrorCorreo()
     const grupo = correo.parentElement
-    const idError = "error-correo"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -131,10 +127,8 @@ password.addEventListener("input", () => {
 function mostrarErrorContraseña(error) {
     limpiarErrorContraseña()
     const grupo = password.parentElement
-    const idError = "error-password"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
 
@@ -172,10 +166,8 @@ cpassword.addEventListener("input", () => {
 function mostrarErrorContraseñaConfirmacion(error) {
     limpiarErrorContraseñaConfirmacion()
     const grupo = cpassword.parentElement
-    const idError = "error-confirm-password"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
 
@@ -213,10 +205,8 @@ fecha.addEventListener("input", () => {
 function mostrarErrorFecha(error) {
     limpiarErrorFecha()
     const grupo = fecha.parentElement
-    const idError = "error-fecha"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
 
@@ -255,10 +245,8 @@ function aceptado() {
 function mostrarErrorCondiciones(error) {
     limpiarErrorCondiciones()
     const grupo = condiciones.parentElement
-    const idError = "error-condiciones"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
 
@@ -314,7 +302,7 @@ boton.addEventListener("click", async (e) => {
 
 async function mostrarUsuarios() {
     const todos = await obtenerTodos(COLECCION)
-    const listaUsuarios = document.querySelector("#lista-usuarios")
+    const listaUsuarios = document.querySelector(".mensajes__lista")
     while (listaUsuarios.firstChild) {
         listaUsuarios.removeChild(listaUsuarios.lastChild)
     }
@@ -322,20 +310,20 @@ async function mostrarUsuarios() {
     todos.forEach( it => {
 
         const articleUsuario = document.createElement("article")
-        articleUsuario.className = "mensaje-card"
+        articleUsuario.className = "mensaje"
 
         const header = document.createElement("header")
-        header.className = "mensaje-card__cabecera"
+        header.className = "mensaje__cabecera"
 
         const nombreUsuario = document.createElement("h3")
-        nombreUsuario.className = "mensaje-card__motivo"
+        nombreUsuario.className = "mensaje__motivo"
         nombreUsuario.textContent = it.nombre
 
         const sectionAcciones = document.createElement("section")
-        sectionAcciones.className = "mensaje-card__acciones"
+        sectionAcciones.className = "mensaje__acciones"
 
         const editarButton = document.createElement("Button")
-        editarButton.className = "mensaje-card__editar"
+        editarButton.className = "mensaje__editar"
         editarButton.textContent= "Editar"
 
         editarButton.addEventListener("click", () => {
@@ -396,7 +384,7 @@ async function mostrarUsuarios() {
         })
 
         const borrarButton = document.createElement("Button")
-        borrarButton.className = "mensaje-card__borrar"
+        borrarButton.className = "mensaje__borrar"
         borrarButton.textContent= "Borrar"
 
         borrarButton.addEventListener("click", async () => {
@@ -406,15 +394,15 @@ async function mostrarUsuarios() {
         })
 
         const pGmail = document.createElement("p")
-        pGmail.className = "mensaje-card__autor"
+        pGmail.className = "mensaje__autor"
         pGmail.textContent = it.correo
 
         const pId = document.createElement("p")
-        pId.className = "mensaje-card__autor"
+        pId.className = "mensaje__autor"
         pId.textContent = it.id
 
         const pFecha = document.createElement("p")
-        pFecha.className = "mensaje-card__texto"
+        pFecha.className = "mensaje__texto"
         pFecha.textContent = "Nacimiento: " + it.fechaNacimiento
 
         sectionAcciones.appendChild(editarButton)
@@ -462,7 +450,7 @@ function ocultarAyuda(){
     btnAyuda.textContent = "Mostrar ayuda"
 }
 
-const btnAyuda = document.querySelector("#boton-ayuda")
+const btnAyuda = document.querySelector(".ayuda__boton")
 btnAyuda.addEventListener('click', () => {
     if (btnAyuda.textContent !== "Ocultar"){
         mostrarAyuda()

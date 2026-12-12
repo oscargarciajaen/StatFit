@@ -1,17 +1,19 @@
+@use "../../tools/mixins" as *;
+
 .titulo {
   color: var(--color-surface);
-  font-family: 'Inter', sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
 }
 
 .subtitulo {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.125rem;
-  font-weight: 500;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
 }
 
-.sectionCrearRutina {
+.crearRutina {
   &__rutinas {
     display: flex;
     align-items: center;
@@ -21,7 +23,7 @@
   }
 }
 
-.contenedorRutina {
+.contenedor {
   &__rutina {
     height: 90%;
     display: flex;
@@ -32,7 +34,7 @@
 }
 
 .rutina {
-  &__ejercicioCreado {
+  &__ejercicio {
     height: 10%;
     align-items: center;
     display: flex;
@@ -46,7 +48,7 @@
     border-radius: 0.5rem;
   }
 
-  &__ejercicioCreado2 {
+  &__ejercicioAlterno {
     height: 10%;
     align-items: center;
     display: flex;
@@ -60,7 +62,7 @@
     border-radius: 0.5rem;
   }
 
-  &__crearEjercicio {
+  &__crear {
     height: 10%;
     align-items: center;
     display: flex;
@@ -74,7 +76,7 @@
     border-radius: 0.5rem;
   }
 
-  &__crearEjercicio2 {
+  &__crearDos {
     height: 10%;
     align-items: center;
     display: flex;
@@ -87,32 +89,32 @@
   }
 }
 
-.ejercicioTexto {
+.ejercicio__textoComun {
   margin-left: 2rem;
-  font-family: 'Inter', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
   color: inherit;
 }
 
-.ejercicioSeries {
+.ejercicio__seriesComun {
   margin-right: 2rem;
   margin-left: 2rem;
-  font-family: 'Inter', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
   color: inherit;
 }
 
-.ejercicioAñadir {
+.crear__textoAnadir {
   margin-left: 2rem;
-  font-family: 'Inter';
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-medium);
   color: inherit;
 }
 
-.articleColor {
+.acciones__colorUno {
   height: 10%;
   align-items: center;
   display: flex;
@@ -124,7 +126,7 @@
   border-radius: 0.5rem;
 }
 
-.articleColor2 {
+.acciones__colorDos {
   height: 10%;
   align-items: center;
   display: flex;
@@ -136,18 +138,50 @@
   border-radius: 0.5rem;
 }
 
-@media (max-width: 48rem) {
+@include until($bp-md) {
   .titulo {
-    font-size: 1.5rem;
+    font-size: var(--font-size-xl);
   }
 
   .subtitulo {
-    font-size: 1rem;
+    font-size: var(--font-size-md);
   }
 
-  .ejercicioTexto,
-  .ejercicioSeries,
-  .ejercicioAñadir {
-    font-size: 1.1rem;
+  .contenedor__rutina {
+    height: auto;
+    margin-top: 0;
+    width: 92%;
+    gap: 1rem;
+  }
+
+  .rutina__ejercicio,
+  .rutina__ejercicioAlterno,
+  .rutina__crear,
+  .rutina__crearDos {
+    height: auto;
+    min-height: 3.5rem;
+    margin-top: 0;
+    padding: 0.5rem 0;
+    gap: 0.5rem;
+  }
+
+  .ejercicio__textoComun,
+  .ejercicio__seriesComun,
+  .crear__textoAnadir {
+    font-size: var(--font-size-lg);
+  }
+
+  .ejercicio__textoComun {
+    margin-left: 1rem;
+  }
+
+  .ejercicio__seriesComun {
+    margin-left: 0.5rem;
+    margin-right: 1rem;
+    white-space: nowrap;
+  }
+
+  .crear__textoAnadir {
+    margin-left: 0;
   }
 }

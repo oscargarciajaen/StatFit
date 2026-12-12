@@ -1,4 +1,6 @@
-.main-formularios {
+@use "../../tools/mixins" as *;
+
+.formularios {
   height: 90vh;
   display: flex;
   justify-content: center;
@@ -12,7 +14,7 @@
     align-items: flex-start;
     gap: 2rem;
 
-    > .main-formularios__registro {
+    > .formularios__registro {
       margin-top: -1.5rem;
     }
   }
@@ -43,7 +45,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.6rem;
-  font-family: 'Inter';
+  font-family: var(--font-family-base);
 
   &__boton {
     background-color: var(--color-primary);
@@ -51,8 +53,8 @@
     width: 100%;
     align-self: center;
     border-radius: 0.5rem;
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
     cursor: pointer;
   }
 
@@ -71,14 +73,14 @@
   }
 
   &__titulo {
-    font-size: 1.8rem;
+    font-size: var(--font-size-xl);
   }
 
   &__error,
   &__exito {
     margin-top: 0.6rem;
-    font-size: 0.95rem;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
   }
 
   &__grupo {
@@ -95,25 +97,25 @@
     }
   }
 
-  &__etiqueta-cabecera {
+  &__etiquetaCabecera {
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
   &__etiqueta {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
     color: var(--color-surface);
 
-    &--inline {
+    &--enLinea {
       margin: 0;
       cursor: pointer;
     }
   }
 
   &__contador {
-    font-size: 0.8rem;
+    font-size: var(--font-size-xs);
     color: var(--color-surface);
     opacity: 0.8;
   }
@@ -124,21 +126,24 @@
     border-radius: 0.5rem;
     background-color: var(--color-surface);
     color: var(--color-on-surface);
-    font-family: 'Inter', sans-serif;
-    font-size: 1.15rem;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-lg);
 
-    &--textarea {
+    &--areaTexto {
       resize: vertical;
       min-height: 5.5rem;
     }
 
     &:focus {
-      outline: none;
       border-color: var(--color-primary);
+    }
+
+    &:has(~ .grupo__error) {
+      box-shadow: 0 0 0 0.15rem var(--color-error);
     }
   }
 
-  &__checkbox {
+  &__casilla {
     width: 1.1rem;
     height: 1.1rem;
     accent-color: var(--color-primary);
@@ -148,8 +153,8 @@
   &__error,
   &__exito {
     margin-top: 0.5rem;
-    font-size: 0.85rem;
-    font-weight: 600;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
   }
 
   &__error {
@@ -165,58 +170,58 @@
     text-align: center;
   }
 
-  &__texto-pie {
-    font-size: 0.9rem;
+  &__textoPie {
+    font-size: var(--font-size-sm);
     color: var(--color-surface);
   }
 
   &__enlace {
     color: var(--color-primary);
-    font-weight: 600;
+    font-weight: var(--font-weight-bold);
     text-decoration: underline;
   }
 }
 
-.sesion-activa {
+.sesion {
   margin-left: 2rem;
   margin-top: 1.5rem;
   padding: 1rem;
   border-radius: 0.5rem;
   background-color: var(--color-on-surface);
   color: var(--color-surface);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-family-base);
   text-align: center;
   max-width: 27.5rem;
 
   &__titulo {
     margin-top: 0.5rem;
-    font-size: 1.2rem;
+    font-size: var(--font-size-lg);
   }
 
   &__nombre {
     margin: 0 0 1rem;
-    font-size: 1rem;
+    font-size: var(--font-size-md);
   }
 }
 
 .grupo__error {
   color: var(--color-error);
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
 }
 
 .grupo__editar {
   color: var(--color-actualizar);
-  font-size: 0.85rem;
+  font-size: var(--font-size-sm);
 }
 
-.tituloBoton__titulo {
-    font-size: 1.8rem;
-    font-weight: 700;
+.ayuda__titulo {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
     color: var(--color-surface);
     margin-left: 1rem;
 }
 
-.tituloBoton__boton {
+.ayuda__boton {
     margin: 0.5rem;
     padding: 0.8rem;
     border: none;
@@ -224,8 +229,146 @@
     background-color: var(--color-on-surface);
     color: var(--color-primary);
     border: solid 0.1rem var(--color-primary);
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
     cursor: pointer;
   }
+
+@include until($bp-md) {
+  .formularios {
+    height: auto;
+    padding: 1rem;
+    gap: 1rem;
+    overflow-y: visible;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    &--contacto > .formularios__registro {
+      margin-top: 0;
+    }
+
+    &--registro > .formularios__mensajes {
+      order: 3;
+    }
+
+    &__registro,
+    &__mensajes {
+      max-width: none;
+    }
+  }
+
+  .formulario {
+    padding: 1.75rem 1.25rem;
+    gap: 1.1rem;
+
+    &__logo {
+      width: 4rem;
+      height: 4rem;
+    }
+
+    &__titulo {
+      font-size: var(--font-size-xl);
+      text-align: center;
+    }
+
+    &__etiqueta {
+      font-size: var(--font-size-md);
+    }
+
+    &__campo {
+      padding: 0.85rem;
+      font-size: var(--font-size-md);
+    }
+
+    &__boton {
+      padding: 1rem;
+      font-size: var(--font-size-lg);
+    }
+  }
+
+  .sesion {
+    order: -1;
+    margin: 0;
+    max-width: none;
+  }
+
+  .ayuda__titulo {
+    font-size: var(--font-size-xl);
+  }
+}
+
+@include from($bp-md) {
+  .formularios {
+    height: auto;
+    min-height: 90vh;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 48rem), (max-height: 56rem) {
+  .formularios {
+    padding-block: 0.75rem;
+  }
+
+  .formulario {
+    padding-block: clamp(0.75rem, 2.5vh, 1.5rem);
+    gap: clamp(0.35rem, 1.3vh, 0.8rem);
+
+    &__cabecera {
+      gap: 0.2rem;
+      margin-bottom: 0;
+    }
+
+    &__logo {
+      width: clamp(2.25rem, 6vh, 3.5rem);
+      height: clamp(2.25rem, 6vh, 3.5rem);
+    }
+
+    &__titulo {
+      font-size: var(--font-size-lg);
+    }
+
+    &__grupo {
+      gap: 0.2rem;
+
+      &--condiciones {
+        margin-top: 0;
+      }
+    }
+
+    &__etiqueta {
+      font-size: var(--font-size-sm);
+    }
+
+    &__campo {
+      padding: clamp(0.4rem, 1.3vh, 0.7rem) 0.8rem;
+      font-size: var(--font-size-sm);
+
+      &--areaTexto {
+        min-height: 3.25rem;
+      }
+    }
+
+    &__boton {
+      padding: clamp(0.5rem, 1.6vh, 0.8rem);
+      font-size: var(--font-size-md);
+    }
+
+    &__pie {
+      margin-top: 0;
+    }
+  }
+}
+
+@include from($bp-md) {
+  html:has(.formularios) {
+    overflow-y: auto;
+  }
+
+  body:has(.formularios) {
+    overflow: visible;
+  }
+}

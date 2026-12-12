@@ -7,19 +7,23 @@ a {
   }
 }
 
-body {
-  background-color: var(--color-background);
-  height: 100vh;
-  font-family: 'Inter', sans-serif;
+:focus-visible {
+  outline: 0.15rem solid var(--color-primary);
+  outline-offset: 0.2rem;
 }
 
-.btn-tema {
+body {
+  background-color: var(--color-background);
+  font-family: var(--font-family-base);
+}
+
+.tema__boton {
   background: transparent;
   border: none;
   padding: 0.4rem;
   cursor: pointer;
-  color: var(--color-surface);
-  font-size: 1.5rem;
+  color: light-dark(var(--color-surface), #F4B400);
+  font-size: var(--font-size-xl);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -31,15 +35,15 @@ body {
   }
 }
 
-#iconoTema {
+.tema__icono {
   color: inherit;
-  font-size: 1.5rem;
+  font-size: var(--font-size-xl);
   transition: transform 0.25s ease, color 0.25s ease;
 
   svg {
     width: 1.5rem;
     height: 1.5rem;
-    fill: currentColor !important;
+    fill: currentColor;
     color: inherit;
   }
 
@@ -48,6 +52,8 @@ body {
   }
 }
 
-[data-theme="oscuro"] .btn-tema {
-  color: #F4B400;
+:disabled,
+[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
 }

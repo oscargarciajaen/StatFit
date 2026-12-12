@@ -16,81 +16,81 @@
     <img class="logo" src="assets/logo.png" alt="Logo">
   </section>
   <nav class="cabecera__navegador" aria-label="Navegación principal">
-    <ul class="navegador__cabeceraUl">
-      <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
-      <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
-      <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
-      <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
-      <li class="cabeceraUl__cabeceraLi btn-tema-li">
-        <button id="btnTema" class="btn-tema">
-          <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+    <ul class="navegador__lista">
+      <li class="navegador__item"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+      <li class="navegador__item"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+      <li class="navegador__item"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+      <li class="navegador__item"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+      <li class="navegador__item navegador__itemTema">
+        <button class="tema__boton" type="button" aria-label="Cambiar tema">
+          <span class="iconify tema__icono" data-icon="mingcute:full-moon-fill" aria-hidden="true"></span>
         </button>
       </li>
     </ul>
-    <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
+    <a href="acceso.html"><img class="cabecera__imagenSesion" src="/assets/iconoSesion.png" alt="Iniciar sesión"></a>
   </nav>
 </header>
 
-<main class="mainInicio">
+<main class="componentes">
 
   <!-- NAVEGACIÓN -->
-  <section id="componente-nav">
-    <h2>Navegación</h2>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Navegación</h2>
     <nav class="cabecera__navegador" aria-label="Ejemplo navegación">
-      <ul class="navegador__cabeceraUl">
-        <li class="cabeceraUl__cabeceraLi"><a href="#" class="navegador__enlace" aria-current="page">Inicio</a></li>
-        <li class="cabeceraUl__cabeceraLi"><a href="#" class="navegador__enlace">Ejercicios</a></li>
-        <li class="cabeceraUl__cabeceraLi"><a href="#" class="navegador__enlace" disabled>Desactivado</a></li>
+      <ul class="navegador__lista">
+        <li class="navegador__item"><a href="#" class="navegador__enlace" aria-current="page">Inicio</a></li>
+        <li class="navegador__item"><a href="#" class="navegador__enlace">Ejercicios</a></li>
+        <li class="navegador__item"><a href="#" class="navegador__enlace" aria-disabled="true">Desactivado</a></li>
       </ul>
     </nav>
   </section>
 
   <!-- BOTÓN TEMA -->
-  <section id="componente-btn-tema">
-    <h2>Botón tema</h2>
-    <button class="btn-tema">
-      <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Botón tema</h2>
+    <button class="tema__boton" type="button" aria-label="Cambiar tema">
+      <span class="iconify tema__icono" data-icon="mingcute:full-moon-fill" aria-hidden="true"></span>
     </button>
-    <button class="btn-tema" disabled>Desactivado</button>
+    <button class="tema__boton" type="button" disabled>Desactivado</button>
   </section>
 
   <!-- SECCIÓN BOTONES INICIO -->
-  <section id="componente-botones-inicio">
-    <h2>Botones inicio</h2>
-    <section class="mainInicio__sectionInicioBotones">
-      <article class="sectionInicioBotones__tituloInicioBotones seccionPrincipal">
-        <h1 class="tituloInicioBotones__tituloSeciones titulo">Es el momento de tu cambio físico</h1>
-        <p class="tituloInicioBotones__subtituloSeciones subtitulo">Guarda tu progreso registrando tus ejercicios</p>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Botones inicio</h2>
+    <section class="inicio__seccionBotones">
+      <article class="seccionBotones__portada seccionBotones__principal">
+        <h1 class="portada__titulo titulo">Es el momento de tu cambio físico</h1>
+        <p class="portada__subtitulo subtitulo">Guarda tu progreso registrando tus ejercicios</p>
       </article>
-      <article class="sectionInicioBotones__articleBotones">
-        <a href="registro.html" class="articleBotones__botonPrimary">Registrarse</a>
-        <a href="acceso.html" class="articleBotones__botonSurface">Iniciar sesión</a>
-        <div class="articleBotones__boton" style="height:100%;"></div>
+      <article class="seccionBotones__acciones">
+        <a href="registro.html" class="acciones__botonPrimario">Registrarse</a>
+        <a href="acceso.html" class="acciones__botonSuperficie">Iniciar sesión</a>
+        <section class="acciones__hueco" style="height:100%;"></section>
       </article>
     </section>
   </section>
 
   <!-- CREAR RUTINA (inicio) -->
-  <section id="componente-crear-rutina">
-    <h2>Crear rutina</h2>
-    <section class="mainInicio__sectionInicioCaloriasEjercicios">
-      <section class="sectionInicioCaloriasEjercicios__sectionCrearRutina">
-        <h1 class="sectionCrearRutina__tituloSeciones titulo">Creación de rutinas</h1>
-        <section class="sectionCrearRutina__rutinas">
-          <article class="rutinas__articuloRutina">
-            <img class="articuloRutina__tipoEjercicio" src="assets/calisteniaOscuro.png" alt="Calistenia">
-            <p class="articuloRutina__subtituloSecciones subtitulo">Calistenia</p>
-            <p class="rutinas__descripcion">Entrena con tu propio peso corporal, sin necesidad de equipamiento.</p>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Crear rutina</h2>
+    <section class="inicio__seccionEjercicios">
+      <section class="seccionEjercicios__crearRutina">
+        <h1 class="crearRutina__titulo titulo">Creación de rutinas</h1>
+        <section class="crearRutina__rutinas">
+          <article class="tipos__tarjeta">
+            <img class="tipos__imagen" src="assets/calisteniaOscuro.png" alt="Calistenia">
+            <p class="tipos__subtitulo subtitulo">Calistenia</p>
+            <p class="tipos__descripcion">Entrena con tu propio peso corporal, sin necesidad de equipamiento.</p>
           </article>
-          <article class="rutinas__articuloRutina">
-            <img class="articuloRutina__tipoEjercicio" src="assets/casaOscuro.png" alt="Casa">
-            <p class="articuloRutina__subtituloSecciones subtitulo">Casa</p>
-            <p class="rutinas__descripcion">Rutinas diseñadas para hacer en casa con materiales cotidianos.</p>
+          <article class="tipos__tarjeta">
+            <img class="tipos__imagen" src="assets/casaOscuro.png" alt="Casa">
+            <p class="tipos__subtitulo subtitulo">Casa</p>
+            <p class="tipos__descripcion">Rutinas diseñadas para hacer en casa con materiales cotidianos.</p>
           </article>
-          <article class="rutinas__articuloRutina">
-            <img class="articuloRutina__tipoEjercicio" src="assets/gimnasioOscuro.png" alt="Gimnasio">
-            <p class="articuloRutina__subtituloSecciones subtitulo">Gimnasio</p>
-            <p class="rutinas__descripcion">Entrenamiento dirigido con máquinas y pesas en el gimnasio.</p>
+          <article class="tipos__tarjeta">
+            <img class="tipos__imagen" src="assets/gimnasioOscuro.png" alt="Gimnasio">
+            <p class="tipos__subtitulo subtitulo">Gimnasio</p>
+            <p class="tipos__descripcion">Entrenamiento dirigido con máquinas y pesas en el gimnasio.</p>
           </article>
         </section>
       </section>
@@ -98,173 +98,204 @@
   </section>
 
   <!-- CALORÍAS INICIO -->
-  <section id="componente-calorias-inicio">
-    <h2>Calorías inicio</h2>
-    <section class="mainInicio__sectionCaloriasInicio">
-      <h1 class="sectionCaloriasInicio__tituloSeciones titulo">Calorías</h1>
-      <article class="sectionCaloriasInicio__caloriasDiarias">
-        <section class="caloriasDiarias__sectionP">
-          <p class="caloriasDiarias__calorias calorias">Calorías Diarias</p>
-          <p class="caloriasDiarias__calorias calorias">1850/2400Kcal</p>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Calorías inicio</h2>
+    <section class="inicio__seccionCalorias">
+      <h1 class="seccionCalorias__titulo titulo">Calorías</h1>
+      <article class="seccionCalorias__diarias">
+        <section class="diarias__resumen">
+          <p class="diarias__calorias etiquetaCalorias">Calorías Diarias</p>
+          <p class="diarias__calorias etiquetaCalorias">1850/2400Kcal</p>
         </section>
-        <progress class="caloriasDiarias__progressBar" value="70" max="100"> 70% </progress>
+        <progress class="diarias__barra" value="70" max="100"> 70% </progress>
       </article>
-      <article class="sectionCaloriasInicio__caloriasPersonales">
-        <p class="caloriasPersonales__calorias calorias">Calorías gastadas</p>
-        <p class="caloriasPersonales__calorias calorias">152Kcal</p>
+      <article class="seccionCalorias__personales">
+        <p class="personales__calorias etiquetaCalorias">Calorías gastadas</p>
+        <p class="personales__calorias etiquetaCalorias">152Kcal</p>
       </article>
     </section>
   </section>
 
   <!-- REGISTRO PESO -->
-  <section id="componente-registro-peso">
-    <h2>Registro peso</h2>
-    <section class="mainInicio__EjercicioAñadirPeso">
-      <div class="EjercicioAñadirPeso__registroPeso">
-        <div class="registroPeso__sectionP">
-          <p class="registroPeso__texto">Peso actual</p>
-          <button class="registroPeso__btn">+</button>
-        </div>
-      </div>
-      <div class="EjercicioAñadirPeso__registroPeso2">
-        <div class="registroPeso__sectionP">
-          <p class="registroPeso__accion">Registrar</p>
-        </div>
-      </div>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Registro peso</h2>
+    <section class="inicio__seccionPeso">
+      <section class="seccionPeso__registro">
+        <section class="peso__grupo">
+          <p class="peso__texto">Peso actual</p>
+          <button class="peso__boton">+</button>
+        </section>
+      </section>
+      <section class="seccionPeso__registroDos">
+        <section class="peso__grupo">
+          <p class="peso__accion">Registrar</p>
+        </section>
+      </section>
     </section>
   </section>
 
   <!-- MOSTRAR EJERCICIOS -->
-  <section id="componente-mostrar-ejercicios">
-    <h2>Mostrar ejercicios</h2>
-    <div class="contenedor-buscador">
-      <input type="text" class="input-buscador" placeholder="Buscar ejercicio">
-    </div>
-    <div class="contenedor-filtros">
-      <select class="select-grupo"><option>Grupo</option></select>
-      <select class="select-tipo"><option>Tipo</option></select>
-      <select class="select-orden"><option>Orden</option></select>
-      <button class="btn-filtrar">Filtrar</button>
-    </div>
-    <div class="rutina__mostrarEjercicios rutina__mostrarEjercicios--visible">
-      <div class="mostrarEjercicios__grupo">
-        <div class="mostrarEjercicios__musculo">Pecho</div>
-      </div>
-      <ul class="mostrarEjercicios__lista">
-        <li class="mostrarEjercicios__item">
-          <p class="mostrarEjercicios__nombre">Press banca</p>
-          <p class="mostrarEjercicios__descripcion">Ejercicio de empuje para pectoral.</p>
-          <button class="item__botonDetalles">Detalles</button>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Mostrar ejercicios</h2>
+    <section class="buscador">
+      <input type="text" class="buscador__campo" placeholder="Buscar ejercicio">
+    </section>
+    <section class="filtros">
+      <select class="filtros__selectorGrupo"><option>Grupo</option></select>
+      <select class="filtros__selectorTipo"><option>Tipo</option></select>
+      <select class="filtros__selectorOrden"><option>Orden</option></select>
+      <button class="filtros__boton">Filtrar</button>
+    </section>
+    <section class="rutina__listado rutina__listado--visible rutina__listado--estatico">
+      <section class="listado__grupo">
+        <section class="listado__musculo">Pecho</section>
+      </section>
+      <ul class="listado__lista">
+        <li class="listado__item">
+          <p class="listado__nombre">Press banca</p>
+          <p class="listado__descripcion">Ejercicio de empuje para pectoral.</p>
+          <button class="listado__botonDetalles">Detalles</button>
         </li>
       </ul>
-    </div>
+    </section>
   </section>
 
   <!-- DETALLE EJERCICIO -->
-  <section id="componente-detalle-ejercicio">
-    <h2>Detalle ejercicio</h2>
-    <section class="detalleEjercicio detalleEjercicio--oculto" aria-hidden="true">
-      <article class="detalleEjercicio__modal">
-        <h2 class="detalleEjercicio__nombre">Press banca</h2>
-        <img class="detalleEjercicio__img" src="assets/gimnasioOscuro.png" alt="Press banca">
-        <p class="detalleEjercicio__descripcion">Ejercicio de empuje para pectoral, hombros y tríceps.</p>
-        <button class="boton__volver">Volver</button>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Detalle ejercicio</h2>
+    <section class="detalle detalle--oculto" aria-hidden="true">
+      <article class="detalle__modal">
+        <h2 class="detalle__nombre">Press banca</h2>
+        <img class="detalle__imagen" src="assets/gimnasioOscuro.png" alt="Press banca">
+        <p class="detalle__descripcion">Ejercicio de empuje para pectoral, hombros y tríceps.</p>
+        <button class="detalle__botonVolver">Volver</button>
       </article>
     </section>
   </section>
 
   <!-- RUTINAS CREADAS -->
-  <section id="componente-rutinas">
-    <h2>Rutinas creadas</h2>
-    <main class="mainRutinas">
-      <section class="mainRutinas__contenedorRutina">
-        <h1 class="contenedorRutina__tituloSeciones titulo">Teta al Fallo</h1>
-        <section class="contenedorRutina__rutina">
-          <article class="rutina__ejercicioCreado">
-            <p class="ejercicioCreado__ejercicioTexto ejercicioTexto">Extension de tríceps con agarre en V</p>
-            <p class="ejercicioCreado__ejercicioSeries ejercicioSeries">3 series</p>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Rutinas creadas</h2>
+    <section class="rutinas">
+      <section class="rutinas__contenedor">
+        <h1 class="contenedor__titulo titulo">Teta al Fallo</h1>
+        <section class="contenedor__rutina">
+          <article class="rutina__ejercicio">
+            <p class="ejercicio__texto ejercicio__textoComun">Extension de tríceps con agarre en V</p>
+            <p class="ejercicio__series ejercicio__seriesComun">3 series</p>
           </article>
-          <article class="rutina__ejercicioCreado2">
-            <p class="ejercicioCreado2__ejercicioTexto ejercicioTexto">Skull Crash</p>
-            <p class="ejercicioCreado2__ejercicioSeries ejercicioSeries">3 series</p>
+          <article class="rutina__ejercicioAlterno">
+            <p class="ejercicioAlterno__texto ejercicio__textoComun">Skull Crash</p>
+            <p class="ejercicioAlterno__series ejercicio__seriesComun">3 series</p>
           </article>
-          <article class="rutina__ejercicioCreado">
-            <p class="ejercicioCreado__ejercicioTexto ejercicioTexto">Press Banca</p>
-            <p class="ejercicioCreado__ejercicioSeries ejercicioSeries">3 series</p>
-          </article>
-        </section>
-      </section>
-      <section class="mainRutinas__contenedorRutina">
-        <h1 class="contenedorRutina__tituloSeciones titulo">Crea tu rutina</h1>
-        <section class="contenedorRutina__rutina">
-          <article class="rutina__crearEjercicio">
-            <p class="crearEjercicio__ejercicioAñadir ejercicioAñadir">+</p>
-            <article class="rutina__mostrarEjercicios"></article>
+          <article class="rutina__ejercicio">
+            <p class="ejercicio__texto ejercicio__textoComun">Press Banca</p>
+            <p class="ejercicio__series ejercicio__seriesComun">3 series</p>
           </article>
         </section>
       </section>
-    </main>
+      <section class="rutinas__contenedor">
+        <h1 class="contenedor__titulo titulo">Crea tu rutina</h1>
+        <section class="contenedor__rutina">
+          <article class="rutina__crear">
+            <p class="crear__botonAnadir crear__textoAnadir">+</p>
+            <article class="rutina__listado"></article>
+          </article>
+        </section>
+      </section>
+    </section>
+  </section>
+
+  <!-- CALORÍAS (página) -->
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Calorías</h2>
+    <section class="calorias">
+      <section class="calorias__cuerpo" aria-label="Calorías por comida">
+        <img class="cuerpo__figura" src="assets/torsoOscuro.png" alt="Torso">
+        <article class="cuerpo__comida">
+          <p class="comida__nombre">Desayuno</p>
+          <progress class="comida__barra" value="70" max="100"> 70% </progress>
+        </article>
+        <article class="cuerpo__comida">
+          <p class="comida__nombre">Cena</p>
+          <progress class="comida__barra" value="30" max="100"> 30% </progress>
+        </article>
+      </section>
+      <section class="calorias__datos" aria-label="Cálculo de calorías">
+        <section class="datos__medidas">
+          <input class="datos__campo" type="number" min="1" placeholder="-- KG" aria-label="Peso (normal)">
+          <input class="datos__campo" type="number" min="1" value="180" aria-label="Altura (con valor)">
+          <input class="datos__campo" type="number" min="1" placeholder="Error" aria-label="Edad (error)" aria-invalid="true">
+        </section>
+        <section class="datos__resultado">
+          <span class="resultado__numero">2,500</span>
+          <span class="resultado__unidad">Kcal</span>
+        </section>
+      </section>
+    </section>
   </section>
 
   <!-- FORMULARIO -->
-  <section id="componente-formulario">
-    <h2>Formulario</h2>
-    <div class="main-formularios">
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Formulario</h2>
+    <section class="formularios">
       <form class="formulario" novalidate>
-        <div class="formulario__cabecera">
+        <section class="formulario__cabecera">
           <img class="formulario__logo" src="assets/logo.png" alt="Logo">
           <h1 class="formulario__titulo">Registro</h1>
-        </div>
-        <div class="formulario__grupo">
+        </section>
+        <section class="formulario__grupo">
           <label class="formulario__etiqueta" for="nombre">Nombre</label>
           <input class="formulario__campo" type="text" id="nombre" required>
-        </div>
-        <div class="formulario__grupo">
+        </section>
+        <section class="formulario__grupo">
           <label class="formulario__etiqueta" for="email">Correo</label>
           <input class="formulario__campo" type="email" id="email" required>
-        </div>
-        <div class="formulario__grupo formulario__grupo--condiciones">
-          <input class="formulario__checkbox" type="checkbox" id="condiciones" required>
-          <label class="formulario__etiqueta formulario__etiqueta--inline" for="condiciones">Acepto condiciones</label>
-        </div>
+        </section>
+        <section class="formulario__grupo formulario__grupo--condiciones">
+          <input class="formulario__casilla" type="checkbox" id="condiciones" required>
+          <label class="formulario__etiqueta formulario__etiqueta--enLinea" for="condiciones">Acepto condiciones</label>
+        </section>
         <button class="formulario__boton" type="submit">Registrarse</button>
-        <p class="formulario__error" id="error-form">Este campo es obligatorio</p>
-        <p class="formulario__exito" id="exito-form">Registro correcto</p>
-        <div class="formulario__pie">
-          <p class="formulario__texto-pie">¿Ya tienes cuenta?</p>
+        <p class="formulario__error">Este campo es obligatorio</p>
+        <p class="formulario__exito">Registro correcto</p>
+        <section class="formulario__pie">
+          <p class="formulario__textoPie">¿Ya tienes cuenta?</p>
           <a href="acceso.html" class="formulario__enlace">Iniciar sesión</a>
-        </div>
+        </section>
       </form>
-    </div>
+    </section>
   </section>
 
   <!-- AYUDA -->
-  <section id="componente-ayuda">
-    <h2>Ayuda</h2>
-    <div class="ayuda">
-      <div class="ayuda__tituloBoton">
-        <p class="ayuda__texto">Consulta las dudas frecuentes sobre StatFit.</p>
-      </div>
-    </div>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Ayuda</h2>
+    <section class="ayuda" aria-labelledby="titulo-ayuda-demo">
+      <article class="ayuda__cabecera">
+        <h2 class="ayuda__titulo" id="titulo-ayuda-demo">Ayuda</h2>
+        <button class="ayuda__boton" type="button">Mostrar ayuda</button>
+      </article>
+      <p class="ayuda__texto">Consulta las dudas frecuentes sobre StatFit.</p>
+    </section>
   </section>
 
   <!-- MENSAJES -->
-  <section id="componente-mensajes">
-    <h2>Mensajes</h2>
-    <div class="mensajes-enviados">
-      <h2 class="mensajes-enviados__titulo">Mensajes enviados</h2>
-      <ul class="mensajes-enviados__lista">
-        <li class="mensaje-card">
-          <div class="mensaje-card__cabecera">
-            <span class="mensaje-card__motivo">Consulta</span>
-            <button class="mensaje-card__borrar">Borrar</button>
-          </div>
-          <span class="mensaje-card__autor">Usuario</span>
-          <p class="mensaje-card__texto">¿Cómo creo una rutina?</p>
-          <button class="mensaje-card__editar">Editar</button>
+  <section class="componentes__seccion">
+    <h2 class="componentes__titulo">Mensajes</h2>
+    <section class="mensajes">
+      <h2 class="mensajes__titulo">Mensajes enviados</h2>
+      <ul class="mensajes__lista">
+        <li class="mensaje">
+          <section class="mensaje__cabecera">
+            <span class="mensaje__motivo">Consulta</span>
+            <button class="mensaje__borrar">Borrar</button>
+          </section>
+          <span class="mensaje__autor">Usuario</span>
+          <p class="mensaje__texto">¿Cómo creo una rutina?</p>
+          <button class="mensaje__editar">Editar</button>
         </li>
       </ul>
-    </div>
+    </section>
   </section>
 
 </main>

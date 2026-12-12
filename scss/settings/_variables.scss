@@ -1,17 +1,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
 
 :root {
-  --color-primary: #F4B400;
-  --color-surface: #FFFFFF;
-  --color-on-surface: #14213D;
-  --color-background: #F8F9FA;
-  --color-error: #FF0F0F;
+  color-scheme: light;
+
+  --color-primary: light-dark(#F4B400, #52FFB8);
+  --color-surface: light-dark(#FFFFFF, #CABAC8);
+  --color-on-surface: light-dark(#14213D, #2F323A);
+  --color-background: light-dark(#F8F9FA, #1F2228);
+  --color-error: light-dark(#FF6B6B, #FF8A8A);
   --color-actualizar: #FFC067;
+
+  --font-family-base: 'Inter', sans-serif;
+
+  --font-size-xs: 0.8rem;
+  --font-size-sm: 0.9rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.2rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2.25rem;
+  --font-size-3xl: 3.5rem;
+  --font-size-4xl: 4.5rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  --line-height-none: 1;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
 }
 
 [data-theme="oscuro"] {
-  --color-primary: #52FFB8;
-  --color-surface: #CABAC8;
-  --color-on-surface: #2F323A;
-  --color-background: #1F2228;
+  color-scheme: dark;
 }

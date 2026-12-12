@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Contacta con el equipo de StatFit y consulta tus mensajes enviados.">
     <link rel="stylesheet" href="css/main.css">
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
     <title>StatFit — Contacto</title>
@@ -14,24 +16,24 @@
         <img class="logo" src="assets/logo.png" alt="Logo">
     </section>
     <nav class="cabecera__navegador">
-        <ul class="navegador__cabeceraUl">
-            <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
-            <li class="cabeceraUl__cabeceraLi btn-tema-li">
-                <button id="btnTema" class="btn-tema">
-                    <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+        <ul class="navegador__lista">
+            <li class="navegador__item"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+            <li class="navegador__item"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+            <li class="navegador__item"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+            <li class="navegador__item"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+            <li class="navegador__item navegador__itemTema">
+                <button class="tema__boton" type="button" aria-label="Cambiar tema">
+                    <span class="iconify tema__icono" data-icon="mingcute:full-moon-fill" aria-hidden="true"></span>
                 </button>
             </li>
         </ul>
-        <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
+        <a href="acceso.html"><img class="cabecera__imagenSesion" src="/assets/iconoSesion.png" alt="Iniciar sesión"></a>
     </nav>
 </header>
 
-<main class="main-formularios main-formularios--contacto">
-    <section class="main-formularios__registro" aria-labelledby="titulo-contacto">
-        <form class="formulario" id="form-contacto" action="#" method="POST" novalidate>
+<main class="formularios formularios--contacto">
+    <section class="formularios__registro" aria-labelledby="titulo-contacto">
+        <form class="formulario" action="#" method="POST" novalidate>
             <header class="formulario__cabecera">
                 <img class="formulario__logo" src="assets/logo.png" alt="Logo">
                 <h1 class="formulario__titulo" id="titulo-contacto">Contacto</h1>
@@ -53,13 +55,13 @@
             </article>
 
             <article class="formulario__grupo formulario__grupo--condiciones">
-                <label class="formulario__etiqueta formulario__etiqueta--inline" for="prefiero-llamada">Prefiero que me llaméis</label>
-                <input class="formulario__checkbox" type="checkbox" id="prefiero-llamada" name="prefiero-llamada">
+                <label class="formulario__etiqueta formulario__etiqueta--enLinea" for="prefiero-llamada">Prefiero que me llaméis</label>
+                <input class="formulario__casilla" type="checkbox" id="prefiero-llamada" name="prefiero-llamada">
             </article>
 
             <article class="formulario__grupo">
                 <label class="formulario__etiqueta" for="motivo">Motivo de consulta</label>
-                <select class="formulario__campo formulario__campo--select" id="motivo" name="motivo" required>
+                <select class="formulario__campo formulario__campo--seleccion" id="motivo" name="motivo" required>
                     <option value="" disabled selected>Selecciona un motivo...</option>
                     <option value="rutina">Duda sobre una rutina o ejercicio</option>
                     <option value="calorias">Error en el cálculo de calorías</option>
@@ -69,31 +71,31 @@
             </article>
 
             <article class="formulario__grupo">
-                <header class="formulario__etiqueta-cabecera">
+                <header class="formulario__etiquetaCabecera">
                     <label class="formulario__etiqueta" for="mensaje">Mensaje</label>
-                    <span class="formulario__contador" id="contador-caracteres">0 / 300</span>
+                    <span class="formulario__contador">0 / 300</span>
                 </header>
-                <textarea class="formulario__campo formulario__campo--textarea" id="mensaje" name="mensaje" rows="4" minlength="15" maxlength="300" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+                <textarea class="formulario__campo formulario__campo--areaTexto" id="mensaje" name="mensaje" rows="4" minlength="15" maxlength="300" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
             </article>
 
             <button class="formulario__boton" type="submit">Enviar mensaje</button>
         </form>
     </section>
 
-    <section class="main-formularios__mensajes" aria-labelledby="titulo-mensajes">
-        <section class="mensajes-enviados">
-            <h2 class="mensajes-enviados__titulo" id="titulo-mensajes">Mensajes enviados</h2>
-            <section class="mensajes-enviados__lista" id="lista-mensajes">
-                <article class="mensaje-card">
-                    <header class="mensaje-card__cabecera">
-                        <h3 class="mensaje-card__motivo">Carlos</h3>
-                        <section class="mensaje-card__acciones">
-                            <button class="mensaje-card__editar" type="button">Editar</button>
-                            <button class="mensaje-card__borrar" type="button">Borrar</button>
+    <section class="formularios__mensajes" aria-labelledby="titulo-mensajes">
+        <section class="mensajes">
+            <h2 class="mensajes__titulo" id="titulo-mensajes">Mensajes enviados</h2>
+            <section class="mensajes__lista">
+                <article class="mensaje">
+                    <header class="mensaje__cabecera">
+                        <h3 class="mensaje__motivo">Carlos</h3>
+                        <section class="mensaje__acciones">
+                            <button class="mensaje__editar" type="button">Editar</button>
+                            <button class="mensaje__borrar" type="button">Borrar</button>
                         </section>
                     </header>
-                    <p class="mensaje-card__autor">carlosgarcia@gmail.com</p>
-                    <p class="mensaje-card__texto">Nacimiento: 2000-05-12</p>
+                    <p class="mensaje__autor">carlosgarcia@gmail.com</p>
+                    <p class="mensaje__texto">Nacimiento: 2000-05-12</p>
                 </article>
             </section>
         </section>

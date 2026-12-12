@@ -1,4 +1,6 @@
-.mainInicio__EjercicioAñadirPeso {
+@use "../../tools/mixins" as *;
+
+.inicio__seccionPeso {
   padding-top: 1rem;
   border-radius: 0.5rem;
   align-items: center;
@@ -11,11 +13,11 @@
   transition: all 0.2s ease;
 }
 
-.mainInicio__EjercicioAñadirPeso:hover {
+.inicio__seccionPeso:hover {
   filter: brightness(1.1);
 }
 
-.EjercicioAñadirPeso__registroPeso {
+.seccionPeso__registro {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -28,7 +30,7 @@
   height: 25%;
 }
 
-.EjercicioAñadirPeso__registroPeso2 {
+.seccionPeso__registroDos {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -41,7 +43,7 @@
   height: 25%;
 }
 
-.registroPeso__sectionP {
+.peso__grupo {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
@@ -49,7 +51,7 @@
   width: 90%;
 }
 
-.registroPeso__btn {
+.peso__boton {
   border: 0.1rem solid currentColor;
   background-color: inherit;
   color: inherit;
@@ -58,24 +60,60 @@
   cursor: pointer;
   font-family: inherit;
   font-size: inherit;
-  font-weight: 500;
+  font-weight: var(--font-weight-medium);
   margin-left: 2rem;
   transition: all 0.2s ease;
 }
 
-.registroPeso__btn:hover {
+.peso__boton:hover {
   filter: brightness(1.1);
 }
 
-.registroPeso__texto {
+.peso__texto {
   padding-top: 0;
   padding-bottom: 0;
   color: inherit;
   margin-left: 3rem;
 }
 
-.registroPeso__accion {
+.peso__accion {
   padding-top: 0;
   padding-bottom: 0;
   color: inherit;
+}
+
+@include until($bp-md) {
+  .inicio__seccionPeso {
+    width: 100%;
+    height: auto;
+    padding: 1.5rem 0;
+    gap: 1.25rem;
+  }
+
+  .seccionPeso__registro,
+  .seccionPeso__registroDos {
+    margin-top: 0;
+    width: 95%;
+    height: auto;
+    min-height: 5rem;
+    padding: 0.75rem 0;
+  }
+
+  .peso__grupo {
+    width: 95%;
+    align-self: center;
+    gap: 0.75rem;
+  }
+
+  .peso__texto {
+    margin-left: 0.5rem;
+    white-space: nowrap;
+  }
+
+  .peso__boton {
+    margin-left: 0;
+    padding: 0.5rem 0.75rem;
+    font-size: var(--font-size-sm);
+    white-space: nowrap;
+  }
 }

@@ -1,3 +1,5 @@
+@use "../../tools/mixins" as *;
+
 .cabecera {
   &__navegador {
     display: flex;
@@ -7,7 +9,7 @@
     flex: 1;
   }
 
-  &__imgInicioSesion {
+  &__imagenSesionAntigua {
     width: 10%;
     height: 100%;
     align-items: center;
@@ -17,7 +19,7 @@
 }
 
 .navegador {
-  &__cabeceraUl {
+  &__lista {
     align-items: center;
     justify-content: center;
     display: flex;
@@ -27,15 +29,15 @@
   }
 }
 
-.cabeceraUl {
-  &__cabeceraLi {
+.navegador {
+  &__item {
     list-style: none;
     color: var(--color-surface);
     width: auto;
     margin: 0 1rem;
 
     a {
-      font-size: 1rem;
+      font-size: var(--font-size-md);
       white-space: nowrap;
     }
   }
@@ -47,12 +49,12 @@
   }
 }
 
-@media (max-width: 48rem) {
-  .cabeceraUl__cabeceraLi {
+@include until($bp-md) {
+  .navegador__item {
     margin: 0 0.2rem;
 
     a {
-      font-size: 0.75rem;
+      font-size: var(--font-size-xs);
     }
   }
 

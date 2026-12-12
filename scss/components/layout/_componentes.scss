@@ -1,0 +1,38 @@
+html:has(.componentes) {
+  height: auto;
+  overflow-y: auto;
+
+  body {
+    height: auto;
+    overflow: visible;
+  }
+}
+
+.componentes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding: 2rem 1rem 4rem;
+
+  &__seccion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  &__titulo {
+    color: var(--color-on-surface);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.rutina__listado--estatico {
+  position: static;
+  margin-top: 0;
+  max-width: 100%;
+  height: auto;
+}

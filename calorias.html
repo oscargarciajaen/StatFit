@@ -3,9 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Calcula tus calorías diarias y sigue lo que comes en cada comida.">
     <link rel="stylesheet" href="css/main.css">
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
-    <title>StatFit - Ejercicios</title>
+    <script src="js/calorias.js" type="module"></script>
+    <title>StatFit · Calorías</title>
 </head>
 <body>
 <header class="cabecera">
@@ -13,22 +16,70 @@
         <img class="logo" src="assets/logo.png" alt="Logo">
     </section>
     <nav class="cabecera__navegador">
-        <ul class="navegador__cabeceraUl">
-            <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
-            <li class="cabeceraUl__cabeceraLi btn-tema-li">
-                <button id="btnTema" class="btn-tema">
-                    <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+        <ul class="navegador__lista">
+            <li class="navegador__item"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+            <li class="navegador__item"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+            <li class="navegador__item"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+            <li class="navegador__item"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+            <li class="navegador__item navegador__itemTema">
+                <button class="tema__boton" type="button" aria-label="Cambiar tema">
+                    <span class="iconify tema__icono" data-icon="mingcute:full-moon-fill" aria-hidden="true"></span>
                 </button>
             </li>
         </ul>
-        <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
+        <a href="acceso.html"><img class="cabecera__imagenSesion" src="/assets/iconoSesion.png" alt="Iniciar sesión"></a>
     </nav>
 </header>
 
-<main>
+<main class="calorias">
+    <section class="calorias__cuerpo" aria-label="Calorías por comida">
+        <img class="cuerpo__figura" src="assets/torsoOscuro.png" alt="Torso">
+        <article class="cuerpo__comida">
+            <p class="comida__nombre">Desayuno</p>
+            <progress class="comida__barra" value="70" max="100"> 70% </progress>
+        </article>
+        <article class="cuerpo__comida">
+            <p class="comida__nombre">Almuerzo</p>
+            <progress class="comida__barra" value="70" max="100"> 70% </progress>
+        </article>
+        <article class="cuerpo__comida">
+            <p class="comida__nombre">Merienda</p>
+            <progress class="comida__barra" value="70" max="100"> 70% </progress>
+        </article>
+        <article class="cuerpo__comida">
+            <p class="comida__nombre">Cena</p>
+            <progress class="comida__barra" value="70" max="100"> 70% </progress>
+        </article>
+    </section>
+    <section class="calorias__datos" aria-label="Cálculo de calorías">
+        <section class="datos__medidas">
+            <input class="datos__campo" type="number" name="peso" min="1" placeholder="-- KG" aria-label="Peso en kilos">
+            <input class="datos__campo" type="number" name="altura" min="1" placeholder="--- CM" aria-label="Altura en centímetros">
+            <input class="datos__campo" type="number" name="edad" min="1" placeholder="-- años" aria-label="Edad en años">
+            <input class="datos__campo" type="text" name="sexo" list="lista-sexo" placeholder="Hombre &gt;" aria-label="Sexo">
+            <input class="datos__campo" type="text" name="frecuencia" list="lista-frecuencia" placeholder="Frecuencia" aria-label="Frecuencia de entrenamiento">
+            <input class="datos__campo" type="text" name="objetivo" list="lista-objetivo" placeholder="Objetivo" aria-label="Objetivo">
+            <datalist id="lista-sexo">
+                <option value="Hombre"></option>
+                <option value="Mujer"></option>
+            </datalist>
+            <datalist id="lista-frecuencia">
+                <option value="Sedentario"></option>
+                <option value="Ligera"></option>
+                <option value="Moderada"></option>
+                <option value="Intensa"></option>
+            </datalist>
+            <datalist id="lista-objetivo">
+                <option value="Perder peso"></option>
+                <option value="Mantener"></option>
+                <option value="Ganar músculo"></option>
+            </datalist>
+        </section>
+        <p class="datos__resultado">
+            <span class="resultado__numero">2,500</span>
+            <span class="resultado__unidad">Kcal</span>
+        </p>
+    </section>
 </main>
 <script src="js/tema.js"></script>
 </body>

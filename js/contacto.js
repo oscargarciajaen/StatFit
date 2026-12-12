@@ -17,7 +17,7 @@ const telefono = document.querySelector("#telefono")
 const prefieroLlamada = document.querySelector("#prefiero-llamada")
 const motivo = document.querySelector("#motivo")
 const mensaje = document.querySelector("#mensaje")
-const contadorCaracteres = document.querySelector("#contador-caracteres")
+const contadorCaracteres = document.querySelector(".formulario__contador")
 const boton = document.querySelector(".formulario__boton")
 
 
@@ -53,10 +53,8 @@ nombre.addEventListener("input", (e) => {
 function mostrarErrorNombre(error) {
     limpiarErrorNombre()
     const grupo = nombre.parentElement
-    const idError = "error-nombre"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -93,10 +91,8 @@ correo.addEventListener("input", (e) => {
 function mostrarErrorCorreo(error) {
     limpiarErrorCorreo()
     const grupo = correo.parentElement
-    const idError = "error-correo"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -143,10 +139,8 @@ prefieroLlamada.addEventListener("change", () => {
 function mostrarErrorTelefono(error) {
     limpiarErrorTelefono()
     const grupo = telefono.parentElement
-    const idError = "error-telefono"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -182,10 +176,8 @@ motivo.addEventListener("change", (e) => {
 function mostrarErrorMotivo(error) {
     limpiarErrorMotivo()
     const grupo = motivo.parentElement
-    const idError = "error-motivo"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -228,10 +220,8 @@ function actualizarContadorMensaje(valor) {
 function mostrarErrorMensaje(error) {
     limpiarErrorMensaje()
     const grupo = mensaje.parentElement
-    const idError = "error-mensaje"
 
     const p = document.createElement("p")
-    p.id = idError
     p.className = "grupo__error"
     p.textContent = error
     grupo.appendChild(p)
@@ -245,23 +235,23 @@ function limpiarErrorMensaje() {
 }
 
 function pintarMensaje(datos) {
-    const mensajesEnviados = document.querySelector(".mensajes-enviados")
+    const mensajesEnviados = document.querySelector(".mensajes")
 
-    let lista = mensajesEnviados.querySelector(".mensajes-enviados__lista")
+    let lista = mensajesEnviados.querySelector(".mensajes__lista")
 
     const article = document.createElement("article")
-    article.className = "mensaje-card"
+    article.className = "mensaje"
     article.dataset.id = datos.id
 
     const header = document.createElement("header")
-    header.className = "mensaje-card__cabecera"
+    header.className = "mensaje__cabecera"
 
     const span = document.createElement("span")
-    span.className = "mensaje-card__motivo"
+    span.className = "mensaje__motivo"
     span.textContent = datos.motivo
 
     const btnBorrar = document.createElement("button")
-    btnBorrar.className = "mensaje-card__borrar"
+    btnBorrar.className = "mensaje__borrar"
     btnBorrar.type = "button"
     btnBorrar.setAttribute("aria-label", "Borrar mensaje")
     btnBorrar.textContent = "Borrar"
@@ -272,7 +262,7 @@ function pintarMensaje(datos) {
     })
 
     const pAutor = document.createElement("p")
-    pAutor.className = "mensaje-card__autor"
+    pAutor.className = "mensaje__autor"
     let infoAutor = `${datos.nombre} (${datos.correo})`
     if (datos.telefono !== "") {
         infoAutor += ` · ${datos.telefono}`
@@ -283,7 +273,7 @@ function pintarMensaje(datos) {
     pAutor.textContent = infoAutor
 
     const pTexto = document.createElement("p")
-    pTexto.className = "mensaje-card__texto"
+    pTexto.className = "mensaje__texto"
     pTexto.textContent = datos.mensaje
 
     header.append(span, btnBorrar)
@@ -293,7 +283,7 @@ function pintarMensaje(datos) {
 
 async function mostrarTodos() {
     const mensajes = await obtenerTodos(COLECCION)
-    const listaMensajes = document.querySelector("#lista-mensajes")
+    const listaMensajes = document.querySelector(".mensajes__lista")
     while (listaMensajes.firstChild) {
         listaMensajes.removeChild(listaMensajes.lastChild)
     }

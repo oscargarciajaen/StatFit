@@ -1,4 +1,6 @@
-.mainInicio {
+@use "../tools/mixins" as *;
+
+.inicio {
   margin-top: 2rem;
   display: grid;
   grid-template-columns: 1fr;
@@ -9,7 +11,7 @@
   justify-content: space-around;
   align-items: center;
 
-  &__sectionInicioCaloriasEjercicios {
+  &__seccionEjercicios {
     margin-top: 2rem;
     width: 75%;
     display: flex;
@@ -18,7 +20,7 @@
     flex-direction: row;
   }
 
-  &__sectionCaloriasInicio {
+  &__seccionCalorias {
     padding-top: 1rem;
     border-radius: 0.5rem;
     align-items: center;
@@ -29,7 +31,7 @@
     background-color: var(--color-on-surface);
   }
 
-  &__sectionInicioBotones {
+  &__seccionBotones {
     margin-top: 2rem;
     border-radius: 0.5rem;
     display: flex;
@@ -42,13 +44,13 @@
   }
 }
 
-.mainRutinas {
+.rutinas {
   display: flex;
   justify-content: center;
   margin-top: 6rem;
   height: 100%;
 
-  &__contenedorRutina {
+  &__contenedor {
     border-radius: 0.5rem;
     margin-right: 3rem;
     padding-top: 2rem;
@@ -61,44 +63,61 @@
   }
 }
 
-@media (max-width: 48rem) {
-  .mainInicio {
-    margin-top: 0;
+@include until($bp-md) {
+  .inicio {
+    margin-top: 1rem;
+    padding-bottom: 1rem;
     display: flex;
     flex-direction: column;
-    gap: 0;
+    gap: 1rem;
     align-items: center;
     height: auto;
   }
 
-  .mainInicio__sectionInicioBotones {
-    height: 25vh;
+  .inicio__seccionBotones {
+    height: auto;
     width: 90%;
-    margin-top: 0.1rem;
-    margin-bottom: -1rem;
+    margin: 0;
+    padding: 1.75rem 0;
+    gap: 1.25rem;
   }
 
-  .mainInicio__sectionInicioCaloriasEjercicios {
-    height: 50vh;
+  .inicio__seccionEjercicios {
+    height: auto;
     width: 90%;
     flex-direction: column;
     align-items: center;
-    gap: 0;
+    gap: 1.25rem;
     padding-top: 0;
-    margin-bottom: 0.1rem;
+    margin: 0;
   }
 
-  .mainInicio__sectionCaloriasInicio {
+  .inicio__seccionCalorias {
     width: 100%;
-    height: 25vh;
+    height: auto;
+    margin-top: 0;
+    padding: 1.5rem 0;
+    gap: 1.25rem;
   }
 
-  .mainRutinas {
-    margin-top: 4rem;
-    height: 90vh;
+  .rutinas {
+    margin-top: 1rem;
+    height: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
   }
 
-  .rutinas__articuloRutina {
+  .rutinas__contenedor {
+    width: 90%;
+    height: auto;
+    margin-right: 0;
+    padding: 1.5rem 0;
+    gap: 1.25rem;
+  }
+
+  .tipos__tarjeta {
     height: 45%;
     width: 28%;
     padding: 0.5rem;
@@ -106,16 +125,16 @@
     min-height: 9rem;
   }
 
-  .rutinas__descripcion {
-    font-size: 0.7rem;
-    line-height: 1.2;
+  .tipos__descripcion {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-tight);
   }
 
-  .texto-largo {
+  .titulo__textoLargo {
     display: none;
   }
 
-  .texto-corto {
+  .titulo__textoCorto {
     display: inline;
   }
 }

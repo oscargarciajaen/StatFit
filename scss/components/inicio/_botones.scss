@@ -1,5 +1,7 @@
-.sectionInicioBotones {
-  &__articleBotones {
+@use "../../tools/mixins" as *;
+
+.seccionBotones {
+  &__acciones {
     width: 40%;
     display: flex;
     justify-content: space-around;
@@ -7,7 +9,7 @@
     align-items: center;
   }
 
-  &__tituloInicioBotones {
+  &__portada {
     height: 50%;
     display: flex;
     align-items: center;
@@ -17,8 +19,8 @@
   }
 }
 
-.articleBotones {
-  &__botonPrimary {
+.acciones {
+  &__botonPrimario {
     background-color: var(--color-primary);
     padding: 1rem;
     border-radius: 0.5rem;
@@ -27,14 +29,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 500;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
     text-decoration: none;
-    color: inherit;
+    color: var(--color-on-surface);
   }
 
-  &__botonSurface {
+  &__botonSuperficie {
     background-color: var(--color-surface);
     padding: 1rem;
     border-radius: 0.5rem;
@@ -43,43 +45,51 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 500;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
     text-decoration: none;
-    color: inherit;
+    color: var(--color-on-surface);
   }
 
-  &__boton {
+  &__hueco {
     width: 45%;
     height: 100%;
   }
 }
 
-.boton {
-  &__botonPrimaryCrearRutina {
+.acciones {
+  &__botonCrearRutina {
     margin-bottom: 3rem;
     background-color: var(--color-primary);
     padding-bottom: 0.2rem;
     border-radius: 0.5rem;
     height: 35%;
     width: 100%;
-    font-family: 'Inter', sans-serif;
-    font-size: 1.2rem;
-    font-weight: 500;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
   }
 }
 
-@media (max-width: 48rem) {
-  .sectionInicioBotones__articleBotones {
+@include until($bp-md) {
+  .seccionBotones__portada {
+    height: auto;
+    gap: 0.75rem;
+    padding: 0 1rem;
+    text-align: center;
+  }
+
+  .seccionBotones__acciones {
+    height: auto;
     width: auto;
     justify-content: center;
   }
 
-  .articleBotones__botonPrimary {
+  .acciones__botonPrimario {
     height: auto;
     width: auto;
     min-width: 12rem;
-    padding: 0.75rem 2rem;
+    padding: 1rem 2rem;
   }
 }

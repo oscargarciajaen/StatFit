@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="StatFit: crea tus rutinas de entrenamiento y controla tus calorías y tu peso.">
     <link rel="stylesheet" href="css/main.css">
     <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
-    <title>StatFit</title>
+    <title>StatFit · Inicio</title>
 </head>
 <body>
 <header class="cabecera">
@@ -13,63 +15,63 @@
         <img class="logo" src="assets/logo.png" alt="Logo">
     </section>
     <nav class="cabecera__navegador">
-        <ul class="navegador__cabeceraUl">
-            <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
-            <li class="cabeceraUl__cabeceraLi btn-tema-li">
-                <button id="btnTema" class="btn-tema">
-                    <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+        <ul class="navegador__lista">
+            <li class="navegador__item"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+            <li class="navegador__item"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+            <li class="navegador__item"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+            <li class="navegador__item"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+            <li class="navegador__item navegador__itemTema">
+                <button class="tema__boton" type="button" aria-label="Cambiar tema">
+                    <span class="iconify tema__icono" data-icon="mingcute:full-moon-fill" aria-hidden="true"></span>
                 </button>
             </li>
         </ul>
-        <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
+        <a href="acceso.html"><img class="cabecera__imagenSesion" src="/assets/iconoSesion.png" alt="Iniciar sesión"></a>
     </nav>
 </header>
-    <main class="mainInicio">
-        <section class="mainInicio__sectionInicioBotones">
-            <article class="sectionInicioBotones__tituloInicioBotones seccionPrincipal">
-                <h1 class="tituloInicioBotones__tituloSeciones titulo"><span class="texto-largo">Es el momento de tu cambio físico</span><span class="texto-corto">Tu cambio físico</span></h1>
-                <p class="tituloInicioBotones__subtituloSeciones subtitulo"><span class="texto-largo">Guarda tu progreso registrando tus ejercicios</span><span class="texto-corto">Registra tu progreso</span></p>
+    <main class="inicio">
+        <section class="inicio__seccionBotones">
+            <article class="seccionBotones__portada seccionBotones__principal">
+                <h1 class="portada__titulo titulo"><span class="titulo__textoLargo">Es el momento de tu cambio físico</span></h1>
+                <p class="portada__subtitulo subtitulo"><span class="titulo__textoLargo">Guarda tu progreso registrando tus ejercicios</span><span class="titulo__textoCorto">Registra tu progreso</span></p>
             </article>
-            <article class="sectionInicioBotones__articleBotones">
-                <a href="registro.html" class="articleBotones__botonPrimary">Registrarse</a>
+            <article class="seccionBotones__acciones">
+                <a href="registro.html" class="acciones__botonPrimario">Registrarse</a>
             </article>
         </section>
-        <section class="mainInicio__sectionInicioCaloriasEjercicios">
-            <section class="sectionInicioCaloriasEjercicios__sectionCrearRutina">
-                <h1 class="sectionCrearRutina__tituloSeciones titulo"><span class="texto-largo">Creación de rutinas</span><span class="texto-corto">Rutinas</span></h1>
-                <section class="sectionCrearRutina__rutinas">
-                    <article class="rutinas__articuloRutina">
-                        <img class="articuloRutina__tipoEjercicio" src="assets/calisteniaOscuro.png" alt="Calistenia">
-                        <p class="articuloRutina__subtituloSecciones subtitulo">Calistenia</p>
-                        <p class="rutinas__descripcion"><span class="texto-largo">Entrena con tu propio peso corporal, sin necesidad de equipamiento.</span><span class="texto-corto">Entrena con tu peso</span></p>
+        <section class="inicio__seccionEjercicios">
+            <section class="seccionEjercicios__crearRutina">
+                <h2 class="crearRutina__titulo titulo"><span class="titulo__textoLargo">Creación de rutinas</span><span class="titulo__textoCorto">Rutinas</span></h2>
+                <section class="crearRutina__rutinas">
+                    <article class="tipos__tarjeta">
+                        <img class="tipos__imagen" src="assets/calisteniaOscuro.png" alt="Calistenia">
+                        <p class="tipos__subtitulo subtitulo">Calistenia</p>
+                        <p class="tipos__descripcion"><span class="titulo__textoLargo">Entrena con tu propio peso corporal, sin necesidad de equipamiento.</span><span class="titulo__textoCorto">Entrena con tu peso</span></p>
                     </article>
-                    <article class="rutinas__articuloRutina">
-                        <img class="articuloRutina__tipoEjercicio" src="assets/casaOscuro.png" alt="Casa">
-                        <p class="articuloRutina__subtituloSecciones subtitulo">Casa</p>
-                        <p class="rutinas__descripcion"><span class="texto-largo">Rutinas diseñadas para hacer en casa con materiales cotidianos.</span><span class="texto-corto">Rutinas en casa</span></p>
+                    <article class="tipos__tarjeta">
+                        <img class="tipos__imagen" src="assets/casaOscuro.png" alt="Casa">
+                        <p class="tipos__subtitulo subtitulo">Casa</p>
+                        <p class="tipos__descripcion"><span class="titulo__textoLargo">Rutinas diseñadas para hacer en casa con materiales cotidianos.</span><span class="titulo__textoCorto">Rutinas en casa</span></p>
                     </article>
-                    <article class="rutinas__articuloRutina">
-                        <img class="articuloRutina__tipoEjercicio" src="assets/gimnasioOscuro.png" alt="Gimnasio">
-                        <p class="articuloRutina__subtituloSecciones subtitulo">Gimnasio</p>
-                        <p class="rutinas__descripcion"><span class="texto-largo">Entrenamiento dirigido con máquinas y pesas en el gimnasio.</span><span class="texto-corto">Entrena en gimnasio</span></p>
+                    <article class="tipos__tarjeta">
+                        <img class="tipos__imagen" src="assets/gimnasioOscuro.png" alt="Gimnasio">
+                        <p class="tipos__subtitulo subtitulo">Gimnasio</p>
+                        <p class="tipos__descripcion"><span class="titulo__textoLargo">Entrenamiento dirigido con máquinas y pesas en el gimnasio.</span><span class="titulo__textoCorto">Entrena en gimnasio</span></p>
                     </article>
                 </section>
             </section>
-            <section class="mainInicio__sectionCaloriasInicio">
-                <h1 class="sectionCaloriasInicio__tituloSeciones titulo">Calorías</h1>
-                <article class="sectionCaloriasInicio__caloriasDiarias">
-                    <section class="caloriasDiarias__sectionP">
-                        <p class="caloriasDiarias__calorias calorias">Calorías Diarias</p>
-                        <p class="caloriasDiarias__calorias calorias">1850/2400Kcal</p>
+            <section class="inicio__seccionCalorias">
+                <h2 class="seccionCalorias__titulo titulo">Calorías</h2>
+                <article class="seccionCalorias__diarias">
+                    <section class="diarias__resumen">
+                        <p class="diarias__calorias etiquetaCalorias">Calorías Diarias</p>
+                        <p class="diarias__calorias etiquetaCalorias">1850/2400Kcal</p>
                     </section>
-                    <progress class="caloriasDiarias__progressBar" value="70" max="100"> 70% </progress>
+                    <progress class="diarias__barra" value="70" max="100"> 70% </progress>
                 </article>
-                <article class="sectionCaloriasInicio__caloriasPersonales">
-                    <p class="caloriasPersonales__calorias calorias">Calorías gastadas</p>
-                    <p class="caloriasPersonales__calorias calorias">152Kcal</p>
+                <article class="seccionCalorias__personales">
+                    <p class="personales__calorias etiquetaCalorias">Calorías gastadas</p>
+                    <p class="personales__calorias etiquetaCalorias">152Kcal</p>
                 </article>
             </section>
         </section>

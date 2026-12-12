@@ -108,3 +108,15 @@ export function validarMensaje(mensaje) {
     }
     return null
 }
+
+export function validarNumero(campo) {
+    const texto = campo.value.trim()
+
+    if (campo.validity && campo.validity.badInput) {
+        return "Solo se permiten números"
+    }
+    if (texto !== "" && !/^\d+$/.test(texto)) {
+        return "Solo se permiten números"
+    }
+    return null
+}

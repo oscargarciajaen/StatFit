@@ -1,0 +1,14 @@
+@use "../settings/breakpoints" as *;
+@forward "../settings/breakpoints";
+
+@mixin until($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+
+@mixin from($bp) {
+  @media (min-width: $bp + 0.0625rem) {
+    @content;
+  }
+}

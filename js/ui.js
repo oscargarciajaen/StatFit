@@ -13,9 +13,9 @@ const listaGrupos = [
     "Antebrazo"
 ];
 
-export const listadoOculto = document.querySelector('.rutina__mostrarEjercicios');
-const detalles = document.querySelector('.detalleEjercicio');
-const card = document.querySelector('.detalleEjercicio__modal');
+export const listadoOculto = document.querySelector('.rutina__listado');
+const detalles = document.querySelector('.detalle');
+const card = document.querySelector('.detalle__modal');
 
 export function mostrar() {
     listadoOculto.style.visibility = "visible";
@@ -36,9 +36,9 @@ function ocultarDetalles() {
 function ponerX(funcion) {
     const x = document.createElement("p");
     x.textContent = "X";
-    x.className = "boton__volver";
+    x.className = "detalle__botonVolver";
     x.addEventListener("click", () => {
-        const inputExistente = listadoOculto.querySelector(".input-buscador");
+        const inputExistente = listadoOculto.querySelector(".buscador__campo");
         if (inputExistente) inputExistente.value = "";
         funcion();
     });
@@ -72,7 +72,7 @@ export async function implementarEjercicios(grupoNombre) {
     listadoOculto.appendChild(ponerX(() => implementarMusculos()));
 
     const ul = document.createElement("ul");
-    ul.className = "mostrarEjercicios__lista";
+    ul.className = "listado__lista";
 
     if (ejercicios.length !== 0) {
         ejercicios.forEach(element => {
@@ -81,7 +81,7 @@ export async function implementarEjercicios(grupoNombre) {
         listadoOculto.appendChild(ul);
     } else {
         const grupo = document.createElement("section");
-        grupo.className = "mostrarEjercicios__grupo";
+        grupo.className = "listado__grupo";
         mostrarError(grupo);
         listadoOculto.appendChild(grupo);
     }
@@ -91,11 +91,11 @@ function construirDetalles(e) {
     limpiarDetalles();
 
     const nombre = document.createElement("h1");
-    nombre.className = "detalleEjercicio__nombre";
+    nombre.className = "detalle__nombre";
     const descripcion = document.createElement("p");
-    descripcion.className = "detalleEjercicio__descripcion";
+    descripcion.className = "detalle__descripcion";
     const img = document.createElement("img");
-    img.className = "detalleEjercicio__img";
+    img.className = "detalle__imagen";
 
     nombre.textContent = e.nombre;
     descripcion.textContent = e.descripcion;
@@ -111,23 +111,23 @@ export function implementarMusculos(gruposAMostrar = null) {
     limpiar();
     listadoOculto.appendChild(ponerX(ocultar));
 
-    const contenedorBuscador = document.createElement("div");
-    contenedorBuscador.className = "contenedor-buscador";
+    const contenedorBuscador = document.createElement("section");
+    contenedorBuscador.className = "buscador";
 
     const inputBuscador = document.createElement("input");
     inputBuscador.type = "text";
     inputBuscador.placeholder = "Buscar ejercicio...";
-    inputBuscador.className = "input-buscador";
+    inputBuscador.className = "buscador__campo";
     contenedorBuscador.appendChild(inputBuscador);
     listadoOculto.appendChild(contenedorBuscador);
 
     const grupos = gruposAMostrar || listaGrupos;
 
-    const contenedorFiltros = document.createElement("div");
-    contenedorFiltros.className = "contenedor-filtros";
+    const contenedorFiltros = document.createElement("section");
+    contenedorFiltros.className = "filtros";
 
     const selectGrupo = document.createElement("select");
-    selectGrupo.className = "select-grupo";
+    selectGrupo.className = "filtros__selectorGrupo";
     const opcionGrupo = document.createElement("option");
     opcionGrupo.value = "";
     opcionGrupo.textContent = "Seleccionar grupo...";
@@ -144,7 +144,7 @@ export function implementarMusculos(gruposAMostrar = null) {
 
     const tipos = ["casa", "calistenia", "gimnasio"];
     const selectTipo = document.createElement("select");
-    selectTipo.className = "select-tipo";
+    selectTipo.className = "filtros__selectorTipo";
     const opcionTipo = document.createElement("option");
     opcionTipo.value = "";
     opcionTipo.textContent = "Seleccionar tipo...";
@@ -161,7 +161,7 @@ export function implementarMusculos(gruposAMostrar = null) {
 
     const dificultades = ["asc", "desc"];
     const selectOrden = document.createElement("select");
-    selectOrden.className = "select-orden";
+    selectOrden.className = "filtros__selectorOrden";
     const opcionOrden = document.createElement("option");
     opcionOrden.value = "";
     opcionOrden.textContent = "Seleccionar orden...";
@@ -179,7 +179,7 @@ export function implementarMusculos(gruposAMostrar = null) {
     const btnFiltrar = document.createElement("button");
     btnFiltrar.type = "button";
     btnFiltrar.textContent = "Filtrar";
-    btnFiltrar.className = "btn-filtrar";
+    btnFiltrar.className = "filtros__boton";
     btnFiltrar.addEventListener("click", async () => {
         const params = new URLSearchParams();
         const grupo = selectGrupo.value;
@@ -197,7 +197,7 @@ export function implementarMusculos(gruposAMostrar = null) {
         listadoOculto.appendChild(ponerX(implementarMusculos));
 
         const ul = document.createElement("ul");
-        ul.className = "mostrarEjercicios__lista";
+        ul.className = "listado__lista";
 
         if (ejercicios.length !== 0) {
             ejercicios.forEach(element => {
@@ -207,7 +207,7 @@ export function implementarMusculos(gruposAMostrar = null) {
             listadoOculto.appendChild(ul);
         } else {
             const grupoSec = document.createElement("section");
-            grupoSec.className = "mostrarEjercicios__grupo";
+            grupoSec.className = "listado__grupo";
             mostrarError(grupoSec);
             listadoOculto.appendChild(grupoSec);
         }
@@ -221,14 +221,14 @@ export function implementarMusculos(gruposAMostrar = null) {
 
     grupos.forEach((it) => {
         const grupo = document.createElement("article");
-        grupo.className = "mostrarEjercicios__grupo";
+        grupo.className = "listado__grupo";
 
         const h1 = document.createElement("h1")
         h1.textContent = it
         const btnMusculo = document.createElement("button");
         btnMusculo.type = "button";
         btnMusculo.textContent =  "Mostrar ejercicios";
-        btnMusculo.className = "mostrarEjercicios__musculo";
+        btnMusculo.className = "listado__musculo";
 
         btnMusculo.addEventListener("click", (e) => {
             e.stopPropagation();
@@ -265,7 +265,7 @@ export function implementarMusculos(gruposAMostrar = null) {
         });
 
         const ul = document.createElement("ul");
-        ul.className = "mostrarEjercicios__lista";
+        ul.className = "listado__lista";
 
         if (ejerciciosEncontrados.length !== 0) {
             ejerciciosEncontrados.forEach(element => {
@@ -275,7 +275,7 @@ export function implementarMusculos(gruposAMostrar = null) {
             listadoOculto.appendChild(ul);
         } else {
             const grupoSec = document.createElement("section");
-            grupoSec.className = "mostrarEjercicios__grupo";
+            grupoSec.className = "listado__grupo";
             mostrarError(grupoSec);
             listadoOculto.appendChild(grupoSec);
         }
@@ -283,11 +283,11 @@ export function implementarMusculos(gruposAMostrar = null) {
 }
 
 function mostrarError(seccion){
-    const errorExiste = seccion.querySelector(".error")
+    const errorExiste = seccion.querySelector(".filtros__error")
     if (errorExiste === null){
         const error = document.createElement("p") 
-        error.className="error"
-        error.style.color = "red"
+        error.className = "filtros__error"
+        error.style.color = "var(--color-error)"
         error.textContent = "No hay coincidencias"
         seccion.insertBefore(error, seccion.children[1] || null)
 
@@ -299,18 +299,18 @@ function mostrarError(seccion){
 
 function crearLiEjercicio(element){
     const item = document.createElement("li");
-        item.className = "mostrarEjercicios__item";
+        item.className = "listado__item";
 
         const nombre = document.createElement("span");
-        nombre.className = "mostrarEjercicios__nombre";
+        nombre.className = "listado__nombre";
         nombre.textContent = element.nombre;
 
         const descripcion = document.createElement("p");
-        descripcion.className = "mostrarEjercicios__descripcion";
+        descripcion.className = "listado__descripcion";
         descripcion.textContent = element.descripcion;
 
         const botonDetalles = document.createElement("button");
-        botonDetalles.className = "item__botonDetalles"
+        botonDetalles.className = "listado__botonDetalles"
         botonDetalles.textContent = "Mostrar Detalles"
 
         botonDetalles.addEventListener("click", () => {
