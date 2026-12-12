@@ -22,7 +22,7 @@ body {
   border: none;
   padding: 0.4rem;
   cursor: pointer;
-  color: light-dark(var(--color-surface), #F4B400);
+  color: light-dark(var(--color-surface), var(--color-tema-icono));
   font-size: var(--font-size-xl);
   display: inline-flex;
   align-items: center;

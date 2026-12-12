@@ -7,6 +7,7 @@
   --color-background: light-dark(#F8F9FA, #1F2228);
   --color-error: light-dark(#FF6B6B, #FF8A8A);
   --color-actualizar: #FFC067;
+  --color-tema-icono: #F4B400;
   --font-family-base: 'Inter', sans-serif;
   --font-size-xs: 0.8rem;
   --font-size-sm: 0.9rem;
@@ -71,7 +72,7 @@ body {
   border: none;
   padding: 0.4rem;
   cursor: pointer;
-  color: light-dark(var(--color-surface), #F4B400);
+  color: light-dark(var(--color-surface), var(--color-tema-icono));
   font-size: var(--font-size-xl);
   display: inline-flex;
   align-items: center;
