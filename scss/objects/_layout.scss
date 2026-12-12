@@ -60,3 +60,62 @@
     height: 70%;
   }
 }
+
+@media (max-width: 48rem) {
+  .mainInicio {
+    margin-top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+    height: auto;
+  }
+
+  .mainInicio__sectionInicioBotones {
+    height: 25vh;
+    width: 90%;
+    margin-top: 0.1rem;
+    margin-bottom: -1rem;
+  }
+
+  .mainInicio__sectionInicioCaloriasEjercicios {
+    height: 50vh;
+    width: 90%;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding-top: 0;
+    margin-bottom: 0.1rem;
+  }
+
+  .mainInicio__sectionCaloriasInicio {
+    width: 100%;
+    height: 25vh;
+  }
+
+  .mainRutinas {
+    margin-top: 4rem;
+    height: 90vh;
+  }
+
+  .rutinas__articuloRutina {
+    height: 45%;
+    width: 28%;
+    padding: 0.5rem;
+    gap: 0.4rem;
+    min-height: 9rem;
+  }
+
+  .rutinas__descripcion {
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
+  .texto-largo {
+    display: none;
+  }
+
+  .texto-corto {
+    display: inline;
+  }
+}

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/main.css">
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
     <title>StatFit - Ejercicios</title>
 </head>
 <body>
@@ -13,17 +14,22 @@
     </section>
     <nav class="cabecera__navegador">
         <ul class="navegador__cabeceraUl">
-            <li class="cabeceraUl__cabeceraLi"><a href="index.html">Inicio</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html">Ejercicios</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="registro.html">Registro</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html">Contacto</a></li>
-            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html">Calorías</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+            <li class="cabeceraUl__cabeceraLi btn-tema-li">
+                <button id="btnTema" class="btn-tema">
+                    <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+                </button>
+            </li>
         </ul>
-        <img class="cabecera__imgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion">
+        <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
     </nav>
 </header>
 
 <main>
 </main>
+<script src="js/tema.js"></script>
 </body>
 </html>

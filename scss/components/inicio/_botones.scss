@@ -69,3 +69,17 @@
     font-weight: 500;
   }
 }
+
+@media (max-width: 48rem) {
+  .sectionInicioBotones__articleBotones {
+    width: auto;
+    justify-content: center;
+  }
+
+  .articleBotones__botonPrimary {
+    height: auto;
+    width: auto;
+    min-width: 12rem;
+    padding: 0.75rem 2rem;
+  }
+}

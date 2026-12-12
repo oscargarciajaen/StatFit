@@ -1,13 +1,13 @@
 .titulo {
   color: var(--color-surface);
   font-family: 'Inter', sans-serif;
-  font-size: 3rem;
+  font-size: 2rem;
   font-weight: 700;
 }
 
 .subtitulo {
   font-family: 'Inter', sans-serif;
-  font-size: 1.5rem;
+  font-size: 1.125rem;
   font-weight: 500;
 }
 
@@ -134,4 +134,20 @@
   background-color: var(--color-primary);
   width: 100%;
   border-radius: 0.5rem;
+}
+
+@media (max-width: 48rem) {
+  .titulo {
+    font-size: 1.5rem;
+  }
+
+  .subtitulo {
+    font-size: 1rem;
+  }
+
+  .ejercicioTexto,
+  .ejercicioSeries,
+  .ejercicioAñadir {
+    font-size: 1.1rem;
+  }
 }

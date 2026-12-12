@@ -1,18 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
 
 :root {
-  --color-primary: #52FFB8;
-  --color-surface: #CABAC8;
-  --color-on-surface: #2F323A;
-  --color-background: #1F2228;
+  --color-primary: #F4B400;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #14213D;
+  --color-background: #F8F9FA;
   --color-error: #FF0F0F;
   --color-actualizar: #FFC067;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-
-      --color-error: #FF0F0F;
-      --color-actualizar: #FFC067;
-  }
+[data-theme="oscuro"] {
+  --color-primary: #52FFB8;
+  --color-surface: #CABAC8;
+  --color-on-surface: #2F323A;
+  --color-background: #1F2228;
 }

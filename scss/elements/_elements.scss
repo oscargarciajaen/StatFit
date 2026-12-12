@@ -1,10 +1,53 @@
 a {
-  text-decoration: none;
-  color: inherit;
+  text-decoration: underline;
+  color: var(--color-primary);
+
+  img {
+    display: block;
+  }
 }
 
 body {
   background-color: var(--color-background);
   height: 100vh;
   font-family: 'Inter', sans-serif;
+}
+
+.btn-tema {
+  background: transparent;
+  border: none;
+  padding: 0.4rem;
+  cursor: pointer;
+  color: var(--color-surface);
+  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:focus-visible {
+    outline: 0.15rem solid var(--color-primary);
+    outline-offset: 0.2rem;
+    border-radius: 0.2rem;
+  }
+}
+
+#iconoTema {
+  color: inherit;
+  font-size: 1.5rem;
+  transition: transform 0.25s ease, color 0.25s ease;
+
+  svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor !important;
+    color: inherit;
+  }
+
+  &:active {
+    transform: scale(0.9);
+  }
+}
+
+[data-theme="oscuro"] .btn-tema {
+  color: #F4B400;
 }

@@ -4,53 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/main.css">
+    <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
     <title>StatFit</title>
 </head>
 <body>
-    <header class="cabecera">
-        <section>
-            <img class="logo" src="assets/logo.png" alt="Logo">
-        </section>
-        <nav class="cabecera__navegador">
-            <ul class="navegador__cabeceraUl">
-                <li class="cabeceraUl__cabeceraLi"><a href="index.html">Inicio</a></li>
-                <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html">Ejercicios</a></li>
-                <li class="cabeceraUl__cabeceraLi"><a href="registro.html">Registro</a></li>
-                <li class="cabeceraUl__cabeceraLi"><a href="contacto.html">Contacto</a></li>
-                <li class="cabeceraUl__cabeceraLi"><a href="calorias.html">Calorías</a></li>
-            </ul>
-            <img class="cabecera__imgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion">
-        </nav>
-    </header>
+<header class="cabecera">
+    <section>
+        <img class="logo" src="assets/logo.png" alt="Logo">
+    </section>
+    <nav class="cabecera__navegador">
+        <ul class="navegador__cabeceraUl">
+            <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+            <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+            <li class="cabeceraUl__cabeceraLi btn-tema-li">
+                <button id="btnTema" class="btn-tema">
+                    <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+                </button>
+            </li>
+        </ul>
+        <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
+    </nav>
+</header>
     <main class="mainInicio">
         <section class="mainInicio__sectionInicioBotones">
             <article class="sectionInicioBotones__tituloInicioBotones seccionPrincipal">
-                <h1 class="tituloInicioBotones__tituloSeciones titulo">Es el momento de tu cambio físico</h1>
-                <p class="tituloInicioBotones__subtituloSeciones subtitulo">Guarda tu progreso registrando tus ejercicios</p>
+                <h1 class="tituloInicioBotones__tituloSeciones titulo"><span class="texto-largo">Es el momento de tu cambio físico</span><span class="texto-corto">Tu cambio físico</span></h1>
+                <p class="tituloInicioBotones__subtituloSeciones subtitulo"><span class="texto-largo">Guarda tu progreso registrando tus ejercicios</span><span class="texto-corto">Registra tu progreso</span></p>
             </article>
             <article class="sectionInicioBotones__articleBotones">
                 <a href="registro.html" class="articleBotones__botonPrimary">Registrarse</a>
-                <a href="acceso.html" class="articleBotones__botonSurface">Iniciar Sesión</a>
             </article>
         </section>
         <section class="mainInicio__sectionInicioCaloriasEjercicios">
             <section class="sectionInicioCaloriasEjercicios__sectionCrearRutina">
-                <h1 class="sectionCrearRutina__tituloSeciones titulo">Creación de rutinas</h1>
+                <h1 class="sectionCrearRutina__tituloSeciones titulo"><span class="texto-largo">Creación de rutinas</span><span class="texto-corto">Rutinas</span></h1>
                 <section class="sectionCrearRutina__rutinas">
                     <article class="rutinas__articuloRutina">
                         <img class="articuloRutina__tipoEjercicio" src="assets/calisteniaOscuro.png" alt="Calistenia">
                         <p class="articuloRutina__subtituloSecciones subtitulo">Calistenia</p>
-                        <p class="rutinas__descripcion">Entrena con tu propio peso corporal, sin necesidad de equipamiento.</p>
+                        <p class="rutinas__descripcion"><span class="texto-largo">Entrena con tu propio peso corporal, sin necesidad de equipamiento.</span><span class="texto-corto">Entrena con tu peso</span></p>
                     </article>
                     <article class="rutinas__articuloRutina">
                         <img class="articuloRutina__tipoEjercicio" src="assets/casaOscuro.png" alt="Casa">
                         <p class="articuloRutina__subtituloSecciones subtitulo">Casa</p>
-                        <p class="rutinas__descripcion">Rutinas diseñadas para hacer en casa con materiales cotidianos.</p>
+                        <p class="rutinas__descripcion"><span class="texto-largo">Rutinas diseñadas para hacer en casa con materiales cotidianos.</span><span class="texto-corto">Rutinas en casa</span></p>
                     </article>
                     <article class="rutinas__articuloRutina">
                         <img class="articuloRutina__tipoEjercicio" src="assets/gimnasioOscuro.png" alt="Gimnasio">
                         <p class="articuloRutina__subtituloSecciones subtitulo">Gimnasio</p>
-                        <p class="rutinas__descripcion">Entrenamiento dirigido con máquinas y pesas en el gimnasio.</p>
+                        <p class="rutinas__descripcion"><span class="texto-largo">Entrenamiento dirigido con máquinas y pesas en el gimnasio.</span><span class="texto-corto">Entrena en gimnasio</span></p>
                     </article>
                 </section>
             </section>
@@ -70,5 +74,6 @@
             </section>
         </section>
     </main>
+    <script src="js/tema.js"></script>
 </body>
 </html>

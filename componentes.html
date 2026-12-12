@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>StatFit · Componentes</title>
+  <meta name="description" content="Página de componentes de StatFit">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+</head>
+<body>
+
+<header class="cabecera">
+  <section>
+    <img class="logo" src="assets/logo.png" alt="Logo">
+  </section>
+  <nav class="cabecera__navegador" aria-label="Navegación principal">
+    <ul class="navegador__cabeceraUl">
+      <li class="cabeceraUl__cabeceraLi"><a href="index.html" class="navegador__enlace">Inicio</a></li>
+      <li class="cabeceraUl__cabeceraLi"><a href="ejercicios.html" class="navegador__enlace">Ejercicios</a></li>
+      <li class="cabeceraUl__cabeceraLi"><a href="contacto.html" class="navegador__enlace">Contacto</a></li>
+      <li class="cabeceraUl__cabeceraLi"><a href="calorias.html" class="navegador__enlace">Calorías</a></li>
+      <li class="cabeceraUl__cabeceraLi btn-tema-li">
+        <button id="btnTema" class="btn-tema">
+          <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+        </button>
+      </li>
+    </ul>
+    <a href="acceso.html"><img class="cabecera__ImgInicioSesion" src="/assets/iconoSesion.png" alt="IconoInicioSesion"></a>
+  </nav>
+</header>
+
+<main class="mainInicio">
+
+  <!-- NAVEGACIÓN -->
+  <section id="componente-nav">
+    <h2>Navegación</h2>
+    <nav class="cabecera__navegador" aria-label="Ejemplo navegación">
+      <ul class="navegador__cabeceraUl">
+        <li class="cabeceraUl__cabeceraLi"><a href="#" class="navegador__enlace" aria-current="page">Inicio</a></li>
+        <li class="cabeceraUl__cabeceraLi"><a href="#" class="navegador__enlace">Ejercicios</a></li>
+        <li class="cabeceraUl__cabeceraLi"><a href="#" class="navegador__enlace" disabled>Desactivado</a></li>
+      </ul>
+    </nav>
+  </section>
+
+  <!-- BOTÓN TEMA -->
+  <section id="componente-btn-tema">
+    <h2>Botón tema</h2>
+    <button class="btn-tema">
+      <span id="iconoTema" class="iconify" data-icon="mdi:weather-sunset"></span>
+    </button>
+    <button class="btn-tema" disabled>Desactivado</button>
+  </section>
+
+  <!-- SECCIÓN BOTONES INICIO -->
+  <section id="componente-botones-inicio">
+    <h2>Botones inicio</h2>
+    <section class="mainInicio__sectionInicioBotones">
+      <article class="sectionInicioBotones__tituloInicioBotones seccionPrincipal">
+        <h1 class="tituloInicioBotones__tituloSeciones titulo">Es el momento de tu cambio físico</h1>
+        <p class="tituloInicioBotones__subtituloSeciones subtitulo">Guarda tu progreso registrando tus ejercicios</p>
+      </article>
+      <article class="sectionInicioBotones__articleBotones">
+        <a href="registro.html" class="articleBotones__botonPrimary">Registrarse</a>
+        <a href="acceso.html" class="articleBotones__botonSurface">Iniciar sesión</a>
+        <div class="articleBotones__boton" style="height:100%;"></div>
+      </article>
+    </section>
+  </section>
+
+  <!-- CREAR RUTINA (inicio) -->
+  <section id="componente-crear-rutina">
+    <h2>Crear rutina</h2>
+    <section class="mainInicio__sectionInicioCaloriasEjercicios">
+      <section class="sectionInicioCaloriasEjercicios__sectionCrearRutina">
+        <h1 class="sectionCrearRutina__tituloSeciones titulo">Creación de rutinas</h1>
+        <section class="sectionCrearRutina__rutinas">
+          <article class="rutinas__articuloRutina">
+            <img class="articuloRutina__tipoEjercicio" src="assets/calisteniaOscuro.png" alt="Calistenia">
+            <p class="articuloRutina__subtituloSecciones subtitulo">Calistenia</p>
+            <p class="rutinas__descripcion">Entrena con tu propio peso corporal, sin necesidad de equipamiento.</p>
+          </article>
+          <article class="rutinas__articuloRutina">
+            <img class="articuloRutina__tipoEjercicio" src="assets/casaOscuro.png" alt="Casa">
+            <p class="articuloRutina__subtituloSecciones subtitulo">Casa</p>
+            <p class="rutinas__descripcion">Rutinas diseñadas para hacer en casa con materiales cotidianos.</p>
+          </article>
+          <article class="rutinas__articuloRutina">
+            <img class="articuloRutina__tipoEjercicio" src="assets/gimnasioOscuro.png" alt="Gimnasio">
+            <p class="articuloRutina__subtituloSecciones subtitulo">Gimnasio</p>
+            <p class="rutinas__descripcion">Entrenamiento dirigido con máquinas y pesas en el gimnasio.</p>
+          </article>
+        </section>
+      </section>
+    </section>
+  </section>
+
+  <!-- CALORÍAS INICIO -->
+  <section id="componente-calorias-inicio">
+    <h2>Calorías inicio</h2>
+    <section class="mainInicio__sectionCaloriasInicio">
+      <h1 class="sectionCaloriasInicio__tituloSeciones titulo">Calorías</h1>
+      <article class="sectionCaloriasInicio__caloriasDiarias">
+        <section class="caloriasDiarias__sectionP">
+          <p class="caloriasDiarias__calorias calorias">Calorías Diarias</p>
+          <p class="caloriasDiarias__calorias calorias">1850/2400Kcal</p>
+        </section>
+        <progress class="caloriasDiarias__progressBar" value="70" max="100"> 70% </progress>
+      </article>
+      <article class="sectionCaloriasInicio__caloriasPersonales">
+        <p class="caloriasPersonales__calorias calorias">Calorías gastadas</p>
+        <p class="caloriasPersonales__calorias calorias">152Kcal</p>
+      </article>
+    </section>
+  </section>
+
+  <!-- REGISTRO PESO -->
+  <section id="componente-registro-peso">
+    <h2>Registro peso</h2>
+    <section class="mainInicio__EjercicioAñadirPeso">
+      <div class="EjercicioAñadirPeso__registroPeso">
+        <div class="registroPeso__sectionP">
+          <p class="registroPeso__texto">Peso actual</p>
+          <button class="registroPeso__btn">+</button>
+        </div>
+      </div>
+      <div class="EjercicioAñadirPeso__registroPeso2">
+        <div class="registroPeso__sectionP">
+          <p class="registroPeso__accion">Registrar</p>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- MOSTRAR EJERCICIOS -->
+  <section id="componente-mostrar-ejercicios">
+    <h2>Mostrar ejercicios</h2>
+    <div class="contenedor-buscador">
+      <input type="text" class="input-buscador" placeholder="Buscar ejercicio">
+    </div>
+    <div class="contenedor-filtros">
+      <select class="select-grupo"><option>Grupo</option></select>
+      <select class="select-tipo"><option>Tipo</option></select>
+      <select class="select-orden"><option>Orden</option></select>
+      <button class="btn-filtrar">Filtrar</button>
+    </div>
+    <div class="rutina__mostrarEjercicios rutina__mostrarEjercicios--visible">
+      <div class="mostrarEjercicios__grupo">
+        <div class="mostrarEjercicios__musculo">Pecho</div>
+      </div>
+      <ul class="mostrarEjercicios__lista">
+        <li class="mostrarEjercicios__item">
+          <p class="mostrarEjercicios__nombre">Press banca</p>
+          <p class="mostrarEjercicios__descripcion">Ejercicio de empuje para pectoral.</p>
+          <button class="item__botonDetalles">Detalles</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DETALLE EJERCICIO -->
+  <section id="componente-detalle-ejercicio">
+    <h2>Detalle ejercicio</h2>
+    <section class="detalleEjercicio detalleEjercicio--oculto" aria-hidden="true">
+      <article class="detalleEjercicio__modal">
+        <h2 class="detalleEjercicio__nombre">Press banca</h2>
+        <img class="detalleEjercicio__img" src="assets/gimnasioOscuro.png" alt="Press banca">
+        <p class="detalleEjercicio__descripcion">Ejercicio de empuje para pectoral, hombros y tríceps.</p>
+        <button class="boton__volver">Volver</button>
+      </article>
+    </section>
+  </section>
+
+  <!-- RUTINAS CREADAS -->
+  <section id="componente-rutinas">
+    <h2>Rutinas creadas</h2>
+    <main class="mainRutinas">
+      <section class="mainRutinas__contenedorRutina">
+        <h1 class="contenedorRutina__tituloSeciones titulo">Teta al Fallo</h1>
+        <section class="contenedorRutina__rutina">
+          <article class="rutina__ejercicioCreado">
+            <p class="ejercicioCreado__ejercicioTexto ejercicioTexto">Extension de tríceps con agarre en V</p>
+            <p class="ejercicioCreado__ejercicioSeries ejercicioSeries">3 series</p>
+          </article>
+          <article class="rutina__ejercicioCreado2">
+            <p class="ejercicioCreado2__ejercicioTexto ejercicioTexto">Skull Crash</p>
+            <p class="ejercicioCreado2__ejercicioSeries ejercicioSeries">3 series</p>
+          </article>
+          <article class="rutina__ejercicioCreado">
+            <p class="ejercicioCreado__ejercicioTexto ejercicioTexto">Press Banca</p>
+            <p class="ejercicioCreado__ejercicioSeries ejercicioSeries">3 series</p>
+          </article>
+        </section>
+      </section>
+      <section class="mainRutinas__contenedorRutina">
+        <h1 class="contenedorRutina__tituloSeciones titulo">Crea tu rutina</h1>
+        <section class="contenedorRutina__rutina">
+          <article class="rutina__crearEjercicio">
+            <p class="crearEjercicio__ejercicioAñadir ejercicioAñadir">+</p>
+            <article class="rutina__mostrarEjercicios"></article>
+          </article>
+        </section>
+      </section>
+    </main>
+  </section>
+
+  <!-- FORMULARIO -->
+  <section id="componente-formulario">
+    <h2>Formulario</h2>
+    <div class="main-formularios">
+      <form class="formulario" novalidate>
+        <div class="formulario__cabecera">
+          <img class="formulario__logo" src="assets/logo.png" alt="Logo">
+          <h1 class="formulario__titulo">Registro</h1>
+        </div>
+        <div class="formulario__grupo">
+          <label class="formulario__etiqueta" for="nombre">Nombre</label>
+          <input class="formulario__campo" type="text" id="nombre" required>
+        </div>
+        <div class="formulario__grupo">
+          <label class="formulario__etiqueta" for="email">Correo</label>
+          <input class="formulario__campo" type="email" id="email" required>
+        </div>
+        <div class="formulario__grupo formulario__grupo--condiciones">
+          <input class="formulario__checkbox" type="checkbox" id="condiciones" required>
+          <label class="formulario__etiqueta formulario__etiqueta--inline" for="condiciones">Acepto condiciones</label>
+        </div>
+        <button class="formulario__boton" type="submit">Registrarse</button>
+        <p class="formulario__error" id="error-form">Este campo es obligatorio</p>
+        <p class="formulario__exito" id="exito-form">Registro correcto</p>
+        <div class="formulario__pie">
+          <p class="formulario__texto-pie">¿Ya tienes cuenta?</p>
+          <a href="acceso.html" class="formulario__enlace">Iniciar sesión</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- AYUDA -->
+  <section id="componente-ayuda">
+    <h2>Ayuda</h2>
+    <div class="ayuda">
+      <div class="ayuda__tituloBoton">
+        <p class="ayuda__texto">Consulta las dudas frecuentes sobre StatFit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENSAJES -->
+  <section id="componente-mensajes">
+    <h2>Mensajes</h2>
+    <div class="mensajes-enviados">
+      <h2 class="mensajes-enviados__titulo">Mensajes enviados</h2>
+      <ul class="mensajes-enviados__lista">
+        <li class="mensaje-card">
+          <div class="mensaje-card__cabecera">
+            <span class="mensaje-card__motivo">Consulta</span>
+            <button class="mensaje-card__borrar">Borrar</button>
+          </div>
+          <span class="mensaje-card__autor">Usuario</span>
+          <p class="mensaje-card__texto">¿Cómo creo una rutina?</p>
+          <button class="mensaje-card__editar">Editar</button>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/tema.js"></script>
+</body>
+</html>

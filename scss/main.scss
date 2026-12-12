@@ -11,13 +11,16 @@
 @use "objects/layout";
 
 // 5. Components
-@use "components/detalleEjercicio";
-@use "components/formulario";
-@use "components/formularioRegistro";
-@use "components/header";
-@use "components/inicio";
-@use "components/mensajes";
-@use "components/mostrarEjercicios";
-@use "components/nav";
-@use "components/rutinas";
-@use "components/sectionInicio";
+@use "components/layout/header";
+@use "components/layout/nav";
+@use "components/inicio/seccionInicio";
+@use "components/inicio/rutinasInicio";
+@use "components/inicio/registroPeso";
+@use "components/inicio/botones";
+@use "components/ejercicios/mostrarEjercicios";
+@use "components/ejercicios/detalleEjercicio";
+@use "components/rutinas/rutinas";
+@use "components/formularios/formulario";
+@use "components/formularios/ayuda";
+@use "components/formularios/formularioRegistro";
+@use "components/mensajes/mensajes";
