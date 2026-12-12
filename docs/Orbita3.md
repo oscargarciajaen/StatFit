@@ -28,7 +28,18 @@
 
 **Diseño adaptable.** Tengo dos breakpoints: 30rem (móvil pequeño, solo toca la cabecera) y 48rem (de móvil a tablet/PC, donde las columnas pasan a una sola). Están en `rem` para que respeten el tamaño de letra del usuario. La container query la usa la tarjeta de tipos de rutina: si la tarjeta es muy estrecha (menos de 10rem), la descripción se hace más pequeña.
 
+Los breakpoints están donde el diseño se rompe: a 30rem la cabecera no cabe en una línea en un móvil pequeño y a 48rem las columnas de tablet/PC dejan de tener espacio suficiente, así que pasan a una sola columna.
+
 **Modo oscuro.** Los colores usan `light-dark()` y el botón de tema pone `data-theme="oscuro"` en `<html>`. Al revisar las pantallas en oscuro ajusté el color de error (`#FF8A8A`, más claro que en modo claro) para que se vea bien sobre el fondo.
+
+Los colores que ajusté en oscuro son `--color-error` (`#FF6B6B` en claro y `#FF8A8A` en oscuro) y el fondo (`#1F2228`, sin negro puro). El motivo es que un rojo más claro mantiene el contraste suficiente sobre el fondo oscuro y un fondo no totalmente negro cansa menos la vista.
+
+Elegí los colores según la psicología del color:
+
+- **Amarillo `#F4B400` (primario en claro):** transmite energía, optimismo y motivación, lo que encaja con una app para entrenar.
+- **Azul marino `#14213D` (texto en claro):** da confianza, seriedad y calma, y se lee bien sobre fondos claros.
+- **Rojo `#FF6B6B` / `#FF8A8A` (error):** el rojo avisa de peligro o fallo y se entiende sin leer el mensaje. Lo suavicé para que alerte sin agobiar.
+- **Fondos grises `#F8F9FA` / `#1F2228`:** los neutros dejan que los colores de acción destaquen y no cansan la vista.
 
 **Cambios respecto al Mockup.**
 
@@ -39,4 +50,7 @@
 - **Cambios de cliente:** He añadido todos los componenntes solicitados por la asignatura de cliente.
 ## Uso de IA y pendientes
 
-He usado la IA para hacer una revisión constante del proyecto, para el JavaScript y algo de ayuda en las media queries, para que todo funcione correctamente. 
+He usado la IA para hacer una revisión constante del proyecto, para el JavaScript y algo de ayuda en las media queries, para que todo funcione correctamente. El detalle de cada uso está en `docs/CHANGELOG.md`.
+
+**Pendientes.** No dejo nada sin hacer de lo que pide la Órbita 3.
+
