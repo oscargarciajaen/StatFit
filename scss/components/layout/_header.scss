@@ -9,7 +9,7 @@
   background-color: var(--color-on-surface);
 
   .logo {
-    margin-left: 1.5rem;
+    margin-left: var(--space-xl);
     width: 12%;
     height: 100%;
     object-fit: contain;
@@ -39,7 +39,7 @@
     height: 100%;
     object-fit: contain;
     flex-shrink: 0;
-    margin-right: 1.5rem;
+    margin-right: var(--space-xl);
     display: block;
   }
 
@@ -99,7 +99,7 @@
     .navegador__imagenSesion {
       width: 2.5rem;
       height: 2.5rem;
-      margin-right: 0.5rem;
+      margin-right: var(--space-xs);
     }
   }
 }

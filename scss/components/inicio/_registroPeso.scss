@@ -1,8 +1,8 @@
 @use "../../tools/mixins" as *;
 
 .inicio__seccionPeso {
-  padding-top: 1rem;
-  border-radius: 0.5rem;
+  padding-top: var(--space-md);
+  border-radius: var(--radius-md);
   align-items: center;
   display: flex;
   flex-direction: column;
@@ -10,7 +10,7 @@
   width: 47%;
   background-color: var(--color-on-surface);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all var(--transition-base);
 }
 
 .inicio__seccionPeso:hover {
@@ -21,12 +21,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-top: 1.5rem;
+  margin-top: var(--space-xl);
   border: 0.1rem solid var(--color-primary);
   background-color: var(--color-on-surface);
   color: var(--color-primary);
   width: 80%;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   height: 25%;
 }
 
@@ -34,12 +34,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  margin-top: 1.5rem;
+  margin-top: var(--space-xl);
   border: 0.1rem solid var(--color-surface);
   background-color: var(--color-on-surface);
   color: var(--color-surface);
   width: 80%;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   height: 25%;
 }
 
@@ -56,13 +56,13 @@
   background-color: inherit;
   color: inherit;
   padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   cursor: pointer;
   font-family: inherit;
   font-size: inherit;
   font-weight: var(--font-weight-medium);
-  margin-left: 2rem;
-  transition: all 0.2s ease;
+  margin-left: var(--space-2xl);
+  transition: all var(--transition-base);
 }
 
 .peso__boton:hover {
@@ -87,7 +87,7 @@
     width: 100%;
     height: auto;
     padding: 1.5rem 0;
-    gap: 1.25rem;
+    gap: var(--space-lg);
   }
 
   .seccionPeso__registro,
@@ -102,11 +102,11 @@
   .peso__grupo {
     width: 95%;
     align-self: center;
-    gap: 0.75rem;
+    gap: var(--space-sm);
   }
 
   .peso__texto {
-    margin-left: 0.5rem;
+    margin-left: var(--space-xs);
     white-space: nowrap;
   }
 

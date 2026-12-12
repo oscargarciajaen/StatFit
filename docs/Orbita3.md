@@ -12,7 +12,7 @@
 
 **Sass.** Uso parciales con `@use` y `@forward`, anidamiento con `&` para los nombres tipo BEM y dos mixins (`until` y `from`) para no repetir las media queries. Los archivos están ordenados por capas (settings, tools, generic, elements, objects, components) en `scss/main.scss`. No he necesitado funciones ni `@extend`.
 
-**Del sistema al código.** Los tokens de Figma están en `scss/settings/_variables.scss` como variables CSS: los colores (`--color-primary`, `--color-surface`, `--color-on-surface`, `--color-background`, `--color-error`), los tamaños y pesos de letra y las alturas de línea. En el código no me hacían falta los primitivos, solo los semánticos. Me faltaban `--color-error` y `--color-actualizar` (el botón de actualizar), así que los añadí.
+**Del sistema al código.** Los tokens de Figma están en `scss/settings/_variables.scss` como variables CSS: los colores (`--color-primary`, `--color-surface`, `--color-on-surface`, `--color-background`, `--color-error`), los tamaños y pesos de letra y las alturas de línea. En el código no me hacían falta los primitivos, solo los semánticos. Me faltaban `--color-error` y `--color-actualizar` (el botón de actualizar), así que los añadí. También añadí tokens para valores que repetía en el código: espaciado (`--space-xs` a `--space-2xl`), radios (`--radius-sm`, `--radius-md`, `--radius-lg`), sombras (`--shadow-md`, `--shadow-lg`) y la transición (`--transition-base`).
 
 **Componentes.** Están todos en `componentes.html`:
 
@@ -30,11 +30,13 @@
 
 **Modo oscuro.** Los colores usan `light-dark()` y el botón de tema pone `data-theme="oscuro"` en `<html>`. Al revisar las pantallas en oscuro ajusté el color de error (`#FF8A8A`, más claro que en modo claro) para que se vea bien sobre el fondo.
 
-**Cambios por petición del profesor.**
+**Cambios respecto al Mockup.**
 
-- **Rutinas:** el profesor me dijo que la rutina se veía mal. Para arreglarlo puse el efecto neón que tiene ahora, que además cansa menos la vista.
-- **Modo claro:** el profesor también me pidió cambiar el modo claro, así que lo cambié respecto a la versión de Órbita 2.
-
+- **Rutinas:** He cambiado la presentacion de la rutina y de la rutina por crear haciendo que se vea solo 1 para mostrar información que no aporta nada. He utilizado unos efectos estilo neon para no cansar mucho la vista y que no se sienta tan repetitivo.
+- **Inicio:** He quitado uno de los botones dejando así el botón de registro por solicitud del profesor y tambien he cambiado el apartado de rutinas para que muestre información.
+- **Modo claro:** He cambiado la paleta de colores a una más apta para la visión de los consumidores.
+- **Inicio sesión / Registrarse:** He cambiado la presentación a algo más estético sin salirme de mi marca.
+- **Cambios de cliente:** He añadido todos los componenntes solicitados por la asignatura de cliente.
 ## Uso de IA y pendientes
 
-He usado la IA para hacer una revisión constante del proyecto y para el JavaScript, para que todo funcione correctamente. El detalle está en el `CHANGELOG.md`.
+He usado la IA para hacer una revisión constante del proyecto, para el JavaScript y algo de ayuda en las media queries, para que todo funcione correctamente. 

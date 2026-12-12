@@ -4,10 +4,10 @@
   background-color: var(--color-on-surface);
   color: var(--color-surface);
   padding: 1.5rem 2rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-md);
   font-family: var(--font-family-base);
 
   &__titulo {
@@ -19,7 +19,7 @@
   &__lista {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: var(--space-sm);
   }
 }
 
@@ -28,7 +28,7 @@
   background-color: var(--color-on-surface);
   color: var(--color-surface);
   padding: 0.8rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
 
@@ -50,7 +50,7 @@
     border: 0.1rem solid var(--color-error);
     color: var(--color-error);
     padding: 0.4rem;
-    border-radius: 0.3rem;
+    border-radius: var(--radius-sm);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-bold);
     cursor: pointer;
@@ -59,12 +59,12 @@
 
   &__autor {
     font-size: var(--font-size-md);
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-xs);
   }
 
   &__texto {
     font-size: var(--font-size-md);
-    margin-bottom: 0.5rem;
+    margin-bottom: var(--space-xs);
   }
 
   &__editar {
@@ -72,7 +72,7 @@
     border: 0.1rem solid var(--color-actualizar);
     color: var(--color-actualizar);
     padding: 0.4rem;
-    border-radius: 0.3rem;
+    border-radius: var(--radius-sm);
     font-size: var(--font-size-xs);
     font-weight: var(--font-weight-bold);
     cursor: pointer;
@@ -101,13 +101,13 @@
   }
 
   .mensajes {
-    padding: 1.25rem;
+    padding: var(--space-lg);
   }
 
   .mensaje {
     &__cabecera {
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: var(--space-xs);
     }
 
     &__autor,

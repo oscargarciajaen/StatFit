@@ -29,6 +29,22 @@
   --line-height-none: 1;
   --line-height-tight: 1.2;
   --line-height-base: 1.5;
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.25rem;
+  --space-xl: 1.5rem;
+  --space-2xl: 2rem;
+
+  --radius-sm: 0.3rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --shadow-md: 0 0.4rem 0.8rem rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 0.6rem 1.2rem rgba(0, 0, 0, 0.4);
+
+  --transition-base: 0.2s ease;
 }
 
 [data-theme="oscuro"] {

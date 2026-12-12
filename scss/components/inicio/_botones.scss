@@ -22,8 +22,8 @@
 .acciones {
   &__botonPrimario {
     background-color: var(--color-primary);
-    padding: 1rem;
-    border-radius: 0.5rem;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
     height: 50%;
     width: 45%;
     display: flex;
@@ -38,8 +38,8 @@
 
   &__botonSuperficie {
     background-color: var(--color-surface);
-    padding: 1rem;
-    border-radius: 0.5rem;
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
     height: 50%;
     width: 45%;
     display: flex;
@@ -63,7 +63,7 @@
     margin-bottom: 3rem;
     background-color: var(--color-primary);
     padding-bottom: 0.2rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     height: 35%;
     width: 100%;
     font-family: var(--font-family-base);
@@ -75,7 +75,7 @@
 @include until($bp-md) {
   .seccionBotones__portada {
     height: auto;
-    gap: 0.75rem;
+    gap: var(--space-sm);
     padding: 0 1rem;
     text-align: center;
   }

@@ -28,7 +28,7 @@
     height: 90%;
     display: flex;
     flex-direction: column;
-    margin-top: 2rem;
+    margin-top: var(--space-2xl);
     width: 85%;
   }
 }
@@ -40,12 +40,12 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin-top: 1.5rem;
+    margin-top: var(--space-xl);
     border: 0.1rem solid var(--color-primary);
     background-color: var(--color-on-surface);
     color: var(--color-primary);
     width: 100%;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
   }
 
   &__ejercicioAlterno {
@@ -54,12 +54,12 @@
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    margin-top: 1.5rem;
+    margin-top: var(--space-xl);
     border: 0.1rem solid var(--color-surface);
     background-color: var(--color-on-surface);
     color: var(--color-surface);
     width: 100%;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
   }
 
   &__crear {
@@ -68,12 +68,12 @@
     display: flex;
     flex-direction: row;
     justify-content: center;
-    margin-top: 1.5rem;
+    margin-top: var(--space-xl);
     border: 0.1rem solid var(--color-surface);
     background-color: var(--color-on-surface);
     color: var(--color-surface);
     width: 100%;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
   }
 
   &__crearDos {
@@ -82,15 +82,15 @@
     display: flex;
     flex-direction: row;
     justify-content: center;
-    margin-top: 1.5rem;
+    margin-top: var(--space-xl);
     background-color: var(--color-primary);
     width: 100%;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
   }
 }
 
 .ejercicio__textoComun {
-  margin-left: 2rem;
+  margin-left: var(--space-2xl);
   font-family: var(--font-family-base);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-medium);
@@ -98,8 +98,8 @@
 }
 
 .ejercicio__seriesComun {
-  margin-right: 2rem;
-  margin-left: 2rem;
+  margin-right: var(--space-2xl);
+  margin-left: var(--space-2xl);
   font-family: var(--font-family-base);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-medium);
@@ -107,7 +107,7 @@
 }
 
 .crear__textoAnadir {
-  margin-left: 2rem;
+  margin-left: var(--space-2xl);
   font-family: var(--font-family-base);
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-medium);
@@ -120,10 +120,10 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  margin-top: 1.5rem;
+  margin-top: var(--space-xl);
   background-color: var(--color-surface);
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
 }
 
 .acciones__colorDos {
@@ -132,10 +132,10 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  margin-top: 1.5rem;
+  margin-top: var(--space-xl);
   background-color: var(--color-primary);
   width: 100%;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-md);
 }
 
 @include until($bp-md) {
@@ -151,7 +151,7 @@
     height: auto;
     margin-top: 0;
     width: 92%;
-    gap: 1rem;
+    gap: var(--space-md);
   }
 
   .rutina__ejercicio,
@@ -162,7 +162,7 @@
     min-height: 3.5rem;
     margin-top: 0;
     padding: 0.5rem 0;
-    gap: 0.5rem;
+    gap: var(--space-xs);
   }
 
   .ejercicio__textoComun,
@@ -172,12 +172,12 @@
   }
 
   .ejercicio__textoComun {
-    margin-left: 1rem;
+    margin-left: var(--space-md);
   }
 
   .ejercicio__seriesComun {
-    margin-left: 0.5rem;
-    margin-right: 1rem;
+    margin-left: var(--space-xs);
+    margin-right: var(--space-md);
     white-space: nowrap;
   }
 

@@ -104,3 +104,5 @@ enlace: https://www.figma.com/design/RqiIGZY7iPJUw13sSzmsHh/interfaz-web-del-pro
 A lo largo de esta órbita he utilizado la IA como herramienta de apoyo para revisar el proyecto varias veces y comprobar su calidad, de forma que pudiera detectar fallos, incoherencias o aspectos mejorables antes de darlo por terminado.
 
 Además, he realizado cambios en los archivos JavaScript para mejorar tanto su estética como su funcionamiento, asegurándome de que las distintas funcionalidades respondieran correctamente. Todas las propuestas las he revisado y probado antes de incorporarlas al proyecto.
+
+He usado la IA para mejorar las media queries solicitando segundas opiniones y recomendaciones.

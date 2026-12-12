@@ -2,9 +2,9 @@
 
 .seccionEjercicios {
   &__crearRutina {
-    padding-top: 1rem;
+    padding-top: var(--space-md);
     justify-content: space-around;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     align-items: center;
     display: flex;
     flex-direction: column;
@@ -24,7 +24,7 @@
     border: 0.1rem solid var(--color-surface);
     background-color: var(--color-on-surface);
     width: 80%;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     height: 25%;
   }
 
@@ -33,7 +33,7 @@
     background-color: var(--color-on-surface);
     border: 0.1rem solid var(--color-primary);
     width: 80%;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-md);
     min-height: 5rem;
     display: flex;
     flex-direction: row;
@@ -51,7 +51,7 @@
 }
 
 .etiquetaCalorias {
-  padding-top: 1.5rem;
+  padding-top: var(--space-xl);
   font-family: var(--font-family-base);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
@@ -79,9 +79,9 @@
     appearance: none;
     width: 80%;
     accent-color: var(--color-primary);
-    margin-top: 0.5rem;
-    margin-bottom: 2rem;
-    border-radius: 0.5rem;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-2xl);
+    border-radius: var(--radius-md);
     background-color: var(--color-surface);
 
     &::-moz-progress-bar {
@@ -114,22 +114,22 @@
     width: 95%;
     min-height: 5rem;
     padding: 0.75rem 2rem;
-    gap: 2rem;
+    gap: var(--space-2xl);
   }
 
   .etiquetaCalorias {
     font-size: var(--font-size-sm);
-    padding-top: 0.5rem;
+    padding-top: var(--space-xs);
   }
 
   .diarias__resumen {
-    gap: 2rem;
+    gap: var(--space-2xl);
     width: 95%;
   }
 
   .diarias__barra {
     width: 90%;
-    margin-top: 0.5rem;
-    margin-bottom: 1rem;
+    margin-top: var(--space-xs);
+    margin-bottom: var(--space-md);
   }
 }

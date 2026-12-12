@@ -19,7 +19,7 @@ html:has(.componentes) {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: var(--space-md);
     width: 100%;
   }
 
