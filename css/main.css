@@ -1490,6 +1490,7 @@ body {
   }
 }
 .formularios {
+  margin-top: -1.5rem;
   height: 90vh;
   display: flex;
   flex-direction: row;
@@ -1500,7 +1501,6 @@ body {
   overflow-y: auto;
 }
 .formularios--contacto {
-  margin-top: -1rem;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -1515,6 +1515,9 @@ body {
   align-items: flex-start;
   gap: var(--space-2xl);
 }
+.formularios--registro > .formularios__mensajes { order: 1; }
+.formularios--registro > .formularios__registro { order: 2; }
+.formularios--registro > .ayuda { order: 3; }
 .formularios__registro {
   width: 100%;
   max-width: 48rem;
@@ -1551,6 +1554,10 @@ body {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   cursor: pointer;
+}
+.formulario__boton--actualizar {
+  background-color: var(--color-actualizar);
+  color: var(--color-on-surface);
 }
 .formulario__cabecera {
   display: flex;
@@ -1934,6 +1941,22 @@ body {
 .mensaje__editar:hover {
   background-color: var(--color-actualizar);
   color: var(--color-on-surface);
+}
+.mensaje__editar--mantener {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+.mensaje__editar--mantener:hover {
+  filter: brightness(1.1);
+}
+.mensaje__editar--actualizar {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+.mensaje__editar--actualizar:hover {
+  filter: brightness(1.1);
 }
 .mensaje__borrar:hover {
   background-color: var(--color-error);
