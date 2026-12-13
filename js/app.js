@@ -3,6 +3,8 @@ import { renderEjercicios } from './views/ejercicios.js';
 import { renderRutinas } from './views/rutinas.js';
 import { renderContacto } from './views/contacto.js';
 import { renderRegistro } from './views/registro.js';
+import { renderLogin } from './views/login.js';
+import { renderCalorias } from './views/calorias.js';
 
 const router = new Router('app');
 
@@ -64,6 +66,8 @@ router.register('/rutinas', renderRutinas);
 
 router.register('/contacto', renderContacto);
 router.register('/registro', renderRegistro);
+router.register('/login', renderLogin);
+router.register('/calorias', renderCalorias);
 
 router.register('*', () => {
     const contenedor = document.getElementById('app');
