@@ -1,3 +1,5 @@
 node_modules
 db-*.json
 .idea/
+AGENTS.md
+.opencode/

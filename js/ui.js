@@ -13,9 +13,24 @@ const listaGrupos = [
     "Antebrazo"
 ];
 
-export const listadoOculto = document.querySelector('.rutina__listado');
-const detalles = document.querySelector('.detalle');
-const card = document.querySelector('.detalle__modal');
+let listadoOculto = document.querySelector('.rutina__listado');
+let detalles = document.querySelector('.detalle');
+let card = document.querySelector('.detalle__modal');
+
+export function init(contenedor) {
+    if (!contenedor) {
+        return;
+    }
+    listadoOculto = contenedor.querySelector('.rutina__listado');
+    detalles = contenedor.querySelector('.detalle');
+    card = contenedor.querySelector('.detalle__modal');
+}
+
+export function destroy() {
+    listadoOculto = null;
+    detalles = null;
+    card = null;
+}
 
 export function mostrar() {
     listadoOculto.style.visibility = "visible";
@@ -101,10 +116,19 @@ function construirDetalles(e) {
     descripcion.textContent = e.descripcion;
     img.src = e.img;
 
+    const btnAnadirDetalles = document.createElement("button");
+    btnAnadirDetalles.className = "boton__aniadir__detalle";
+    btnAnadirDetalles.type = "button";
+    btnAnadirDetalles.textContent = "Añadir";
+    btnAnadirDetalles.addEventListener("click", () => {
+        console.log("Añadir ejercicio:", e.nombre);
+    });
+
     card.appendChild(ponerX(ocultarDetalles));
     card.appendChild(nombre);
     card.appendChild(img);
     card.appendChild(descripcion);
+    card.appendChild(btnAnadirDetalles);
 }
 
 export function implementarMusculos(gruposAMostrar = null) {
@@ -311,13 +335,27 @@ function crearLiEjercicio(element){
 
         const botonDetalles = document.createElement("button");
         botonDetalles.className = "listado__botonDetalles"
+        botonDetalles.type = "button"
         botonDetalles.textContent = "Mostrar Detalles"
+
+        const botonAnadir = document.createElement("button");
+        botonAnadir.className = "boton__aniadir"
+        botonAnadir.type = "button"
+        botonAnadir.textContent = "Añadir"
 
         botonDetalles.addEventListener("click", () => {
             construirDetalles(element);
             mostrarDetalles();
-        }); 
+        });
 
-        item.append(nombre, descripcion, botonDetalles);
+        botonAnadir.addEventListener("click", () => {
+            console.log("Añadir ejercicio:", element.nombre);
+        });
+
+        const acciones = document.createElement("article");
+        acciones.className = "listado__acciones";
+        acciones.append(botonDetalles, botonAnadir);
+
+        item.append(nombre, descripcion, acciones);
         return item
 }
