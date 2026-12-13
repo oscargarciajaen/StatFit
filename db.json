@@ -181,7 +181,17 @@
       "id": 1
     }
   ],
-  "mensajes": [],
+  "mensajes": [
+    {
+      "nombre": "oscar",
+      "correo": "garcia@gmai.com",
+      "telefono": "643968135",
+      "prefieroLlamada": false,
+      "motivo": "Proponer un nuevo ejercicio",
+      "mensaje": "laksdjflñkajsdñlfjalñdskjfñlaksjdflñkjadsñlfjkañlsdkjfñlaksdfjlaksd",
+      "id": 1
+    }
+  ],
   "ejercicios": [
     {
       "id": 1,

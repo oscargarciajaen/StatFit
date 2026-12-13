@@ -173,9 +173,9 @@ body {
   display: flex;
   flex-direction: column;
   background-color: var(--color-on-surface);
-  width: 40%;
+  width: 45%;
   align-items: center;
-  height: 70%;
+  height: 80%;
 }
 
 @media (max-width: 48rem) {
@@ -1350,6 +1350,7 @@ body {
 }
 
 .rutina__ejercicio {
+  margin-top: 1.5rem;
   height: 10%;
   align-items: center;
   display: flex;
@@ -1363,6 +1364,7 @@ body {
   border-radius: var(--radius-md);
 }
 .rutina__ejercicioAlterno {
+  margin-top: 1.5rem;
   height: 10%;
   align-items: center;
   display: flex;
