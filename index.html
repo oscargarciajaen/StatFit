@@ -82,6 +82,7 @@
         import { Router } from './js/router.js';
         import { renderEjercicios } from './js/views/ejercicios.js';
         import { renderRutinas } from './js/views/rutinas.js';
+        import { renderContacto } from './js/views/contacto.js';
 
         const router = new Router('app');
 
@@ -140,6 +141,8 @@
         router.register('/ejercicios', renderEjercicios);
 
         router.register('/rutinas', renderRutinas);
+
+        router.register('/contacto', renderContacto);
 
         router.register('*', () => {
             const contenedor = document.getElementById('app');
