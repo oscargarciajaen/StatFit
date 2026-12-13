@@ -1,8 +1,8 @@
 export async function renderContacto(contenedor) {
     contenedor.innerHTML = `
-        <main class="formularios formularios--contacto">
-            <section class="formularios__registro" aria-labelledby="titulo-contacto">
-                <form class="formulario" action="#" method="POST" novalidate>
+        <section class="formularios formularios--contacto">
+        <section class="formularios__registro" aria-labelledby="titulo-contacto">
+            <form class="formulario" action="#" method="POST" novalidate>
                     <header class="formulario__cabecera">
                         <img class="formulario__logo" src="assets/logo.png" alt="Logo">
                         <h1 class="formulario__titulo" id="titulo-contacto">Contacto</h1>
@@ -49,15 +49,15 @@ export async function renderContacto(contenedor) {
 
                     <button class="formulario__boton" type="submit">Enviar mensaje</button>
                 </form>
-            </section>
+        </section>
 
-            <section class="formularios__mensajes" aria-labelledby="titulo-mensajes">
-                <section class="mensajes">
-                    <h2 class="mensajes__titulo" id="titulo-mensajes">Mensajes enviados</h2>
-                    <section class="mensajes__lista"></section>
-                </section>
+        <section class="formularios__mensajes" aria-labelledby="titulo-mensajes">
+            <section class="mensajes">
+                <h2 class="mensajes__titulo" id="titulo-mensajes">Mensajes enviados</h2>
+                <section class="mensajes__lista"></section>
             </section>
-        </main>
+        </section>
+    </section>
     `;
 
     const { validarNombre, validarCorreo, validarTelefono, validarMotivo, validarMensaje } = await import('../validacion.js');

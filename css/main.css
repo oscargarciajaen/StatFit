@@ -1148,7 +1148,7 @@ body {
   font-size: var(--font-size-sm);
   border: 0.0625rem solid var(--color-primary);
   border-radius: var(--radius-md);
-  background-color: var(--color-surface);
+  background-color: var(--color-on-surface);
   color: var(--color-primary);
   cursor: pointer;
 }
@@ -1492,12 +1492,15 @@ body {
 .formularios {
   height: 90vh;
   display: flex;
+  flex-direction: row;
+  width: 100%;
   justify-content: center;
   align-items: center;
   padding: 3rem;
   overflow-y: auto;
 }
 .formularios--contacto {
+  margin-top: -1rem;
   flex-direction: row;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -1516,9 +1519,15 @@ body {
   width: 100%;
   max-width: 48rem;
 }
+.formularios__contenedor {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+}
 .formularios__mensajes {
   width: 100%;
   max-width: 32rem;
+  flex: 1 1 32rem;
 }
 
 .formulario {
@@ -1846,6 +1855,9 @@ body {
   flex-direction: column;
   gap: var(--space-md);
   font-family: var(--font-family-base);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .mensajes__titulo {
   font-size: var(--font-size-xl);
@@ -1856,6 +1868,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
+  width: 100%;
 }
 
 .mensaje {
@@ -1866,17 +1879,23 @@ body {
   border-radius: var(--radius-md);
   display: flex;
   flex-direction: column;
+  max-width: 100%;
+  box-sizing: border-box;
 }
 .mensaje__cabecera {
   color: var(--color-surface);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 }
 .mensaje__motivo {
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
   color: var(--color-surface);
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 .mensaje__borrar {
   background-color: transparent;
@@ -1892,10 +1911,14 @@ body {
 .mensaje__autor {
   font-size: var(--font-size-md);
   margin-bottom: var(--space-xs);
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 .mensaje__texto {
   font-size: var(--font-size-md);
   margin-bottom: var(--space-xs);
+  overflow-wrap: anywhere;
+  max-width: 100%;
 }
 .mensaje__editar {
   background-color: transparent;
@@ -1927,13 +1950,6 @@ body {
   }
   .mensajes {
     padding: var(--space-lg);
-  }
-  .mensaje__cabecera {
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-  }
-  .mensaje__autor, .mensaje__texto {
-    overflow-wrap: anywhere;
   }
 }
 html:has(.componentes) {
