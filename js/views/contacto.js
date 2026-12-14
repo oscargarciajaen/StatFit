@@ -12,9 +12,9 @@ export async function renderContacto(contenedor) {
                     </header>
 
                     ${!estaLogueado ? `
-                    <div class="formulario__aviso-sesion">
+                    <section class="formulario__aviso-sesion">
                         <p>Debes <a href="#/login" data-link>iniciar sesión</a> para enviar mensajes.</p>
-                    </div>
+                    </section>
                     ` : ''}
 
                     <article class="formulario__grupo">

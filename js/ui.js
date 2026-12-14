@@ -124,6 +124,52 @@ export async function implementarEjercicios(grupoNombre) {
     }
 }
 
+/**
+ * Añade un ejercicio a la rutina seleccionada.
+ * @param {Object} element Ejercicio a añadir.
+ * @returns {Promise<'anadido'|'existente'|null>} Resultado; null si no se pudo añadir.
+ */
+async function anadirEjercicioARutina(element) {
+    const rutinaId = getRutinaObjetivo();
+    if (!rutinaId) {
+        alert('Primero selecciona una rutina en la vista "Rutinas"');
+        return null;
+    }
+    try {
+        const rutina = await obtenerRutinaPorId(rutinaId);
+        const ejercicios = [...(rutina.ejercicios || [])];
+        if (ejercicios.some(e => e.id === element.id)) {
+            alert('Este ejercicio ya está en la rutina');
+            return 'existente';
+        }
+        ejercicios.push({
+            id: element.id,
+            nombre: element.nombre,
+            descripcion: element.descripcion,
+            img: element.img,
+            grupo: element.grupo,
+            tipo: element.tipo,
+            dificultad: element.dificultad,
+            series: 0,
+            reps: 0,
+            pesos: {}
+        });
+        await actualizarRutina(rutinaId, { ejercicios });
+        document.dispatchEvent(new CustomEvent('rutina-actualizada', { detail: { rutinaId } }));
+        return 'anadido';
+    } catch (error) {
+        console.error('Error añadiendo ejercicio:', error);
+        alert('No se pudo añadir el ejercicio');
+        return null;
+    }
+}
+
+/** Marca un botón como "añadido" y lo desactiva. */
+function marcarAnadido(boton) {
+    boton.textContent = "Añadido ✓";
+    boton.disabled = true;
+}
+
 function construirDetalles(e) {
     limpiarDetalles();
 
@@ -142,9 +188,24 @@ function construirDetalles(e) {
     btnAnadirDetalles.className = "boton__aniadir__detalle";
     btnAnadirDetalles.type = "button";
     btnAnadirDetalles.textContent = "Añadir";
-    btnAnadirDetalles.addEventListener("click", () => {
-        console.log("Añadir ejercicio:", e.nombre);
+    btnAnadirDetalles.addEventListener("click", async () => {
+        const resultado = await anadirEjercicioARutina(e);
+        if (resultado !== null) {
+            marcarAnadido(btnAnadirDetalles);
+        }
     });
+
+    // Si el ejercicio ya está en la rutina seleccionada, se muestra como añadido
+    const rutinaId = getRutinaObjetivo();
+    if (rutinaId) {
+        obtenerRutinaPorId(rutinaId)
+            .then(rutina => {
+                if ((rutina?.ejercicios || []).some(ej => ej.id === e.id)) {
+                    marcarAnadido(btnAnadirDetalles);
+                }
+            })
+            .catch(() => {});
+    }
 
     card.appendChild(ponerX(ocultarDetalles));
     card.appendChild(nombre);
@@ -370,39 +431,7 @@ function crearLiEjercicio(element){
             mostrarDetalles();
         });
 
-        botonAnadir.addEventListener("click", async () => {
-            const rutinaId = getRutinaObjetivo();
-            if (!rutinaId) {
-                alert('Primero selecciona una rutina en la vista "Rutinas"');
-                return;
-            }
-            try {
-                const rutina = await obtenerRutinaPorId(rutinaId);
-                const ejercicios = [...(rutina.ejercicios || [])];
-                const yaExiste = ejercicios.some(e => e.id === element.id);
-                if (yaExiste) {
-                    alert('Este ejercicio ya está en la rutina');
-                    return;
-                }
-                ejercicios.push({
-                    id: element.id,
-                    nombre: element.nombre,
-                    descripcion: element.descripcion,
-                    img: element.img,
-                    grupo: element.grupo,
-                    tipo: element.tipo,
-                    dificultad: element.dificultad,
-                    series: 0,
-                    reps: 0,
-                    pesos: {}
-                });
-                await actualizarRutina(rutinaId, { ejercicios });
-                document.dispatchEvent(new CustomEvent('rutina-actualizada', { detail: { rutinaId } }));
-            } catch (error) {
-                console.error('Error añadiendo ejercicio:', error);
-                alert('No se pudo añadir el ejercicio');
-            }
-        });
+        botonAnadir.addEventListener("click", () => anadirEjercicioARutina(element));
 
         const acciones = document.createElement("article");
         acciones.className = "listado__acciones";

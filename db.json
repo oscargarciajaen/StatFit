@@ -186,6 +186,12 @@
       "frecuencia": "Moderada",
       "objetivo": "Ganar músculo",
       "tdee": 3123
+    },
+    {
+      "nombre": "jose",
+      "correo": "jose@gmail.com",
+      "fechaNacimiento": "2006-01-26",
+      "id": 2
     }
   ],
   "mensajes": [
@@ -262,6 +268,61 @@
         }
       ],
       "id": 1
+    },
+    {
+      "usuarioId": 2,
+      "nombre": "Me gusta el gimnasio",
+      "ejercicios": [
+        {
+          "id": 1,
+          "nombre": "Curl de biceps",
+          "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
+          "img": "assets/biceps.jpeg",
+          "grupo": "Biceps",
+          "tipo": "gimnasio",
+          "dificultad": 1,
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        },
+        {
+          "id": 2,
+          "nombre": "Curl martillo",
+          "descripcion": "El curl martillo es un ejercicio de brazos que consiste en flexionar los codos sosteniendo mancuernas con las palmas enfrentadas entre sí (agarre neutro) durante todo el recorrido.",
+          "img": "assets/martillo.jpg",
+          "grupo": "Biceps",
+          "tipo": "gimnasio",
+          "dificultad": 2,
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        },
+        {
+          "id": 4,
+          "nombre": "Curl de biceps",
+          "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
+          "img": "assets/biceps.jpeg",
+          "grupo": "Biceps",
+          "tipo": "gimnasio",
+          "dificultad": 1,
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        },
+        {
+          "id": 13,
+          "nombre": "Extension de triceps en polea",
+          "descripcion": "La extensión de tríceps en polea consiste en mantener los codos pegados a los costados y extender los antebrazos hacia abajo empujando el agarre hasta bloquear el recorrido.",
+          "img": "assets/tricepsPolea.jpg",
+          "grupo": "Triceps",
+          "tipo": "gimnasio",
+          "dificultad": 1,
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        }
+      ],
+      "id": 2
     }
   ],
   "ejercicios": [

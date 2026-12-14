@@ -4,28 +4,21 @@
 
 Ordenadas de más a menos prioridad, según dependencias y aporte a la app.
 
-### Hecho
+### Hecho (MVP completado)
 
 1. **Listar grupos musculares**: base de todo el flujo de rutinas.
 2. **Listar ejercicios de cada músculo**: depende del punto 1.
 3. **Mostrar detalles de cada ejercicio**: completa el flujo de consulta.
-4. **Registro**: flujo de registro
-5. **Mensajes**: flujo de mensajes
+4. **Registro**: flujo de registro.
+5. **Mensajes**: flujo de mensajes.
 6. **Inicio de sesión simulado**: acceso con nombre de usuario y correo, sin contraseña, con sesión en sessionStorage.
-
-### Siguiente bloque (funcionalidad núcleo)
-
-1. **Calcular calorías**: segunda función principal de la app (`calorias.html`) e independiente del login.
-2. **Calcular porcentaje de calorías por comida**: depende del cálculo de calorías, por eso va justo después.
-
-### Personalización de la rutina
-
-3. **Adición de pesos**: hace útil la rutina al registrar cuánto levantas.
-
-### Extras
-
-4. **Registrarse / iniciar sesión**
-5. **Cambiar modo claro/oscuro**
+7. **Calcular calorías**: segunda función principal de la app, independiente del login.
+8. **Calcular porcentaje de calorías por comida**: depende del cálculo de calorías.
+9. **Adición de pesos**: registrar cuánto levantas en cada ejercicio de una rutina.
+10. **Rutinas por usuario**: crear, ver, editar y borrar rutinas y sus ejercicios.
+11. **Registrarse / iniciar sesión / cerrar sesión**.
+12. **Cambiar modo claro/oscuro**.
+13. **SPA con enrutador propio** (Hito 4).
 
 
 ## Mapa de pantallas y datos que muestran
@@ -285,6 +278,32 @@ La diferencia clave es que la petición de ejercicios devuelve **JSON** (estruct
 
 ---
 
+## Hito 4
+
+### Qué hace la app ahora que es una SPA
+
+- Hay un único `index.html`. Las vistas se pintan con JavaScript dentro de `<main id="app">`, sin recargar la página.
+- Un enrutador propio (`js/router.js`, clase `Router`) escucha `hashchange` y decide qué vista montar según la ruta. Las rutas son con hash (`#/ejercicios`), así que recargar o pegar la URL deja la app en la misma vista y atrás/adelante del navegador funcionan, sin configurar nada en el servidor.
+- Los enlaces internos llevan `data-link` y navegan sin recarga.
+- Admite rutas con parámetros (`:id`) y una vista 404 (`*`) para las rutas que no existen.
+- Las rutas que piden sesión redirigen a `#/login` si no hay usuario en `sessionStorage`. Al desmontar una vista se llama a su `destruir()`.
+- Todo lo de los hitos anteriores (datos, formularios, API con json-server, búsqueda/filtro/orden y sesión) funciona dentro de la SPA.
+- Estado del MVP: **todo el MVP está realizado**. Todas las pantallas del mapa existen y funcionan.
+
+### Mapa de rutas
+
+| Ruta | Vista | Requiere sesión |
+|------|-------|-----------------|
+| `#/` | Inicio | No |
+| `#/ejercicios` | Ejercicios (listado, filtros, detalle y registro de pesos) | No (el registro de pesos pide haber iniciado sesión) |
+| `#/rutinas` | Rutinas del usuario (crear, ver, editar, borrar) | Sí (la propia vista redirige a `#/login`) |
+| `#/calorias` | Calorías | No |
+| `#/contacto` | Contacto | No |
+| `#/registro` | Registro | No |
+| `#/login` | Inicio de sesión | No |
+| `#/perfil` | Perfil | Sí (lo protege el enrutador) |
+| cualquier otra | 404 | No |
+
 ## Puesta en marcha (resumido)
 
 ```bash
@@ -294,5 +313,5 @@ npm install
 # 2. Terminal 1: arrancar la API falsa
 npm run api
 
-# 3. Terminal 2: abrir la web con Live Server (o similar)
+# 3. Abrir la web con Live Server (o similar)
 ```

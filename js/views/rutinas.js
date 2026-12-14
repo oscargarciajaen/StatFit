@@ -117,10 +117,10 @@ export async function renderRutinas(contenedor) {
                 li.className = 'rutinas__item';
                 li.dataset.id = rutina.id;
                 li.innerHTML = `
-                    <div class="rutinas__item-info">
+                    <section class="rutinas__item-info">
                         <h3 class="rutinas__itemNombre">${rutina.nombre}</h3>
                         <span class="rutinas__itemCount">${rutina.ejercicios?.length || 0} ejercicios</span>
-                    </div>
+                    </section>
                     <button type="button" class="rutinas__btnEliminar" aria-label="Eliminar rutina" title="Eliminar rutina">×</button>
                 `;
                 const infoDiv = li.querySelector('.rutinas__item-info');
@@ -149,10 +149,10 @@ export async function renderRutinas(contenedor) {
         form.className = 'rutina__formulario-nueva';
         form.innerHTML = `
             <input type="text" class="rutina__input-nombre" placeholder="Nombre de la rutina" maxlength="40" required autofocus>
-            <div class="rutina__form-acciones">
+            <section class="rutina__form-acciones">
                 <button type="submit" class="rutina__btn-aceptar">Añadir</button>
                 <button type="button" class="rutina__btn-cancelar">Cancelar</button>
-            </div>
+            </section>
         `;
         const input = form.querySelector('.rutina__input-nombre');
         const btnCancelar = form.querySelector('.rutina__btn-cancelar');

@@ -195,7 +195,7 @@ export async function renderEjercicios(contenedor) {
     h2Peso.textContent = 'Adición de pesos';
     seccionPeso.appendChild(h2Peso);
 
-    const rutinasContainer = document.createElement('div');
+    const rutinasContainer = document.createElement('section');
     rutinasContainer.className = 'peso__rutinas-container';
     seccionPeso.appendChild(rutinasContainer);
 
@@ -207,7 +207,7 @@ export async function renderEjercicios(contenedor) {
     seccionPeso.appendChild(verTodasBtn);
 
     // Contenedor para el formulario de pesos (se muestra al clickar una rutina)
-    const pesosFormContainer = document.createElement('div');
+    const pesosFormContainer = document.createElement('section');
     pesosFormContainer.className = 'peso__overlay';
     pesosFormContainer.style.display = 'none';
     // Se cuelga del body para que ningún contenedor padre afecte a su posición
@@ -319,7 +319,7 @@ export async function renderEjercicios(contenedor) {
             tarjetaModal.appendChild(header);
 
             // Pestañas
-            const tabs = document.createElement('div');
+            const tabs = document.createElement('section');
             tabs.className = 'peso__tabs';
 
             const tabAnadir = document.createElement('button');
@@ -338,7 +338,7 @@ export async function renderEjercicios(contenedor) {
             tarjetaModal.appendChild(tabs);
 
             // Contenido de pestañas
-            const tabContent = document.createElement('div');
+            const tabContent = document.createElement('section');
             tabContent.className = 'peso__tab-content';
             tarjetaModal.appendChild(tabContent);
 
@@ -375,7 +375,7 @@ export async function renderEjercicios(contenedor) {
         form.id = 'peso-form';
 
         rutinaCompleta.ejercicios.forEach((ejercicio) => {
-            const ejercicioDiv = document.createElement('div');
+            const ejercicioDiv = document.createElement('section');
             ejercicioDiv.className = 'peso__ejercicio-form';
             ejercicioDiv.dataset.ejercicioId = String(ejercicio.id);
 
@@ -408,7 +408,7 @@ export async function renderEjercicios(contenedor) {
             }
 
             // Contenedor para inputs de peso por serie
-            const pesosContainer = document.createElement('div');
+            const pesosContainer = document.createElement('section');
             pesosContainer.className = 'peso__pesos-container';
             pesosContainer.style.display = 'none';
 
@@ -417,7 +417,7 @@ export async function renderEjercicios(contenedor) {
                 pesosContainer.style.display = numSeries > 0 ? 'flex' : 'none';
 
                 for (let i = 1; i <= numSeries; i++) {
-                    const inputWrapper = document.createElement('div');
+                    const inputWrapper = document.createElement('section');
                     inputWrapper.className = 'peso__input-wrapper';
 
                     const label = document.createElement('label');
@@ -495,13 +495,13 @@ export async function renderEjercicios(contenedor) {
             return;
         }
 
-        const lista = document.createElement('div');
+        const lista = document.createElement('section');
         lista.className = 'peso__lista-ver';
 
         rutinaCompleta.ejercicios.forEach((ejercicio) => {
             if (!ejercicio.pesos || Object.keys(ejercicio.pesos).length === 0) return;
 
-            const card = document.createElement('div');
+            const card = document.createElement('section');
             card.className = 'peso__ejercicio-ver';
 
             const titulo = document.createElement('h4');
@@ -509,7 +509,7 @@ export async function renderEjercicios(contenedor) {
             titulo.textContent = ejercicio.nombre;
             card.appendChild(titulo);
 
-            const seriesContainer = document.createElement('div');
+            const seriesContainer = document.createElement('section');
             seriesContainer.className = 'peso__series-ver';
 
             const seriesOrdenados = Object.entries(ejercicio.pesos)
@@ -518,7 +518,7 @@ export async function renderEjercicios(contenedor) {
                 .sort((a, b) => a.num - b.num);
 
             seriesOrdenados.forEach(({ num, peso }) => {
-                const serieDiv = document.createElement('div');
+                const serieDiv = document.createElement('section');
                 serieDiv.className = 'peso__serie-ver';
 
                 const serieNum = document.createElement('span');
