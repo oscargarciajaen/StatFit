@@ -191,21 +191,21 @@
   "mensajes": [
     {
       "nombre": "oscar",
-      "correo": "garcia@gmai.com",
-      "telefono": "643968135",
-      "prefieroLlamada": false,
-      "motivo": "Proponer un nuevo ejercicio",
-      "mensaje": "laksdjflñkajsdñlfjalñdskjfñlaksjdflñkjadsñlfjkañlsdkjfñlaksdfjlaksd",
-      "id": 1
-    },
-    {
-      "nombre": "oscar",
       "correo": "ogarjae565@gmail.com",
       "telefono": "643968135",
       "prefieroLlamada": false,
       "motivo": "Duda sobre una rutina o ejercicio",
       "mensaje": "aksjdflñkjasdñlkjfñalskdjfñlajsdñlfjasñldjfñalsdjkfñlaksdjflñajksdfñlkjasñldjkfñlasdjkfñlkasd",
       "id": 2
+    },
+    {
+      "nombre": "oscar",
+      "correo": "garcia@gmai.com",
+      "telefono": "",
+      "prefieroLlamada": false,
+      "motivo": "Error en el cálculo de calorías",
+      "mensaje": "kaljdsñflkajsdñlkfjañlsdkjfñlajsdñfa",
+      "id": 3
     }
   ],
   "rutinas": [
@@ -221,9 +221,12 @@
           "grupo": "Pecho",
           "tipo": "calistenia",
           "dificultad": 1,
-          "series": 3,
+          "series": 1,
           "reps": 10,
-          "peso": 0
+          "peso": 0,
+          "pesos": {
+            "1": 50
+          }
         },
         {
           "id": 8,
@@ -233,9 +236,29 @@
           "grupo": "Pecho",
           "tipo": "gimnasio",
           "dificultad": 2,
-          "series": 3,
+          "series": 2,
           "reps": 10,
-          "peso": 0
+          "peso": 0,
+          "pesos": {
+            "1": 50,
+            "2": 42
+          }
+        },
+        {
+          "id": 1,
+          "nombre": "Curl de biceps",
+          "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
+          "img": "assets/biceps.jpeg",
+          "grupo": "Biceps",
+          "tipo": "gimnasio",
+          "dificultad": 1,
+          "series": 3,
+          "reps": 0,
+          "pesos": {
+            "1": 75,
+            "2": 78,
+            "3": 82
+          }
         }
       ],
       "id": 1

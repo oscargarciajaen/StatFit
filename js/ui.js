@@ -392,9 +392,9 @@ function crearLiEjercicio(element){
                     grupo: element.grupo,
                     tipo: element.tipo,
                     dificultad: element.dificultad,
-                    series: 3,
-                    reps: 10,
-                    peso: 0
+                    series: 0,
+                    reps: 0,
+                    pesos: {}
                 });
                 await actualizarRutina(rutinaId, { ejercicios });
                 document.dispatchEvent(new CustomEvent('rutina-actualizada', { detail: { rutinaId } }));

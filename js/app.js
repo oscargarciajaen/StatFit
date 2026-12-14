@@ -42,8 +42,8 @@ router.register('/', () => {
                     </article>
                 </section>
             </section>
-            <section class="inicio__seccionPeso" style="margin-bottom: var(--space-xl);">
-                <h2 class="seccionPeso__titulo titulo" style="font-size: var(--font-size-2xl); margin-bottom: var(--space-lg);">Adición de pesos</h2>
+            <section class="inicio__seccionCalorias">
+                <h2 class="seccionCalorias__titulo titulo">Calorías</h2>
                 <article class="seccionCalorias__diarias">
                     <section class="diarias__resumen">
                         <p class="diarias__calorias etiquetaCalorias">Calorías Diarias</p>

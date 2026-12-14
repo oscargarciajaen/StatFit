@@ -1,4 +1,7 @@
 export async function renderContacto(contenedor) {
+    const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+    const estaLogueado = !!usuario;
+
     contenedor.innerHTML = `
         <section class="formularios formularios--contacto">
         <section class="formularios__registro" aria-labelledby="titulo-contacto">
@@ -8,29 +11,25 @@ export async function renderContacto(contenedor) {
                         <h1 class="formulario__titulo" id="titulo-contacto">Contacto</h1>
                     </header>
 
-                    <article class="formulario__grupo">
-                        <label class="formulario__etiqueta" for="nombre">Nombre</label>
-                        <input class="formulario__campo" type="text" id="nombre" name="nombre" placeholder="Ej. Carlos García" minlength="3" maxlength="40" required>
-                    </article>
-
-                    <article class="formulario__grupo">
-                        <label class="formulario__etiqueta" for="correo">Correo</label>
-                        <input class="formulario__campo" type="email" id="correo" name="correo" aria-label="Correo electrónico" placeholder="Ej. carlosgarcia@gmail.com" required>
-                    </article>
+                    ${!estaLogueado ? `
+                    <div class="formulario__aviso-sesion">
+                        <p>Debes <a href="#/login" data-link>iniciar sesión</a> para enviar mensajes.</p>
+                    </div>
+                    ` : ''}
 
                     <article class="formulario__grupo">
                         <label class="formulario__etiqueta" for="telefono">Teléfono (opcional)</label>
-                        <input class="formulario__campo" type="tel" id="telefono" name="telefono" placeholder="Ej. 600123456">
+                        <input class="formulario__campo" type="tel" id="telefono" name="telefono" placeholder="Ej. 600123456" ${estaLogueado ? '' : 'disabled'}>
                     </article>
 
                     <article class="formulario__grupo formulario__grupo--condiciones">
                         <label class="formulario__etiqueta formulario__etiqueta--enLinea" for="prefiero-llamada">Prefiero que me llaméis</label>
-                        <input class="formulario__casilla" type="checkbox" id="prefiero-llamada" name="prefiero-llamada">
+                        <input class="formulario__casilla" type="checkbox" id="prefiero-llamada" name="prefiero-llamada" ${estaLogueado ? '' : 'disabled'}>
                     </article>
 
                     <article class="formulario__grupo">
                         <label class="formulario__etiqueta" for="motivo">Motivo de consulta</label>
-                        <select class="formulario__campo formulario__campo--seleccion" id="motivo" name="motivo" required>
+                        <select class="formulario__campo formulario__campo--seleccion" id="motivo" name="motivo" required ${estaLogueado ? '' : 'disabled'}>
                             <option value="" disabled selected>Selecciona un motivo...</option>
                             <option value="rutina">Duda sobre una rutina o ejercicio</option>
                             <option value="calorias">Error en el cálculo de calorías</option>
@@ -44,10 +43,10 @@ export async function renderContacto(contenedor) {
                             <label class="formulario__etiqueta" for="mensaje">Mensaje</label>
                             <span class="formulario__contador">0 / 300</span>
                         </header>
-                        <textarea class="formulario__campo formulario__campo--areaTexto" id="mensaje" name="mensaje" rows="4" minlength="15" maxlength="300" placeholder="Cuéntanos en qué podemos ayudarte..." required></textarea>
+                        <textarea class="formulario__campo formulario__campo--areaTexto" id="mensaje" name="mensaje" rows="4" minlength="15" maxlength="300" placeholder="Cuéntanos en qué podemos ayudarte..." required ${estaLogueado ? '' : 'disabled'}></textarea>
                     </article>
 
-                    <button class="formulario__boton" type="submit">Enviar mensaje</button>
+                    ${estaLogueado ? '<button class="formulario__boton" type="submit">Enviar mensaje</button>' : ''}
                 </form>
         </section>
 
@@ -60,13 +59,11 @@ export async function renderContacto(contenedor) {
     </section>
     `;
 
-    const { validarNombre, validarCorreo, validarTelefono, validarMotivo, validarMensaje } = await import('../validacion.js');
+    const { validarTelefono, validarMotivo, validarMensaje } = await import('../validacion.js');
     const { obtenerTodos, crear, borrar } = await import('../almacen.js');
 
     const COLECCION = "mensajes";
 
-    const nombre = contenedor.querySelector("#nombre");
-    const correo = contenedor.querySelector("#correo");
     const telefono = contenedor.querySelector("#telefono");
     const prefieroLlamada = contenedor.querySelector("#prefiero-llamada");
     const motivo = contenedor.querySelector("#motivo");
@@ -74,88 +71,6 @@ export async function renderContacto(contenedor) {
     const contadorCaracteres = contenedor.querySelector(".formulario__contador");
     const boton = contenedor.querySelector(".formulario__boton");
     const listaMensajes = contenedor.querySelector(".mensajes__lista");
-
-    nombre.addEventListener("input", () => {
-        localStorage.setItem("nombre", nombre.value);
-    });
-
-    correo.addEventListener("input", () => {
-        localStorage.setItem("correo", correo.value);
-    });
-
-    nombre.addEventListener("blur", () => {
-        nombre.dataset.tocado = "true";
-        const error = validarNombre(nombre);
-        if (error !== null) {
-            mostrarErrorNombre(error);
-        } else {
-            limpiarErrorNombre();
-        }
-    });
-
-    nombre.addEventListener("input", () => {
-        if (nombre.dataset.tocado === "true") {
-            const error = validarNombre(nombre);
-            if (error !== null) {
-                mostrarErrorNombre(error);
-            } else {
-                limpiarErrorNombre();
-            }
-        }
-    });
-
-    function mostrarErrorNombre(error) {
-        limpiarErrorNombre();
-        const grupo = nombre.parentElement;
-        const p = document.createElement("p");
-        p.className = "grupo__error";
-        p.textContent = error;
-        grupo.appendChild(p);
-    }
-
-    function limpiarErrorNombre() {
-        const grupo = nombre.parentElement;
-        while (grupo.querySelector("p")) {
-            grupo.removeChild(grupo.lastChild);
-        }
-    }
-
-    correo.addEventListener("blur", () => {
-        correo.dataset.tocado = "true";
-        const error = validarCorreo(correo);
-        if (error !== null) {
-            mostrarErrorCorreo(error);
-        } else {
-            limpiarErrorCorreo();
-        }
-    });
-
-    correo.addEventListener("input", () => {
-        if (correo.dataset.tocado === "true") {
-            const error = validarCorreo(correo);
-            if (error !== null) {
-                mostrarErrorCorreo(error);
-            } else {
-                limpiarErrorCorreo();
-            }
-        }
-    });
-
-    function mostrarErrorCorreo(error) {
-        limpiarErrorCorreo();
-        const grupo = correo.parentElement;
-        const p = document.createElement("p");
-        p.className = "grupo__error";
-        p.textContent = error;
-        grupo.appendChild(p);
-    }
-
-    function limpiarErrorCorreo() {
-        const grupo = correo.parentElement;
-        while (grupo.querySelector("p")) {
-            grupo.removeChild(grupo.lastChild);
-        }
-    }
 
     telefono.addEventListener("blur", () => {
         telefono.dataset.tocado = "true";
@@ -295,20 +210,27 @@ export async function renderContacto(contenedor) {
         span.className = "mensaje__motivo";
         span.textContent = datos.motivo;
 
-        const btnBorrar = document.createElement("button");
-        btnBorrar.className = "mensaje__borrar";
-        btnBorrar.type = "button";
-        btnBorrar.setAttribute("aria-label", "Borrar mensaje");
-        btnBorrar.textContent = "Borrar";
+        const esPropio = estaLogueado && usuario && datos.correo === usuario.correo;
 
-        btnBorrar.addEventListener("click", async () => {
-            try {
-                await borrar(COLECCION, datos.id);
-                article.remove();
-            } catch (error) {
-                console.error(error);
-            }
-        });
+        if (esPropio) {
+            const btnBorrar = document.createElement("button");
+            btnBorrar.className = "mensaje__borrar";
+            btnBorrar.type = "button";
+            btnBorrar.setAttribute("aria-label", "Borrar mensaje");
+            btnBorrar.textContent = "Borrar";
+
+            btnBorrar.addEventListener("click", async () => {
+                try {
+                    await borrar(COLECCION, datos.id);
+                    article.remove();
+                } catch (error) {
+                    console.error(error);
+                }
+            });
+            header.append(span, btnBorrar);
+        } else {
+            header.append(span);
+        }
 
         const pAutor = document.createElement("p");
         pAutor.className = "mensaje__autor";
@@ -319,13 +241,15 @@ export async function renderContacto(contenedor) {
         if (datos.prefieroLlamada) {
             infoAutor += " · Prefiere llamada";
         }
+        if (esPropio) {
+            infoAutor += " · Tuyo";
+        }
         pAutor.textContent = infoAutor;
 
         const pTexto = document.createElement("p");
         pTexto.className = "mensaje__texto";
         pTexto.textContent = datos.mensaje;
 
-        header.append(span, btnBorrar);
         article.append(header, pAutor, pTexto);
         listaMensajes.appendChild(article);
     }
@@ -343,29 +267,23 @@ export async function renderContacto(contenedor) {
     }
 
     function vaciarFormulario() {
-        nombre.value = "";
-        correo.value = "";
         telefono.value = "";
         prefieroLlamada.checked = false;
         motivo.value = "";
         mensaje.value = "";
 
-        localStorage.removeItem("nombre");
-        localStorage.removeItem("correo");
-
-        nombre.dataset.tocado = "false";
-        correo.dataset.tocado = "false";
+        mensaje.dataset.tocado = "false";
     }
 
     boton.addEventListener("click", async (e) => {
         e.preventDefault();
 
-        const errorNombre = validarNombre(nombre);
-        if (errorNombre !== null) mostrarErrorNombre(errorNombre);
+        if (!estaLogueado) {
+            alert('Debes iniciar sesión para enviar un mensaje');
+            return;
+        }
 
-        const errorCorreo = validarCorreo(correo);
-        if (errorCorreo !== null) mostrarErrorCorreo(errorCorreo);
-
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
         const errorTelefono = validarTelefono(telefono, prefieroLlamada);
         if (errorTelefono !== null) mostrarErrorTelefono(errorTelefono);
 
@@ -376,15 +294,13 @@ export async function renderContacto(contenedor) {
         if (errorMensaje !== null) mostrarErrorMensaje(errorMensaje);
 
         if (
-            errorNombre === null &&
-            errorCorreo === null &&
             errorTelefono === null &&
             errorMotivo === null &&
             errorMensaje === null
         ) {
             const nuevoMensaje = {
-                nombre: nombre.value.trim(),
-                correo: correo.value.trim(),
+                nombre: usuario?.nombre || '',
+                correo: usuario?.correo || '',
                 telefono: telefono.value.trim(),
                 prefieroLlamada: prefieroLlamada.checked,
                 motivo: motivo.options[motivo.selectedIndex].textContent,
@@ -400,26 +316,6 @@ export async function renderContacto(contenedor) {
             }
         }
     });
-
-    nombre.value = localStorage.getItem("nombre") ?? "";
-
-    if (nombre.value !== "") {
-        nombre.dataset.tocado = "true";
-        const error = validarNombre(nombre);
-        if (error !== null) {
-            mostrarErrorNombre(error);
-        }
-    }
-
-    correo.value = localStorage.getItem("correo") ?? "";
-
-    if (correo.value !== "") {
-        correo.dataset.tocado = "true";
-        const error = validarCorreo(correo);
-        if (error !== null) {
-            mostrarErrorCorreo(error);
-        }
-    }
 
     await mostrarTodos();
 

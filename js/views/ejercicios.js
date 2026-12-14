@@ -194,24 +194,442 @@ export async function renderEjercicios(contenedor) {
     h2Peso.style.fontSize = 'var(--font-size-2xl)';
     h2Peso.textContent = 'Adición de pesos';
     seccionPeso.appendChild(h2Peso);
-    ['Día de pecho', 'Día de espalda'].forEach((texto, index) => {
-        const registro = document.createElement('article');
-        registro.className = index === 0 ? 'seccionPeso__registro' : 'seccionPeso__registroDos';
-        const grupo = document.createElement('section');
-        grupo.className = 'peso__grupo';
-        const p = document.createElement('p');
-        p.className = 'peso__texto etiquetaCalorias';
-        p.textContent = texto;
-        const boton = document.createElement('button');
-        boton.className = 'peso__boton';
-        boton.type = 'button';
-        boton.textContent = 'Registrar pesos';
-        grupo.appendChild(p);
-        grupo.appendChild(boton);
-        registro.appendChild(grupo);
-        seccionPeso.appendChild(registro);
-    });
+
+    const rutinasContainer = document.createElement('div');
+    rutinasContainer.className = 'peso__rutinas-container';
+    seccionPeso.appendChild(rutinasContainer);
+
+    const verTodasBtn = document.createElement('button');
+    verTodasBtn.className = 'peso__ver-todas';
+    verTodasBtn.type = 'button';
+    verTodasBtn.textContent = 'Ver todas las rutinas';
+    verTodasBtn.style.display = 'none';
+    seccionPeso.appendChild(verTodasBtn);
+
+    // Contenedor para el formulario de pesos (se muestra al clickar una rutina)
+    const pesosFormContainer = document.createElement('div');
+    pesosFormContainer.className = 'peso__overlay';
+    pesosFormContainer.style.display = 'none';
+    // Se cuelga del body para que ningún contenedor padre afecte a su posición
+    document.body.appendChild(pesosFormContainer);
+
     seccionEjercicios.appendChild(seccionPeso);
+
+    async function cargarRutinasPeso() {
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        if (!usuario) {
+            rutinasContainer.innerHTML = '<p class="peso__aviso">Inicia sesión para ver tus rutinas</p>';
+            return;
+        }
+        try {
+            const rutinas = await obtenerRutinasPorUsuario(usuario.id);
+            renderRutinasPeso(rutinas);
+        } catch (error) {
+            console.error('Error cargando rutinas:', error);
+            rutinasContainer.innerHTML = '<p class="peso__error">No se pudieron cargar las rutinas</p>';
+        }
+    }
+
+    function renderRutinasPeso(rutinas) {
+        rutinasContainer.innerHTML = '';
+        if (rutinas.length === 0) {
+            rutinasContainer.innerHTML = '<p class="peso__vacio">No tienes rutinas creadas. Ve a <a href="#/rutinas" data-link>Rutinas</a> para crear una.</p>';
+            verTodasBtn.style.display = 'none';
+            return;
+        }
+
+        const mostrar = rutinas.slice(0, 3);
+        const resto = rutinas.length - 3;
+
+        mostrar.forEach((rutina, index) => {
+            const card = document.createElement('article');
+            card.className = index === 0 ? 'seccionPeso__registro' : 'seccionPeso__registroDos';
+
+            const grupo = document.createElement('section');
+            grupo.className = 'peso__grupo';
+
+            const texto = document.createElement('p');
+            texto.className = 'peso__texto etiquetaCalorias';
+            texto.textContent = rutina.nombre;
+
+            const btnRegistrar = document.createElement('button');
+            btnRegistrar.className = 'peso__boton peso__boton-rutina';
+            btnRegistrar.type = 'button';
+            btnRegistrar.dataset.rutinaId = String(rutina.id);
+            btnRegistrar.dataset.rutinaNombre = rutina.nombre;
+            btnRegistrar.textContent = 'Registrar pesos';
+
+            btnRegistrar.addEventListener('click', () => mostrarFormularioPesos(rutina));
+
+            grupo.append(texto, btnRegistrar);
+            card.appendChild(grupo);
+            rutinasContainer.appendChild(card);
+        });
+
+        if (resto > 0) {
+            verTodasBtn.style.display = 'block';
+            verTodasBtn.textContent = `Ver todas las rutinas (+${resto} más)`;
+        } else {
+            verTodasBtn.style.display = 'none';
+        }
+    }
+
+    async function mostrarFormularioPesos(rutina) {
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        try {
+            const rutinaCompleta = await obtenerRutinaPorId(rutina.id);
+            if (!rutinaCompleta || !rutinaCompleta.ejercicios || rutinaCompleta.ejercicios.length === 0) {
+                alert('Esta rutina no tiene ejercicios');
+                return;
+            }
+
+            // Ocultar lista de rutinas, mostrar formulario con pestañas
+            pesosFormContainer.style.display = 'flex';
+            pesosFormContainer.innerHTML = '';
+
+            // Tarjeta centrada, igual que la ventana de detalles
+            const tarjetaModal = document.createElement('article');
+            tarjetaModal.className = 'peso__modal';
+            pesosFormContainer.appendChild(tarjetaModal);
+
+            const header = document.createElement('header');
+            header.className = 'peso__form-header';
+
+            const titulo = document.createElement('h3');
+            titulo.className = 'peso__form-titulo';
+            titulo.textContent = rutinaCompleta.nombre;
+
+            const btnVolver = document.createElement('button');
+            btnVolver.type = 'button';
+            btnVolver.className = 'peso__form-volver';
+            btnVolver.setAttribute('aria-label', 'Volver');
+            btnVolver.textContent = '←';
+
+            btnVolver.addEventListener('click', () => {
+                pesosFormContainer.style.display = 'none';
+                pesosFormContainer.innerHTML = '';
+                rutinasContainer.style.display = 'flex';
+                obtenerRutinasPorUsuario(usuario.id).then(rutinas => {
+                    const restoCalc = rutinas.length - 3;
+                    verTodasBtn.style.display = restoCalc > 0 ? 'block' : 'none';
+                });
+            });
+
+            header.append(titulo, btnVolver);
+            tarjetaModal.appendChild(header);
+
+            // Pestañas
+            const tabs = document.createElement('div');
+            tabs.className = 'peso__tabs';
+
+            const tabAnadir = document.createElement('button');
+            tabAnadir.type = 'button';
+            tabAnadir.className = 'peso__tab peso__tab--active';
+            tabAnadir.dataset.tab = 'anadir';
+            tabAnadir.textContent = 'Añadir pesos';
+
+            const tabVer = document.createElement('button');
+            tabVer.type = 'button';
+            tabVer.className = 'peso__tab';
+            tabVer.dataset.tab = 'ver';
+            tabVer.textContent = 'Ver pesos';
+
+            tabs.append(tabAnadir, tabVer);
+            tarjetaModal.appendChild(tabs);
+
+            // Contenido de pestañas
+            const tabContent = document.createElement('div');
+            tabContent.className = 'peso__tab-content';
+            tarjetaModal.appendChild(tabContent);
+
+            // Renderizar pestaña inicial
+            renderTabAnadir(rutinaCompleta, tabContent);
+
+            // Event listeners para pestañas
+            tabs.addEventListener('click', (e) => {
+                const tabBtn = e.target.closest('.peso__tab');
+                if (!tabBtn) return;
+                
+                tabs.querySelectorAll('.peso__tab').forEach(btn => btn.classList.remove('peso__tab--active'));
+                tabBtn.classList.add('peso__tab--active');
+                
+                const tab = tabBtn.dataset.tab;
+                if (tab === 'anadir') {
+                    renderTabAnadir(rutinaCompleta, tabContent);
+                } else {
+                    renderTabVer(rutinaCompleta, tabContent);
+                }
+            });
+
+        } catch (error) {
+            console.error('Error cargando formulario:', error);
+            alert('No se pudo cargar el formulario');
+        }
+    }
+
+    function renderTabAnadir(rutinaCompleta, container) {
+        container.innerHTML = '';
+
+        const form = document.createElement('form');
+        form.className = 'peso__form';
+        form.id = 'peso-form';
+
+        rutinaCompleta.ejercicios.forEach((ejercicio) => {
+            const ejercicioDiv = document.createElement('div');
+            ejercicioDiv.className = 'peso__ejercicio-form';
+            ejercicioDiv.dataset.ejercicioId = String(ejercicio.id);
+
+            const titulo = document.createElement('h4');
+            titulo.className = 'peso__ejercicio-nombre';
+            titulo.textContent = ejercicio.nombre;
+            ejercicioDiv.appendChild(titulo);
+
+            // Selector de número de series
+            const selectSeries = document.createElement('select');
+            selectSeries.className = 'peso__select-series';
+
+            const opcionDefault = document.createElement('option');
+            opcionDefault.value = '0';
+            opcionDefault.textContent = 'Selecciona nº de series';
+            opcionDefault.disabled = true;
+            opcionDefault.selected = true;
+            selectSeries.appendChild(opcionDefault);
+
+            for (let i = 1; i <= 10; i++) {
+                const opt = document.createElement('option');
+                opt.value = String(i);
+                opt.textContent = `${i} serie${i > 1 ? 's' : ''}`;
+                selectSeries.appendChild(opt);
+            }
+
+            // Cargar series guardadas si existen
+            if (ejercicio.series && ejercicio.series > 0) {
+                selectSeries.value = String(ejercicio.series);
+            }
+
+            // Contenedor para inputs de peso por serie
+            const pesosContainer = document.createElement('div');
+            pesosContainer.className = 'peso__pesos-container';
+            pesosContainer.style.display = 'none';
+
+            function generarInputsPesos(numSeries, pesosGuardados) {
+                pesosContainer.innerHTML = '';
+                pesosContainer.style.display = numSeries > 0 ? 'flex' : 'none';
+
+                for (let i = 1; i <= numSeries; i++) {
+                    const inputWrapper = document.createElement('div');
+                    inputWrapper.className = 'peso__input-wrapper';
+
+                    const label = document.createElement('label');
+                    label.className = 'peso__label-serie';
+                    label.textContent = `Serie ${i}`;
+                    label.setAttribute('for', `peso-serie-${ejercicio.id}-${i}`);
+
+                    const input = document.createElement('input');
+                    input.type = 'number';
+                    input.id = `peso-serie-${ejercicio.id}-${i}`;
+                    input.className = 'peso__input-peso';
+                    input.step = '0.5';
+                    input.min = '0';
+                    input.placeholder = 'kg';
+                    input.dataset.serie = String(i);
+
+                    const pesoGuardado = pesosGuardados ? pesosGuardados[i] : undefined;
+                    if (pesoGuardado !== undefined && pesoGuardado !== null) {
+                        input.value = String(pesoGuardado);
+                    }
+
+                    inputWrapper.append(label, input);
+                    pesosContainer.appendChild(inputWrapper);
+                }
+            }
+
+            // Generar inputs iniciales si hay series seleccionadas
+            const numSeriesInicial = parseInt(selectSeries.value, 10);
+            if (numSeriesInicial > 0 && ejercicio.pesos) {
+                generarInputsPesos(numSeriesInicial, ejercicio.pesos);
+            }
+
+            selectSeries.addEventListener('change', () => {
+                const numSeries = parseInt(selectSeries.value, 10);
+                generarInputsPesos(numSeries, ejercicio.pesos);
+            });
+
+            ejercicioDiv.appendChild(selectSeries);
+            ejercicioDiv.appendChild(pesosContainer);
+            form.appendChild(ejercicioDiv);
+        });
+
+        const btnGuardar = document.createElement('button');
+        btnGuardar.type = 'submit';
+        btnGuardar.className = 'peso__btn-guardar';
+        btnGuardar.textContent = 'Guardar pesos';
+        form.appendChild(btnGuardar);
+
+        container.appendChild(form);
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            await guardarPesosRutina(rutinaCompleta.id, form);
+        });
+    }
+
+    function renderTabVer(rutinaCompleta, container) {
+        container.innerHTML = '';
+
+        if (!rutinaCompleta.ejercicios || rutinaCompleta.ejercicios.length === 0) {
+            const vacio = document.createElement('p');
+            vacio.className = 'peso__vacio';
+            vacio.textContent = 'No hay ejercicios en esta rutina';
+            container.appendChild(vacio);
+            return;
+        }
+
+        const tienePesos = rutinaCompleta.ejercicios.some(ej => ej.pesos && Object.keys(ej.pesos).length > 0);
+        
+        if (!tienePesos) {
+            const vacio = document.createElement('p');
+            vacio.className = 'peso__vacio';
+            vacio.textContent = 'No hay pesos registrados aún. Ve a la pestaña "Añadir pesos" para registrar tu entrenamiento.';
+            container.appendChild(vacio);
+            return;
+        }
+
+        const lista = document.createElement('div');
+        lista.className = 'peso__lista-ver';
+
+        rutinaCompleta.ejercicios.forEach((ejercicio) => {
+            if (!ejercicio.pesos || Object.keys(ejercicio.pesos).length === 0) return;
+
+            const card = document.createElement('div');
+            card.className = 'peso__ejercicio-ver';
+
+            const titulo = document.createElement('h4');
+            titulo.className = 'peso__ejercicio-nombre-ver';
+            titulo.textContent = ejercicio.nombre;
+            card.appendChild(titulo);
+
+            const seriesContainer = document.createElement('div');
+            seriesContainer.className = 'peso__series-ver';
+
+            const seriesOrdenados = Object.entries(ejercicio.pesos)
+                .map(([key, peso]) => ({ num: parseInt(key, 10), peso }))
+                .filter(s => !isNaN(s.num))
+                .sort((a, b) => a.num - b.num);
+
+            seriesOrdenados.forEach(({ num, peso }) => {
+                const serieDiv = document.createElement('div');
+                serieDiv.className = 'peso__serie-ver';
+
+                const serieNum = document.createElement('span');
+                serieNum.className = 'peso__serie-num';
+                serieNum.textContent = `Serie ${num}`;
+
+                const seriePeso = document.createElement('span');
+                seriePeso.className = 'peso__serie-peso';
+                seriePeso.textContent = `${peso} kg`;
+
+                serieDiv.append(serieNum, seriePeso);
+                seriesContainer.appendChild(serieDiv);
+            });
+
+            card.appendChild(seriesContainer);
+            lista.appendChild(card);
+        });
+
+        container.appendChild(lista);
+    }
+
+    async function guardarPesosRutina(rutinaId, form) {
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        if (!usuario) return;
+
+        const rutina = await obtenerRutinaPorId(rutinaId);
+        if (!rutina) return;
+
+        const ejerciciosActualizados = [...rutina.ejercicios];
+        const ejerciciosForms = form.querySelectorAll('.peso__ejercicio-form');
+
+        let hayErrores = false;
+        const ejerciciosConCambios = [];
+
+        ejerciciosForms.forEach(ejForm => {
+            const ejercicioId = parseInt(ejForm.dataset.ejercicioId, 10);
+            const selectSeries = ejForm.querySelector('.peso__select-series');
+            const numSeries = parseInt(selectSeries.value, 10);
+            const pesosContainer = ejForm.querySelector('.peso__pesos-container');
+            const inputsPeso = pesosContainer.querySelectorAll('.peso__input-peso');
+
+            const pesos = {};
+            let valido = true;
+
+            inputsPeso.forEach(input => {
+                const valor = input.value.trim();
+                if (valor === '') return;
+
+                const peso = parseFloat(valor);
+                if (isNaN(peso) || peso < 0) {
+                    valido = false;
+                    input.setAttribute('aria-invalid', 'true');
+                } else {
+                    pesos[parseInt(input.dataset.serie, 10)] = peso;
+                    input.removeAttribute('aria-invalid');
+                }
+            });
+
+            if (!valido && numSeries > 0) {
+                hayErrores = true;
+                return;
+            }
+
+            if (numSeries > 0) {
+                ejerciciosConCambios.push({ ejercicioId, numSeries, pesos });
+            }
+        });
+
+        if (hayErrores) {
+            alert('Todos los pesos deben ser números válidos (mayores o iguales a 0)');
+            return;
+        }
+
+        ejerciciosConCambios.forEach(({ ejercicioId, numSeries, pesos }) => {
+            const idx = ejerciciosActualizados.findIndex(e => e.id === ejercicioId);
+            if (idx !== -1) {
+                ejerciciosActualizados[idx] = {
+                    ...ejerciciosActualizados[idx],
+                    series: numSeries,
+                    pesos: pesos
+                };
+            }
+        });
+
+        try {
+            await actualizarRutina(rutinaId, { ejercicios: ejerciciosActualizados });
+            document.dispatchEvent(new CustomEvent('rutina-actualizada', { detail: { rutinaId } }));
+            alert('Pesos guardados correctamente');
+
+            pesosFormContainer.style.display = 'none';
+            pesosFormContainer.innerHTML = '';
+            rutinasContainer.style.display = 'flex';
+            obtenerRutinasPorUsuario(usuario.id).then(rutinas => {
+                const restoCalc = rutinas.length - 3;
+                verTodasBtn.style.display = restoCalc > 0 ? 'block' : 'none';
+            });
+
+            if (pesosFormContainer.style.display === 'none') {
+                return;
+            }
+        } catch (error) {
+            console.error('Error guardando pesos:', error);
+            alert('No se pudieron guardar los pesos');
+        }
+    }
+
+    verTodasBtn.addEventListener('click', () => {
+        location.hash = '#/rutinas';
+    });
+
+    await cargarRutinasPeso();
 
     // ---------- Modal detalle ejercicio ----------
     const detalle = document.createElement('section');
@@ -515,9 +933,9 @@ export async function renderEjercicios(contenedor) {
             grupo: ejercicioPendiente.grupo,
             tipo: ejercicioPendiente.tipo,
             dificultad: ejercicioPendiente.dificultad,
-            series: 3,
-            reps: 10,
-            peso: 0
+            series: 0,
+            reps: 0,
+            pesos: {}
         });
         await actualizarRutina(rutinaId, { ejercicios });
         document.dispatchEvent(new CustomEvent('rutina-actualizada', { detail: { rutinaId } }));
@@ -565,6 +983,7 @@ export async function renderEjercicios(contenedor) {
 
     return {
         destruir() {
+            pesosFormContainer.remove();
             destroyUI();
             document.removeEventListener('keydown', () => {});
         }
