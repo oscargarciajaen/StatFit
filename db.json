@@ -178,7 +178,14 @@
       "nombre": "oscar",
       "correo": "garcia@gmai.com",
       "fechaNacimiento": "2006-01-01",
-      "id": 1
+      "id": 1,
+      "peso": 70,
+      "altura": 174,
+      "edad": 20,
+      "sexo": "Hombre",
+      "frecuencia": "Moderada",
+      "objetivo": "Ganar músculo",
+      "tdee": 3123
     }
   ],
   "mensajes": [
@@ -189,6 +196,48 @@
       "prefieroLlamada": false,
       "motivo": "Proponer un nuevo ejercicio",
       "mensaje": "laksdjflñkajsdñlfjalñdskjfñlaksjdflñkjadsñlfjkañlsdkjfñlaksdfjlaksd",
+      "id": 1
+    },
+    {
+      "nombre": "oscar",
+      "correo": "ogarjae565@gmail.com",
+      "telefono": "643968135",
+      "prefieroLlamada": false,
+      "motivo": "Duda sobre una rutina o ejercicio",
+      "mensaje": "aksjdflñkjasdñlkjfñalskdjfñlajsdñlfjasñldjfñalsdjkfñlaksdjflñajksdfñlkjasñldjkfñlasdjkfñlkasd",
+      "id": 2
+    }
+  ],
+  "rutinas": [
+    {
+      "usuarioId": 1,
+      "nombre": "pecho al fallito",
+      "ejercicios": [
+        {
+          "id": 7,
+          "nombre": "Flexiones",
+          "descripcion": "Las flexiones consisten en bajar el pecho hacia el suelo flexionando los codos mientras mantienes el cuerpo en línea recta, y empujar hasta extender los brazos.",
+          "img": "assets/flexiones.avif",
+          "grupo": "Pecho",
+          "tipo": "calistenia",
+          "dificultad": 1,
+          "series": 3,
+          "reps": 10,
+          "peso": 0
+        },
+        {
+          "id": 8,
+          "nombre": "Press Plano",
+          "descripcion": "El press de banca plano es un ejercicio básico de fuerza en el que te tumbas boca arriba sobre un banco horizontal para empujar un peso (barra o mancuernas) desde el pecho hacia arriba. Su objetivo principal es desarrollar el pectoral mayor, trabajando de forma secundaria los hombros anteriores y los tríceps.",
+          "img": "assets/pressPlano.jpg",
+          "grupo": "Pecho",
+          "tipo": "gimnasio",
+          "dificultad": 2,
+          "series": 3,
+          "reps": 10,
+          "peso": 0
+        }
+      ],
       "id": 1
     }
   ],

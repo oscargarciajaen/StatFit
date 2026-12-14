@@ -33,6 +33,13 @@ export class Router {
         let hash = location.hash.replace('#', '') || '/';
         const [ruta] = hash.split('?');
 
+        const haySesion = !!sessionStorage.getItem('usuario');
+
+        if ((ruta === '/login' || ruta === '/registro') && haySesion) {
+            location.hash = '#/perfil';
+            return;
+        }
+
         let rutaEncontrada = null;
         let params = {};
 

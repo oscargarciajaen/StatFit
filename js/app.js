@@ -5,6 +5,7 @@ import { renderContacto } from './views/contacto.js';
 import { renderRegistro } from './views/registro.js';
 import { renderLogin } from './views/login.js';
 import { renderCalorias } from './views/calorias.js';
+import { renderPerfil } from './views/perfil.js';
 
 const router = new Router('app');
 
@@ -68,11 +69,16 @@ router.register('/contacto', renderContacto);
 router.register('/registro', renderRegistro);
 router.register('/login', renderLogin);
 router.register('/calorias', renderCalorias);
+router.register('/perfil', renderPerfil, { requiereSesion: true });
 
 router.register('*', () => {
     const contenedor = document.getElementById('app');
     contenedor.innerHTML = '<h1>404 - Página no encontrada</h1>';
     return { destruir() {} };
+});
+
+document.querySelector('.logo').addEventListener('click', () => {
+    location.hash = '#/';
 });
 
 router.iniciar();

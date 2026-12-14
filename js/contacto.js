@@ -29,7 +29,7 @@ correo.addEventListener("input", () => {
     localStorage.setItem("correo", correo.value)
 })
 
-nombre.addEventListener("blur", (e) => {
+nombre.addEventListener("blur", () => {
     nombre.dataset.tocado = "true"
     const error = validarNombre(nombre)
     if (error !== null) {
@@ -39,7 +39,7 @@ nombre.addEventListener("blur", (e) => {
     }
 })
 
-nombre.addEventListener("input", (e) => {
+nombre.addEventListener("input", () => {
     if (nombre.dataset.tocado === "true") {
         const error = validarNombre(nombre)
         if (error !== null) {
@@ -67,7 +67,7 @@ function limpiarErrorNombre() {
     }
 }
 
-correo.addEventListener("blur", (e) => {
+correo.addEventListener("blur", () => {
     correo.dataset.tocado = "true"
     const error = validarCorreo(correo)
     if (error !== null) {
@@ -77,7 +77,7 @@ correo.addEventListener("blur", (e) => {
     }
 })
 
-correo.addEventListener("input", (e) => {
+correo.addEventListener("input", () => {
     if (correo.dataset.tocado === "true") {
         const error = validarCorreo(correo)
         if (error !== null) {
@@ -105,7 +105,7 @@ function limpiarErrorCorreo() {
     }
 }
 
-telefono.addEventListener("blur", (e) => {
+telefono.addEventListener("blur", () => {
     telefono.dataset.tocado = "true"
     const error = validarTelefono(telefono, prefieroLlamada)
     if (error !== null) {
@@ -115,7 +115,7 @@ telefono.addEventListener("blur", (e) => {
     }
 })
 
-telefono.addEventListener("input", (e) => {
+telefono.addEventListener("input", () => {
     if (telefono.dataset.tocado === "true") {
         const error = validarTelefono(telefono, prefieroLlamada)
         if (error !== null) {
@@ -153,7 +153,7 @@ function limpiarErrorTelefono() {
     }
 }
 
-motivo.addEventListener("blur", (e) => {
+motivo.addEventListener("blur", () => {
     motivo.dataset.tocado = "true"
     const error = validarMotivo(motivo)
     if (error !== null) {
@@ -163,7 +163,7 @@ motivo.addEventListener("blur", (e) => {
     }
 })
 
-motivo.addEventListener("change", (e) => {
+motivo.addEventListener("change", () => {
     motivo.dataset.tocado = "true"
     const error = validarMotivo(motivo)
     if (error !== null) {
@@ -190,7 +190,7 @@ function limpiarErrorMotivo() {
     }
 }
 
-mensaje.addEventListener("blur", (e) => {
+mensaje.addEventListener("blur", () => {
     mensaje.dataset.tocado = "true"
     const error = validarMensaje(mensaje)
     if (error !== null) {

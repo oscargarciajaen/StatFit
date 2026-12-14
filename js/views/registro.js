@@ -72,7 +72,6 @@ export async function renderRegistro(contenedor) {
     const COLECCION = "usuarios";
 
     const textoAyuda = contenedor.querySelector("#texto-ayuda");
-    const formulario = contenedor.querySelector(".formulario--registro");
     const nombre = contenedor.querySelector("#nombre");
     const correo = contenedor.querySelector("#correo");
     const password = contenedor.querySelector("#password");
@@ -81,6 +80,8 @@ export async function renderRegistro(contenedor) {
     const condiciones = contenedor.querySelector(".formulario__grupo--condiciones input[type='checkbox']");
     const boton = contenedor.querySelector(".formulario__boton");
     const listaUsuarios = contenedor.querySelector(".mensajes__lista");
+
+    let usuarioEditandoId = null;
 
     nombre.addEventListener("blur", () => {
         nombre.dataset.tocado = "true";
@@ -351,7 +352,6 @@ export async function renderRegistro(contenedor) {
             listaUsuarios.removeChild(listaUsuarios.lastChild);
         }
 
-        let usuarioEditandoId = null;
         let editarButtonActual = null;
 
         todos.forEach(it => {
@@ -496,17 +496,28 @@ export async function renderRegistro(contenedor) {
             }
         }
 
-        function vaciarFormulario() {
-            nombre.value = "";
-            correo.value = "";
-            password.value = "";
-            cpassword.value = "";
-            fecha.value = "";
-            condiciones.checked = false;
-            usuarioEditandoId = null;
-            boton.textContent = "Registrarse";
-            boton.classList.remove("formulario__boton--actualizar");
+        async function actualizarUsuario(id) {
+            const usuarioActualizado = {
+                nombre: nombre.value.trim(),
+                correo: correo.value.trim(),
+                fechaNacimiento: fecha.value.trim(),
+            };
+            await actualizar(COLECCION, id, usuarioActualizado);
+            vaciarFormulario();
+            mostrarUsuarios();
         }
+    }
+
+    function vaciarFormulario() {
+        nombre.value = "";
+        correo.value = "";
+        password.value = "";
+        cpassword.value = "";
+        fecha.value = "";
+        condiciones.checked = false;
+        usuarioEditandoId = null;
+        boton.textContent = "Registrarse";
+        boton.classList.remove("formulario__boton--actualizar");
     }
 
     async function mostrarAyuda() {

@@ -1,4 +1,5 @@
-import { obtenerTodos } from '../almacen.js';
+import { obtenerTodos, obtenerRutinasPorUsuario, obtenerRutinaPorId, actualizarRutina } from '../almacen.js';
+import { init as initUI, destroy as destroyUI } from '../ui.js';
 
 const GRUPOS = [
     "Biceps", "Piernas", "Pecho", "Espalda", "Hombros", "Triceps",
@@ -6,7 +7,7 @@ const GRUPOS = [
 ];
 const TIPOS = ["casa", "calistenia", "gimnasio"];
 
-export function renderEjercicios(contenedor) {
+export async function renderEjercicios(contenedor) {
     contenedor.innerHTML = '';
 
     // ---------- Contenido principal ----------
@@ -69,6 +70,16 @@ export function renderEjercicios(contenedor) {
     tarjetas.forEach(({ img, alt }) => {
         const tarjeta = document.createElement('article');
         tarjeta.className = 'tipos__tarjeta';
+        tarjeta.style.cursor = 'pointer';
+        tarjeta.addEventListener('click', () => {
+            const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+            if (!usuario) {
+                alert('Debes estar registrado para crear una rutina. Inicia sesión o regístrate.');
+                return;
+            }
+            sessionStorage.setItem('nuevaRutinaTipo', alt.toLowerCase());
+            location.hash = '#/rutinas';
+        });
 
         const imagen = document.createElement('img');
         imagen.className = 'tipos__imagen';
@@ -180,7 +191,7 @@ export function renderEjercicios(contenedor) {
     seccionPeso.style.marginBottom = 'var(--space-xl)';
     const h2Peso = document.createElement('h2');
     h2Peso.className = 'seccionPeso__titulo titulo';
-    h2Peso.style.fontSize = 'var(--font-size-xl)';
+    h2Peso.style.fontSize = 'var(--font-size-2xl)';
     h2Peso.textContent = 'Adición de pesos';
     seccionPeso.appendChild(h2Peso);
     ['Día de pecho', 'Día de espalda'].forEach((texto, index) => {
@@ -194,7 +205,7 @@ export function renderEjercicios(contenedor) {
         const boton = document.createElement('button');
         boton.className = 'peso__boton';
         boton.type = 'button';
-        boton.textContent = 'Registrar pesos >';
+        boton.textContent = 'Registrar pesos';
         grupo.appendChild(p);
         grupo.appendChild(boton);
         registro.appendChild(grupo);
@@ -202,21 +213,59 @@ export function renderEjercicios(contenedor) {
     });
     seccionEjercicios.appendChild(seccionPeso);
 
-    seccionEjercicios.appendChild(seccionPeso);
-
-    // ---------- Modal detalle ----------
+    // ---------- Modal detalle ejercicio ----------
     const detalle = document.createElement('section');
     detalle.className = 'detalle';
     detalle.style.visibility = 'hidden';
-    const modal = document.createElement('article');
-    modal.className = 'detalle__modal';
-    detalle.appendChild(modal);
+    const modalDetalle = document.createElement('article');
+    modalDetalle.className = 'detalle__modal';
+    detalle.appendChild(modalDetalle);
+
+    // ---------- Modal selector de rutinas ----------
+    const modalRutinas = document.createElement('section');
+    modalRutinas.className = 'modal modal--oculto';
+    modalRutinas.setAttribute('aria-hidden', 'true');
+    modalRutinas.setAttribute('role', 'dialog');
+    modalRutinas.setAttribute('aria-labelledby', 'modal-rutinas-titulo');
+    modalRutinas.innerHTML = `
+        <article class="modal__contenido">
+            <h2 id="modal-rutinas-titulo" class="modal__titulo">Añadir a rutina</h2>
+            <form class="modal__formulario" novalidate>
+                <article class="modal__grupo">
+                    <label class="modal__etiqueta" for="modal-select-rutina">Selecciona una rutina</label>
+                    <select id="modal-select-rutina" class="modal__select" hidden>
+                        <option value="" disabled selected>Elige una rutina...</option>
+                    </select>
+                    <input id="modal-input-nueva" type="text" class="modal__input" placeholder="Nombre de la nueva rutina" maxlength="40" hidden>
+                </article>
+                <p class="modal__error" hidden></p>
+                <footer class="modal__acciones">
+                    <button type="button" class="modal__btnCancelar">Cancelar</button>
+                    <button type="submit" class="modal__btnAceptar">Aceptar</button>
+                </footer>
+            </form>
+        </article>
+    `;
+
     contenedor.appendChild(seccionBotones);
     contenedor.appendChild(seccionEjercicios);
     contenedor.appendChild(detalle);
+    contenedor.appendChild(modalRutinas);
+
+    initUI(contenedor);
 
     // ---------- Lógica ----------
     let cargando = false;
+    let ejercicioPendiente = null;
+    let modoModalRutinas = null;
+
+    const modalSelect = modalRutinas.querySelector('#modal-select-rutina');
+    const modalInput = modalRutinas.querySelector('#modal-input-nueva');
+    const modalError = modalRutinas.querySelector('.modal__error');
+    const btnCancelar = modalRutinas.querySelector('.modal__btnCancelar');
+    const btnAceptar = modalRutinas.querySelector('.modal__btnAceptar');
+    const modalForm = modalRutinas.querySelector('.modal__formulario');
+    const modalTitulo = modalRutinas.querySelector('.modal__titulo');
 
     function limpiarLista() {
         while (ul.firstChild) {
@@ -258,9 +307,7 @@ export function renderEjercicios(contenedor) {
         btnAnadir.className = 'boton__aniadir';
         btnAnadir.type = 'button';
         btnAnadir.textContent = 'Añadir';
-        btnAnadir.addEventListener('click', () => {
-            console.log('Añadir ejercicio:', ejercicio.nombre);
-        });
+        btnAnadir.addEventListener('click', () => abrirModalRutinas(ejercicio));
 
         acciones.append(btnDetalles, btnAnadir);
         li.append(nombre, descripcion, acciones);
@@ -311,7 +358,7 @@ export function renderEjercicios(contenedor) {
     }
 
     function mostrarDetalle(ejercicio) {
-        modal.innerHTML = '';
+        modalDetalle.innerHTML = '';
         const h1 = document.createElement('h1');
         h1.className = 'detalle__nombre';
         h1.textContent = ejercicio.nombre;
@@ -327,13 +374,14 @@ export function renderEjercicios(contenedor) {
         btnAnadirModal.type = 'button';
         btnAnadirModal.textContent = 'Añadir';
         btnAnadirModal.addEventListener('click', () => {
-            console.log('Añadir ejercicio:', ejercicio.nombre);
+            abrirModalRutinas(ejercicio);
+            ocultarDetalle();
         });
 
-        modal.appendChild(h1);
-        modal.appendChild(img);
-        modal.appendChild(p);
-        modal.appendChild(btnAnadirModal);
+        modalDetalle.appendChild(h1);
+        modalDetalle.appendChild(img);
+        modalDetalle.appendChild(p);
+        modalDetalle.appendChild(btnAnadirModal);
         detalle.style.visibility = 'visible';
         btnVolver.style.display = 'block';
     }
@@ -341,6 +389,138 @@ export function renderEjercicios(contenedor) {
     function ocultarDetalle() {
         detalle.style.visibility = 'hidden';
         btnVolver.style.display = 'none';
+    }
+
+    async function abrirModalRutinas(ejercicio) {
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        if (!usuario) {
+            alert('Debes estar registrado para añadir ejercicios a una rutina. Inicia sesión o regístrate.');
+            return;
+        }
+
+        ejercicioPendiente = ejercicio;
+        modoModalRutinas = 'existente';
+        modalTitulo.textContent = `Añadir "${ejercicio.nombre}" a rutina`;
+        modalError.hidden = true;
+        modalError.textContent = '';
+        modalInput.hidden = true;
+        modalInput.value = '';
+        modalSelect.hidden = false;
+        modalSelect.value = '';
+
+        await cargarSelectRutinas();
+
+        modalRutinas.classList.remove('modal--oculto');
+        modalRutinas.setAttribute('aria-hidden', 'false');
+    }
+
+    async function cargarSelectRutinas() {
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        if (!usuario) return;
+
+        modalSelect.innerHTML = '<option value="" disabled selected>Elige una rutina...</option>';
+        try {
+            const rutinas = await obtenerRutinasPorUsuario(usuario.id);
+            if (rutinas.length === 0) {
+                modalSelect.hidden = true;
+                modalInput.hidden = false;
+                modalInput.placeholder = 'No hay rutinas. Crea una nueva:';
+                modalInput.focus();
+                modoModalRutinas = 'nueva';
+            } else {
+                rutinas.forEach(r => {
+                    const opt = document.createElement('option');
+                    opt.value = r.id;
+                    opt.textContent = r.nombre;
+                    modalSelect.appendChild(opt);
+                });
+            }
+        } catch (error) {
+            console.error('Error cargando select:', error);
+        }
+    }
+
+    function cerrarModalRutinas() {
+        modalRutinas.classList.add('modal--oculto');
+        modalRutinas.setAttribute('aria-hidden', 'true');
+        modalForm.reset();
+        ejercicioPendiente = null;
+        modoModalRutinas = null;
+    }
+
+    async function manejarModalRutinasSubmit(e) {
+        e.preventDefault();
+        modalError.hidden = true;
+
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        if (!usuario) {
+            modalError.textContent = 'Debes estar registrado';
+            modalError.hidden = false;
+            return;
+        }
+
+        if (modoModalRutinas === 'nueva' || modalSelect.hidden) {
+            const nombre = modalInput.value.trim();
+            if (!nombre) {
+                modalError.textContent = 'Introduce un nombre para la rutina';
+                modalError.hidden = false;
+                return;
+            }
+            try {
+                const nuevaRutina = await (await import('../almacen.js')).crearRutina({
+                    usuarioId: usuario.id,
+                    nombre,
+                    ejercicios: []
+                });
+                await añadirEjercicioARutina(nuevaRutina.id);
+                cerrarModalRutinas();
+            } catch (error) {
+                console.error('Error creando rutina:', error);
+                modalError.textContent = 'No se pudo crear la rutina';
+                modalError.hidden = false;
+            }
+        } else {
+            const rutinaId = modalSelect.value;
+            if (!rutinaId) {
+                modalError.textContent = 'Selecciona una rutina';
+                modalError.hidden = false;
+                return;
+            }
+            try {
+                await añadirEjercicioARutina(rutinaId);
+                cerrarModalRutinas();
+            } catch (error) {
+                console.error('Error añadiendo a rutina:', error);
+                modalError.textContent = 'No se pudo añadir a la rutina';
+                modalError.hidden = false;
+            }
+        }
+    }
+
+    async function añadirEjercicioARutina(rutinaId) {
+        if (!ejercicioPendiente) return;
+
+        const rutina = await obtenerRutinaPorId(rutinaId);
+        const ejercicios = [...(rutina.ejercicios || [])];
+        const yaExiste = ejercicios.some(e => e.id === ejercicioPendiente.id);
+        if (yaExiste) {
+            alert('Este ejercicio ya está en la rutina');
+            return;
+        }
+        ejercicios.push({
+            id: ejercicioPendiente.id,
+            nombre: ejercicioPendiente.nombre,
+            descripcion: ejercicioPendiente.descripcion,
+            img: ejercicioPendiente.img,
+            grupo: ejercicioPendiente.grupo,
+            tipo: ejercicioPendiente.tipo,
+            dificultad: ejercicioPendiente.dificultad,
+            series: 3,
+            reps: 10,
+            peso: 0
+        });
+        await actualizarRutina(rutinaId, { ejercicios });
+        document.dispatchEvent(new CustomEvent('rutina-actualizada', { detail: { rutinaId } }));
     }
 
     btnVolver.addEventListener('click', ocultarDetalle);
@@ -359,18 +539,34 @@ export function renderEjercicios(contenedor) {
                 e.nombre.toLowerCase().includes(texto)
             );
             renderLista(encontrados);
-        } catch (error) {
+        } catch {
             mostrarEstado('No se pudo buscar');
         }
     });
 
-    cargarEjercicios();
+    btnCancelar.addEventListener('click', cerrarModalRutinas);
+    btnAceptar.addEventListener('click', (e) => {
+        e.preventDefault();
+        manejarModalRutinasSubmit(e);
+    });
+    modalForm.addEventListener('submit', manejarModalRutinasSubmit);
+    modalRutinas.addEventListener('click', (e) => {
+        if (e.target === modalRutinas) cerrarModalRutinas();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (!modalRutinas.classList.contains('modal--oculto')) cerrarModalRutinas();
+            else if (detalle.style.visibility === 'visible') ocultarDetalle();
+        }
+    });
+
+    await cargarEjercicios();
 
     return {
         destruir() {
-            btnFiltrar.removeEventListener('click', cargarEjercicios);
-            btnVolver.removeEventListener('click', ocultarDetalle);
-            ocultarDetalle();
-        },
+            destroyUI();
+            document.removeEventListener('keydown', () => {});
+        }
     };
 }
