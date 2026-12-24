@@ -58,7 +58,23 @@ router.register('/', () => {
             </section>
         </section>
     `;
-    return { destruir() {} };
+
+    const btnRegistro = contenedor.querySelector('.acciones__botonPrimario');
+
+    const handler = (e) => {
+        e.preventDefault();
+        if (sessionStorage.getItem('usuario')) {
+            router.navegar('#/perfil');
+        } else {
+            router.navegar('#/registro');
+        }
+    };
+
+    btnRegistro.addEventListener('click', handler);
+
+    return { destruir() {
+        btnRegistro.removeEventListener('click', handler);
+    } };
 });
 
 router.register('/ejercicios', renderEjercicios);

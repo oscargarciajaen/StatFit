@@ -9,7 +9,6 @@ import {
 import {
     obtenerTodos,
     crear,
-    borrar, 
     actualizar,
     cargarAyuda
 } from "./almacen.js";
@@ -383,16 +382,6 @@ async function mostrarUsuarios() {
             })
         })
 
-        const borrarButton = document.createElement("Button")
-        borrarButton.className = "mensaje__borrar"
-        borrarButton.textContent= "Borrar"
-
-        borrarButton.addEventListener("click", async () => {
-            alert("¿Seguro que quieres borar?")
-            await borrar(COLECCION, it.id)
-            mostrarUsuarios()
-        })
-
         const pGmail = document.createElement("p")
         pGmail.className = "mensaje__autor"
         pGmail.textContent = it.correo
@@ -406,7 +395,6 @@ async function mostrarUsuarios() {
         pFecha.textContent = "Nacimiento: " + it.fechaNacimiento
 
         sectionAcciones.appendChild(editarButton)
-        sectionAcciones.appendChild(borrarButton)
 
         header.appendChild(nombreUsuario)
         header.appendChild(sectionAcciones)

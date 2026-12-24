@@ -1,5 +1,26 @@
-- Filtrar y ordenar: usa los desplegables. Se pueden combinar.
+StatFit te permite crear rutinas de entrenamiento, apuntar tus pesos y calcular tus calorías diarias.
 
-- Iniciar sesión: usuario y correo, sin contraseña. Siempre puede borar y editar usuarios.
+EMPEZAR
+1. Regístrate: nombre de 4 a 10 caracteres, correo, contraseña (mínimo 8, con una mayúscula y un número), fecha de nacimiento y aceptar las condiciones.
+2. Inicia sesión con tu nombre y tu correo (no pide contraseña).
+3. El icono de arriba a la derecha abre tu perfil, donde puedes cerrar sesión.
 
-- Si hay error de conexión: arranca la API con "npm run api".
+EJERCICIOS
+- Buscar: escribe el nombre y pulsa fuera del buscador.
+- Filtrar: elige grupo y/o tipo y pulsa «Filtrar».
+- «Mostrar Detalles» enseña la imagen y la explicación.
+- «Añadir» guarda el ejercicio en una de tus rutinas (necesitas sesión).
+
+RUTINAS (necesitan sesión)
+- Crea una con el botón «+», o pulsando Calistenia, Casa o Gimnasio en Ejercicios.
+- Pulsa una rutina para ver, añadir o quitar ejercicios.
+- El botón «×» de la lista borra la rutina entera.
+
+PESOS
+En Ejercicios, apartado «Adición de pesos»: pulsa «Registrar pesos», elige las series, escribe los kilos y guarda. En «Ver pesos» los consultas.
+
+CALORÍAS
+Rellena peso, altura, edad, sexo, actividad y objetivo: el resultado sale solo. Con sesión iniciada, se guarda.
+
+CONTACTO
+Con sesión, elige un motivo y escribe entre 15 y 300 caracteres. El teléfono solo es obligatorio si prefieres que te llamen. Puedes borrar tus mensajes.

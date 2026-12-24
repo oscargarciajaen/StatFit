@@ -47,13 +47,6 @@ export async function renderRegistro(contenedor) {
                     </form>
             </section>
 
-            <section class="formularios__mensajes" aria-labelledby="titulo-usuarios">
-                <section class="mensajes">
-                    <h2 class="mensajes__titulo" id="titulo-usuarios">Usuarios registrados</h2>
-                    <section class="mensajes__lista"></section>
-                </section>
-            </section>
-
             <section class="ayuda" aria-labelledby="titulo-ayuda">
                 <article class="ayuda__cabecera">
                     <h2 class="ayuda__titulo" id="titulo-ayuda">Ayuda</h2>
@@ -67,9 +60,7 @@ export async function renderRegistro(contenedor) {
     `;
 
     const { validarNombre, validarCorreo, validarContraseña, validarContraseñaConfirmacion, validarFecha } = await import('../validacion.js');
-    const { obtenerTodos, crear, borrar, actualizar, cargarAyuda } = await import('../almacen.js');
-
-    const COLECCION = "usuarios";
+    const { crear, cargarAyuda } = await import('../almacen.js');
 
     const textoAyuda = contenedor.querySelector("#texto-ayuda");
     const nombre = contenedor.querySelector("#nombre");
@@ -79,9 +70,6 @@ export async function renderRegistro(contenedor) {
     const fecha = contenedor.querySelector("#fecha");
     const condiciones = contenedor.querySelector(".formulario__grupo--condiciones input[type='checkbox']");
     const boton = contenedor.querySelector(".formulario__boton");
-    const listaUsuarios = contenedor.querySelector(".mensajes__lista");
-
-    let usuarioEditandoId = null;
 
     nombre.addEventListener("blur", () => {
         nombre.dataset.tocado = "true";
@@ -340,173 +328,10 @@ export async function renderRegistro(contenedor) {
                 fechaNacimiento: fecha.value.trim(),
             };
 
-            await crear(COLECCION, nuevoUsuario);
+            await crear("usuarios", nuevoUsuario);
             vaciarFormulario();
-            mostrarUsuarios();
         }
     });
-
-    async function mostrarUsuarios() {
-        const todos = await obtenerTodos(COLECCION);
-        while (listaUsuarios.firstChild) {
-            listaUsuarios.removeChild(listaUsuarios.lastChild);
-        }
-
-        let editarButtonActual = null;
-
-        todos.forEach(it => {
-            const articleUsuario = document.createElement("article");
-            articleUsuario.className = "mensaje";
-
-            const header = document.createElement("header");
-            header.className = "mensaje__cabecera";
-
-            const nombreUsuario = document.createElement("h3");
-            nombreUsuario.className = "mensaje__motivo";
-            nombreUsuario.textContent = it.nombre;
-
-            const sectionAcciones = document.createElement("section");
-            sectionAcciones.className = "mensaje__acciones";
-
-            const editarButton = document.createElement("button");
-            editarButton.className = "mensaje__editar";
-            editarButton.textContent = "Editar";
-
-            editarButton.addEventListener("click", () => {
-                // Click en "Mantener" -> cancelar edición
-                if (usuarioEditandoId === it.id && editarButton.textContent === "Mantener") {
-                    cancelarEdicion();
-                    return;
-                }
-
-                // Click en "Actualizar" (después de "Mantener") -> ejecutar actualización
-                if (usuarioEditandoId === it.id && editarButton.textContent === "Actualizar") {
-                    actualizarUsuario(it.id);
-                    return;
-                }
-
-                // Si estaba editando otro usuario, cancelar ese primero
-                if (usuarioEditandoId !== null) {
-                    cancelarEdicion();
-                }
-
-                // Entrar en modo edición (click en "Editar")
-                usuarioEditandoId = it.id;
-                editarButtonActual = editarButton;
-                nombre.value = it.nombre;
-                correo.value = it.correo;
-                fecha.value = it.fechaNacimiento;
-                condiciones.checked = true;
-
-                boton.textContent = "Actualizar";
-                boton.classList.add("formulario__boton--actualizar");
-
-                editarButton.textContent = "Mantener";
-                editarButton.classList.add("mensaje__editar--mantener");
-            });
-
-            boton.addEventListener("click", async (e) => {
-                if (!usuarioEditandoId) return; // modo registro, manejado por otro listener
-
-                e.preventDefault();
-
-                if (!confirm("¿Seguro que quieres actualizar?")) return;
-
-                const errorNombre = validarNombre(nombre);
-                errorNombre !== null ? mostrarErrorNombre(errorNombre) : limpiarErrorNombre();
-
-                const errorCorreo = validarCorreo(correo);
-                errorCorreo !== null ? mostrarErrorCorreo(errorCorreo) : limpiarErrorCorreo();
-
-                const errorPassword = validarContraseña(password);
-                errorPassword !== null ? mostrarErrorContraseña(errorPassword) : limpiarErrorContraseña();
-
-                const errorCpassword = validarContraseñaConfirmacion(cpassword, password);
-                errorCpassword !== null ? mostrarErrorContraseñaConfirmacion(errorCpassword) : limpiarErrorContraseñaConfirmacion();
-
-                const errorFecha = validarFecha(fecha);
-                errorFecha !== null ? mostrarErrorFecha(errorFecha) : limpiarErrorFecha();
-
-                const errorCondiciones = aceptado();
-
-                if (
-                    errorNombre === null &&
-                    errorCorreo === null &&
-                    errorPassword === null &&
-                    errorCpassword === null &&
-                    errorFecha === null &&
-                    errorCondiciones === null
-                ) {
-                    const usuarioActualizado = {
-                        nombre: nombre.value.trim(),
-                        correo: correo.value.trim(),
-                        fechaNacimiento: fecha.value.trim(),
-                    };
-
-                    await actualizar(COLECCION, usuarioEditandoId, usuarioActualizado);
-                    vaciarFormulario();
-                    usuarioEditandoId = null;
-                    boton.textContent = "Registrarse";
-                    boton.classList.remove("formulario__boton--actualizar");
-                    mostrarUsuarios();
-                }
-            });
-
-            const borrarButton = document.createElement("button");
-            borrarButton.className = "mensaje__borrar";
-            borrarButton.textContent = "Borrar";
-
-            borrarButton.addEventListener("click", async () => {
-                if (confirm("¿Seguro que quieres borrar?")) {
-                    await borrar(COLECCION, it.id);
-                    mostrarUsuarios();
-                }
-            });
-
-            const pGmail = document.createElement("p");
-            pGmail.className = "mensaje__autor";
-            pGmail.textContent = it.correo;
-
-            const pFecha = document.createElement("p");
-            pFecha.className = "mensaje__texto";
-            pFecha.textContent = "Nacimiento: " + it.fechaNacimiento;
-
-            sectionAcciones.appendChild(editarButton);
-            sectionAcciones.appendChild(borrarButton);
-
-            header.appendChild(nombreUsuario);
-            header.appendChild(sectionAcciones);
-
-            articleUsuario.appendChild(header);
-            articleUsuario.appendChild(pGmail);
-            articleUsuario.appendChild(pFecha);
-
-            listaUsuarios.appendChild(articleUsuario);
-        });
-
-        function cancelarEdicion() {
-            const btn = editarButtonActual;
-            usuarioEditandoId = null;
-            editarButtonActual = null;
-            vaciarFormulario();
-            if (btn) {
-                btn.textContent = "Editar";
-                btn.classList.remove("mensaje__editar--mantener");
-                btn.classList.remove("mensaje__editar--actualizar");
-            }
-        }
-
-        async function actualizarUsuario(id) {
-            const usuarioActualizado = {
-                nombre: nombre.value.trim(),
-                correo: correo.value.trim(),
-                fechaNacimiento: fecha.value.trim(),
-            };
-            await actualizar(COLECCION, id, usuarioActualizado);
-            vaciarFormulario();
-            mostrarUsuarios();
-        }
-    }
 
     function vaciarFormulario() {
         nombre.value = "";
@@ -515,7 +340,6 @@ export async function renderRegistro(contenedor) {
         cpassword.value = "";
         fecha.value = "";
         condiciones.checked = false;
-        usuarioEditandoId = null;
         boton.textContent = "Registrarse";
         boton.classList.remove("formulario__boton--actualizar");
     }
@@ -547,8 +371,6 @@ export async function renderRegistro(contenedor) {
             ocultarAyuda();
         }
     });
-
-    await mostrarUsuarios();
 
     return {
         destruir() {
