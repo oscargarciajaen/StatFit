@@ -69,7 +69,7 @@ export async function renderContacto(contenedor) {
     const motivo = contenedor.querySelector("#motivo");
     const mensaje = contenedor.querySelector("#mensaje");
     const contadorCaracteres = contenedor.querySelector(".formulario__contador");
-    const boton = contenedor.querySelector(".formulario__boton");
+    const formulario = contenedor.querySelector(".formulario");
     const listaMensajes = contenedor.querySelector(".mensajes__lista");
 
     telefono.addEventListener("blur", () => {
@@ -275,7 +275,8 @@ export async function renderContacto(contenedor) {
         mensaje.dataset.tocado = "false";
     }
 
-    boton.addEventListener("click", async (e) => {
+    formulario.addEventListener("submit", async (e) => {
+        console.log("Entra en el manejador");
         e.preventDefault();
 
         if (!estaLogueado) {

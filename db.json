@@ -197,78 +197,24 @@
   "mensajes": [
     {
       "nombre": "oscar",
-      "correo": "ogarjae565@gmail.com",
-      "telefono": "643968135",
-      "prefieroLlamada": false,
-      "motivo": "Duda sobre una rutina o ejercicio",
-      "mensaje": "aksjdflñkjasdñlkjfñalskdjfñlajsdñlfjasñldjfñalsdjkfñlaksdjflñajksdfñlkjasñldjkfñlasdjkfñlkasd",
-      "id": 2
-    },
-    {
-      "nombre": "oscar",
-      "correo": "garcia@gmai.com",
+      "correo": "miguel@gmail.com",
       "telefono": "",
       "prefieroLlamada": false,
       "motivo": "Error en el cálculo de calorías",
-      "mensaje": "kaljdsñflkajsdñlkfjañlsdkjfñlajsdñfa",
-      "id": 3
+      "mensaje": "alkjsfñlakjñdlfjkañlskjdfñlajkdsñlfkadfadfasdfasdfasdfadfasdfasdfa",
+      "id": 6
+    },
+    {
+      "nombre": "Manolo",
+      "correo": "josemi@gmail.com",
+      "telefono": "",
+      "prefieroLlamada": false,
+      "motivo": "Error en el cálculo de calorías",
+      "mensaje": "ñlkjdsañlfqjañsldfñlajsdfñljasñldfjañlsdjfñlajsdñfkjasñldjfa",
+      "id": 7
     }
   ],
   "rutinas": [
-    {
-      "usuarioId": 1,
-      "nombre": "pecho al fallito",
-      "ejercicios": [
-        {
-          "id": 7,
-          "nombre": "Flexiones",
-          "descripcion": "Las flexiones consisten en bajar el pecho hacia el suelo flexionando los codos mientras mantienes el cuerpo en línea recta, y empujar hasta extender los brazos.",
-          "img": "assets/flexiones.avif",
-          "grupo": "Pecho",
-          "tipo": "calistenia",
-          "dificultad": 1,
-          "series": 1,
-          "reps": 10,
-          "peso": 0,
-          "pesos": {
-            "1": 50
-          }
-        },
-        {
-          "id": 8,
-          "nombre": "Press Plano",
-          "descripcion": "El press de banca plano es un ejercicio básico de fuerza en el que te tumbas boca arriba sobre un banco horizontal para empujar un peso (barra o mancuernas) desde el pecho hacia arriba. Su objetivo principal es desarrollar el pectoral mayor, trabajando de forma secundaria los hombros anteriores y los tríceps.",
-          "img": "assets/pressPlano.jpg",
-          "grupo": "Pecho",
-          "tipo": "gimnasio",
-          "dificultad": 2,
-          "series": 2,
-          "reps": 10,
-          "peso": 0,
-          "pesos": {
-            "1": 50,
-            "2": 42
-          }
-        },
-        {
-          "id": 1,
-          "nombre": "Curl de biceps",
-          "descripcion": "El curl de bíceps consiste en flexionar los codos para llevar el peso hacia los hombros manteniendo el torso firme y los codos fijos a los costados.",
-          "img": "assets/biceps.jpeg",
-          "grupo": "Biceps",
-          "tipo": "gimnasio",
-          "dificultad": 1,
-          "series": 3,
-          "reps": 0,
-          "pesos": {
-            "1": 75,
-            "2": 78,
-            "3": 82
-          }
-        }
-      ],
-      "id": 1
-    },
     {
       "usuarioId": 2,
       "nombre": "Me gusta el gimnasio",
@@ -323,6 +269,57 @@
         }
       ],
       "id": 2
+    },
+    {
+      "usuarioId": 1,
+      "nombre": "Rutina pecho",
+      "ejercicios": [
+        {
+          "id": "cable-fly",
+          "nombre": "Aperturas con Cable",
+          "descripcion": "Un ejercicio de aislamiento para el pecho con resistencia de cable para tensión constante.",
+          "img": "/public/repdb-free/images/flat/cable-fly-start.webp",
+          "grupo": "chest",
+          "tipo": "strength",
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        },
+        {
+          "id": "dips",
+          "nombre": "Fondos para Pecho",
+          "descripcion": "Un ejercicio compuesto de peso corporal que trabaja el pecho inferior y los tríceps.",
+          "img": "/public/repdb-free/images/flat/dips-start.webp",
+          "grupo": "chest",
+          "tipo": "strength",
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        },
+        {
+          "id": "machine-chest-fly",
+          "nombre": "Aperturas en Máquina",
+          "descripcion": "Un ejercicio de aislamiento de pecho realizado en una máquina que junta las palancas en un arco frente al cuerpo.",
+          "img": "/public/repdb-free/images/flat/machine-chest-fly-start.webp",
+          "grupo": "chest",
+          "tipo": "strength",
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        },
+        {
+          "id": "skull-crusher",
+          "nombre": "Skull Crusher",
+          "descripcion": "Una extensión de tríceps tumbado con barra que aísla los tríceps a través de un rango de movimiento completo.",
+          "img": "/public/repdb-free/images/flat/skull-crusher-start.webp",
+          "grupo": "upper_arms",
+          "tipo": "strength",
+          "series": 0,
+          "reps": 0,
+          "pesos": {}
+        }
+      ],
+      "id": 3
     }
   ],
   "ejercicios": [

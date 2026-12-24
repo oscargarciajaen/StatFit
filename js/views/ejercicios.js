@@ -1,11 +1,8 @@
-import { obtenerTodos, obtenerRutinasPorUsuario, obtenerRutinaPorId, actualizarRutina } from '../almacen.js';
+import { obtenerRutinasPorUsuario, obtenerRutinaPorId, actualizarRutina } from '../almacen.js';
 import { init as initUI, destroy as destroyUI } from '../ui.js';
+import { obtenerEjercicios, obtenerEtiquetas, rutaImagen } from '../repdb.js';
 
-const GRUPOS = [
-    "Biceps", "Piernas", "Pecho", "Espalda", "Hombros", "Triceps",
-    "Abdomen", "Dorsales", "Trapecio", "Antebrazo",
-];
-const TIPOS = ["casa", "calistenia", "gimnasio"];
+
 
 export async function renderEjercicios(contenedor) {
     contenedor.innerHTML = '';
@@ -111,6 +108,8 @@ export async function renderEjercicios(contenedor) {
     const filtros = document.createElement('section');
     filtros.className = 'filtros';
 
+    const etiquetas = await obtenerEtiquetas();
+
     const selectGrupo = document.createElement('select');
     selectGrupo.className = 'filtros__selectorGrupo';
     const opGrupo = document.createElement('option');
@@ -120,10 +119,10 @@ export async function renderEjercicios(contenedor) {
     opGrupo.selected = true;
     opGrupo.hidden = true;
     selectGrupo.appendChild(opGrupo);
-    GRUPOS.forEach((g) => {
+    Object.entries(etiquetas.body_part || {}).forEach(([valor, texto]) => {
         const o = document.createElement('option');
-        o.value = g;
-        o.textContent = g;
+        o.value = valor;
+        o.textContent = texto;
         selectGrupo.appendChild(o);
     });
 
@@ -136,30 +135,11 @@ export async function renderEjercicios(contenedor) {
     opTipo.selected = true;
     opTipo.hidden = true;
     selectTipo.appendChild(opTipo);
-    TIPOS.forEach((t) => {
+    Object.entries(etiquetas.category || {}).forEach(([valor, texto]) => {
         const o = document.createElement('option');
-        o.value = t;
-        o.textContent = t;
+        o.value = valor;
+        o.textContent = texto;
         selectTipo.appendChild(o);
-    });
-
-    const selectOrden = document.createElement('select');
-    selectOrden.className = 'filtros__selectorOrden';
-    const opOrd = document.createElement('option');
-    opOrd.value = '';
-    opOrd.textContent = 'Seleccionar orden...';
-    opOrd.disabled = true;
-    opOrd.selected = true;
-    opOrd.hidden = true;
-    selectOrden.appendChild(opOrd);
-    [
-        ['asc', 'Dificultad menor a mayor'],
-        ['desc', 'Dificultad mayor a menor'],
-    ].forEach(([v, t]) => {
-        const o = document.createElement('option');
-        o.value = v;
-        o.textContent = t;
-        selectOrden.appendChild(o);
     });
 
     const btnFiltrar = document.createElement('button');
@@ -169,7 +149,6 @@ export async function renderEjercicios(contenedor) {
 
     filtros.appendChild(selectGrupo);
     filtros.appendChild(selectTipo);
-    filtros.appendChild(selectOrden);
     filtros.appendChild(btnFiltrar);
     listado.appendChild(filtros);
 
@@ -707,10 +686,10 @@ export async function renderEjercicios(contenedor) {
         li.className = 'listado__item';
         const nombre = document.createElement('span');
         nombre.className = 'listado__nombre';
-        nombre.textContent = ejercicio.nombre;
+        nombre.textContent = ejercicio.name;
         const descripcion = document.createElement('p');
         descripcion.className = 'listado__descripcion';
-        descripcion.textContent = ejercicio.descripcion;
+        descripcion.textContent = ejercicio.description;
 
         const acciones = document.createElement('article');
         acciones.className = 'listado__acciones';
@@ -750,23 +729,17 @@ export async function renderEjercicios(contenedor) {
         cargando = true;
         limpiarLista();
         try {
-            const params = new URLSearchParams();
+            const todos = await obtenerEjercicios();
             const grupo = selectGrupo.value;
             const tipo = selectTipo.value;
-            const orden = selectOrden.value;
+            let filtrados = todos;
             if (grupo) {
-                params.set('grupo', grupo);
+                filtrados = filtrados.filter((e) => e.body_part === grupo);
             }
             if (tipo) {
-                params.set('tipo', tipo);
+                filtrados = filtrados.filter((e) => e.category === tipo);
             }
-            if (orden) {
-                params.set('_sort', 'dificultad');
-                params.set('_order', orden);
-            }
-            const query = params.toString();
-            const data = await obtenerTodos('ejercicios', query ? query : undefined);
-            renderLista(data);
+            renderLista(filtrados);
         } catch (error) {
             mostrarEstado('No se pudieron cargar los ejercicios');
             console.error(error);
@@ -779,14 +752,24 @@ export async function renderEjercicios(contenedor) {
         modalDetalle.innerHTML = '';
         const h1 = document.createElement('h1');
         h1.className = 'detalle__nombre';
-        h1.textContent = ejercicio.nombre;
+        h1.textContent = ejercicio.name;
         const img = document.createElement('img');
         img.className = 'detalle__imagen';
-        img.src = ejercicio.img;
-        img.alt = ejercicio.nombre;
+        const srcImg = rutaImagen(ejercicio);
+        if (srcImg) {
+            img.src = srcImg;
+            img.alt = ejercicio.name;
+            modalDetalle.appendChild(img);
+        }
         const p = document.createElement('p');
         p.className = 'detalle__descripcion';
-        p.textContent = ejercicio.descripcion;
+        p.textContent = ejercicio.description;
+        const creditoEnlace = document.createElement('a');
+        creditoEnlace.className = 'detalle__credito';
+        creditoEnlace.href = 'https://github.com/RepDB/exercise-dataset';
+        creditoEnlace.target = '_blank';
+        creditoEnlace.rel = 'noopener noreferrer';
+        creditoEnlace.textContent = 'Ejercicio de RepDB (repdb.co)';
         const btnAnadirModal = document.createElement('button');
         btnAnadirModal.className = 'boton__aniadir__detalle';
         btnAnadirModal.type = 'button';
@@ -797,8 +780,8 @@ export async function renderEjercicios(contenedor) {
         });
 
         modalDetalle.appendChild(h1);
-        modalDetalle.appendChild(img);
         modalDetalle.appendChild(p);
+        modalDetalle.appendChild(creditoEnlace);
         modalDetalle.appendChild(btnAnadirModal);
         detalle.style.visibility = 'visible';
         btnVolver.style.display = 'block';
@@ -818,7 +801,7 @@ export async function renderEjercicios(contenedor) {
 
         ejercicioPendiente = ejercicio;
         modoModalRutinas = 'existente';
-        modalTitulo.textContent = `Añadir "${ejercicio.nombre}" a rutina`;
+        modalTitulo.textContent = `Añadir "${ejercicio.name}" a rutina`;
         modalError.hidden = true;
         modalError.textContent = '';
         modalInput.hidden = true;
@@ -927,11 +910,11 @@ export async function renderEjercicios(contenedor) {
         }
         ejercicios.push({
             id: ejercicioPendiente.id,
-            nombre: ejercicioPendiente.nombre,
-            descripcion: ejercicioPendiente.descripcion,
-            img: ejercicioPendiente.img,
-            grupo: ejercicioPendiente.grupo,
-            tipo: ejercicioPendiente.tipo,
+            nombre: ejercicioPendiente.name,
+            descripcion: ejercicioPendiente.description,
+            img: rutaImagen(ejercicioPendiente),
+            grupo: ejercicioPendiente.body_part,
+            tipo: ejercicioPendiente.category,
             dificultad: ejercicioPendiente.dificultad,
             series: 0,
             reps: 0,
@@ -952,10 +935,10 @@ export async function renderEjercicios(contenedor) {
         }
         limpiarLista();
         try {
-            const todos = await obtenerTodos('ejercicios');
-            const encontrados = todos.filter((e) =>
-                e.nombre.toLowerCase().includes(texto)
-            );
+        const todos = await obtenerEjercicios();
+        const encontrados = todos.filter((e) =>
+            e.name.toLowerCase().includes(texto)
+        );
             renderLista(encontrados);
         } catch {
             mostrarEstado('No se pudo buscar');
@@ -985,7 +968,6 @@ export async function renderEjercicios(contenedor) {
         destruir() {
             pesosFormContainer.remove();
             destroyUI();
-            document.removeEventListener('keydown', () => {});
         }
     };
 }

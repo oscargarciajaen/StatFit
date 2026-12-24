@@ -1,0 +1,135 @@
+@use "../../tools/mixins" as *;
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  opacity: 1;
+  transition: opacity var(--transition-base);
+}
+
+.modal--oculto {
+  display: none;
+}
+
+.modal__contenido {
+  background-color: var(--color-on-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.2s ease;
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modal__titulo {
+  font-size: var(--font-size-xl);
+  color: var(--color-surface);
+  margin: 0 0 var(--space-lg);
+  text-align: center;
+}
+
+.modal__formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.modal__grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.modal__etiqueta {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-surface);
+}
+
+.modal__select,
+.modal__input {
+  width: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-surface);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+}
+
+.modal__select:focus,
+.modal__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.modal__error {
+  color: var(--color-error);
+  font-size: var(--font-size-sm);
+  text-align: center;
+  margin: 0;
+}
+
+.modal__acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+
+.modal__btnCancelar,
+.modal__btnAceptar {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.modal__btnCancelar {
+  background-color: transparent;
+  color: var(--color-surface);
+  border: 1px solid var(--color-surface);
+}
+
+.modal__btnCancelar:hover {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.modal__btnAceptar {
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  border: none;
+}
+
+.modal__btnAceptar:hover {
+  filter: brightness(1.1);
+}
+
+@include until($bp-md) {
+  .modal__contenido {
+    padding: var(--space-lg);
+    margin: var(--space-md);
+  }
+}

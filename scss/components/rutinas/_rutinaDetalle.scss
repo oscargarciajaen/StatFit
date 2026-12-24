@@ -1,0 +1,259 @@
+.rutina-detalle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+  opacity: 1;
+  transition: opacity var(--transition-base);
+}
+
+.rutina-detalle--oculto {
+  display: none;
+}
+
+.rutina-detalle__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.rutina-detalle__nombre {
+  font-size: var(--font-size-xl);
+  color: var(--color-surface);
+  margin: 0;
+}
+
+.rutina-detalle__cerrar {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-surface);
+  border: 1px solid var(--color-surface);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.rutina-detalle__cerrar:hover {
+  background-color: var(--color-error);
+  border-color: var(--color-error);
+  color: var(--color-on-surface);
+}
+
+.rutina-detalle__ejercicios {
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.rutina-detalle__ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.rutina-detalle__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-md);
+  background-color: var(--color-on-surface);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.rutina-detalle__ejercicioNombre {
+  font-size: var(--font-size-md);
+  color: var(--color-surface);
+}
+
+.rutina-detalle__btnEliminar {
+  margin-right: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  font-size: var(--font-size-lg);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.rutina-detalle__btnEliminar:hover {
+  background-color: var(--color-error);
+  color: var(--color-on-surface);
+}
+
+.rutina-detalle__btnVer {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+  margin-bottom: 0.7rem;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.rutina-detalle__btnVer:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+
+.rutina-detalle__acciones {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-md);
+  justify-content: flex-end;
+  margin-top: var(--space-sm);
+}
+
+.rutina-detalle__vacio {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--color-surface);
+  opacity: 0.7;
+}
+
+.rutina__formulario-nueva {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background-color: var(--color-on-surface);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.rutina__input-nombre {
+  width: 100%;
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-surface);
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+}
+
+.rutina__input-nombre:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.rutina__form-acciones {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.rutina__btn-aceptar,
+.rutina__btn-cancelar {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-md);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.rutina__btn-aceptar {
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  border: none;
+}
+
+.rutina__btn-aceptar:hover {
+  filter: brightness(1.1);
+}
+
+.rutina__btn-cancelar {
+  background-color: transparent;
+  color: var(--color-surface);
+  border: 1px solid var(--color-surface);
+}
+
+.rutina__btn-cancelar:hover {
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+.rutina-detalle__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.rutina-detalle__nombre {
+  font-size: var(--font-size-xl);
+  color: var(--color-surface);
+  margin: 0;
+}
+
+.rutina-detalle__volver {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-surface);
+  border: 1px solid var(--color-surface);
+  font-size: var(--font-size-xl);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-base), border-color var(--transition-base);
+}
+
+.rutina-detalle__volver:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+
+.rutina-detalle__btn-add {
+  width: 100%;
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  border: none;
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--transition-base);
+}
+
+.rutina-detalle__btn-add:hover {
+  filter: brightness(1.1);
+}

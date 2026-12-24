@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap");
 :root {
   color-scheme: light;
@@ -165,7 +166,6 @@ body {
   height: 100%;
   width: 100%;
 }
-
 .rutinas__contenedor {
   border-radius: var(--radius-md);
   margin-right: 3rem;
@@ -212,22 +212,17 @@ body {
     gap: var(--space-lg);
   }
   .rutinas {
+    display: flex;
+    justify-content: center;
     width: 100%;
-    margin-top: var(--space-md);
-    height: auto;
+    margin-top: 6rem;
+    height: 100%;
     flex-direction: column;
     align-items: center;
     gap: var(--space-md);
     padding-bottom: var(--space-md);
   }
-.rutinas {
-  display: flex;
-  justify-content: center;
-  margin-top: 6rem;
-  height: 100%;
-  width: 100%;
-}
-.rutinas__contenedor {
+  .rutinas__contenedor {
     width: 100%;
     height: auto;
     margin-right: 0;
@@ -621,7 +616,7 @@ body {
   .tipos__descripcion {
     font-size: var(--font-size-xs);
     line-height: var(--line-height-tight);
-    margin-top: 0.2rem;
+    margin-top: 0.7rem;
     padding: 0 0.3rem;
   }
   .seccionEjercicios__crearRutina {
@@ -816,7 +811,6 @@ body {
     transform: translateX(0);
   }
 }
-
 .peso__form-header {
   display: flex;
   justify-content: space-between;
@@ -995,10 +989,15 @@ body {
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-
 /* Vista Ver pesos */
 .peso__lista-ver {
   display: flex;
@@ -1078,6 +1077,39 @@ body {
     padding: 0.5rem 0.75rem;
     font-size: var(--font-size-sm);
     white-space: nowrap;
+  }
+}
+/* Formulario de pesos como ventana aislada y centrada (igual que .detalle) */
+.peso__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+  background-color: var(--color-on-surface);
+}
+
+.peso__modal {
+  width: min(100%, 37.5rem);
+  max-height: 90vh;
+  overflow-y: scroll;
+  padding: var(--space-xl);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-on-surface);
+  border: 0.1rem solid var(--color-primary);
+  font-family: var(--font-family-base);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) transparent;
+}
+
+@media (max-width: 48rem) {
+  .peso__overlay {
+    padding: var(--space-md);
+  }
+  .peso__modal {
+    padding: var(--space-md);
   }
 }
 .seccionBotones__acciones {
@@ -1498,6 +1530,7 @@ body {
   color: var(--color-surface);
   cursor: pointer;
 }
+
 .boton__aniadir {
   width: 25%;
   padding: var(--space-xs);
@@ -1509,6 +1542,7 @@ body {
   color: var(--color-primary);
   cursor: pointer;
 }
+
 .boton__aniadir__detalle {
   width: 60%;
   max-width: 20rem;
@@ -1522,6 +1556,7 @@ body {
   cursor: pointer;
   align-self: center;
 }
+
 .listado__acciones {
   width: 100%;
   display: flex;
@@ -1643,19 +1678,31 @@ body {
 .detalle__botonVolver {
   padding-left: var(--space-xs);
   padding-right: var(--space-xs);
-  padding-top: 0.3rem;
-  padding-bottom: 0.2rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
   align-self: flex-end;
   margin: 0;
   cursor: pointer;
   font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-lg);
+  font-size: var(--font-size-2xl);
   line-height: var(--line-height-none);
   border: solid 0.2rem var(--color-error);
   border-radius: var(--radius-md);
   color: var(--color-error);
-  width: 6%;
+  width: auto;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-bottom: 0.5rem;
+}
+
+.detalle__credito {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-texto-secundario);
+  margin-top: var(--space-md);
 }
 
 @media (max-width: 48rem) {
@@ -1709,7 +1756,6 @@ body {
 }
 
 .rutina__ejercicio {
-  margin-top: 1.5rem;
   height: 10%;
   align-items: center;
   display: flex;
@@ -1723,7 +1769,6 @@ body {
   border-radius: var(--radius-md);
 }
 .rutina__ejercicioAlterno {
-  margin-top: 1.5rem;
   height: 10%;
   align-items: center;
   display: flex;
@@ -1851,6 +1896,163 @@ body {
     margin-left: 0;
   }
 }
+.rutinas {
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+}
+
+.rutinas__header {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-surface);
+}
+
+.rutinas__titulo {
+  font-size: var(--font-size-2xl);
+  color: var(--color-surface);
+}
+
+.rutinas__btnNueva {
+  position: absolute;
+  bottom: calc(-1.5rem - var(--space-2xl));
+  margin-left: 5rem;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+  border: none;
+  font-size: var(--font-size-2xl);
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.rutinas__btnNueva:hover {
+  transform: scale(1.1);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 48rem) {
+  .rutinas__btnNueva {
+    position: static;
+    margin: var(--space-md) auto 0;
+    display: block;
+  }
+  .rutinas__header {
+    justify-content: center;
+  }
+}
+.rutinas__lista {
+  min-height: 300px;
+}
+
+.rutinas__ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-md);
+  padding: 0;
+  margin: 0;
+}
+
+.rutinas__item {
+  background-color: var(--color-on-surface);
+  border: 1px solid var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  cursor: pointer;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rutinas__item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary);
+}
+
+.rutinas__item-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  flex: 1;
+  text-align: left;
+}
+
+.rutinas__itemNombre {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-surface);
+  margin: 0;
+}
+
+.rutinas__itemCount {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  opacity: 0.8;
+}
+
+.rutinas__btnEliminar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--color-error);
+  border: 1px solid var(--color-error);
+  font-size: var(--font-size-xl);
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
+  flex-shrink: 0;
+  margin-left: var(--space-md);
+}
+
+.rutinas__btnEliminar:hover {
+  background-color: var(--color-error);
+  color: var(--color-on-surface);
+  transform: scale(1.1);
+}
+
+.rutinas__vacio {
+  text-align: center;
+  padding: var(--space-2xl);
+  color: var(--color-surface);
+  opacity: 0.7;
+}
+
+.rutinas__error {
+  text-align: center;
+  padding: var(--space-xl);
+  color: var(--color-error);
+}
+
+@media (max-width: 48rem) {
+  .rutinas {
+    padding: var(--space-md);
+  }
+  .rutinas__header {
+    flex-direction: column;
+    gap: var(--space-md);
+    text-align: center;
+  }
+  .rutinas__ul {
+    grid-template-columns: 1fr;
+  }
+}
 .formularios {
   margin-top: -1.5rem;
   height: 90vh;
@@ -1879,12 +2081,10 @@ body {
   font-size: var(--font-size-lg);
   width: 50%;
   max-width: 30rem;
-  max-height: 25rem; min-height: 0;
+  max-height: 25rem;
+  min-height: 0;
   margin: 0 auto;
   padding: var(--space-lg);
-}
-.formularios--perfil .perfil__info {
-  margin-bottom: var(--space-lg);
 }
 .formularios--perfil .perfil__info {
   margin-bottom: var(--space-lg);
@@ -1895,9 +2095,15 @@ body {
   align-items: flex-start;
   gap: var(--space-2xl);
 }
-.formularios--registro > .formularios__mensajes { order: 1; }
-.formularios--registro > .formularios__registro { order: 2; }
-.formularios--registro > .ayuda { order: 3; }
+.formularios--registro > .formularios__mensajes {
+  order: 1;
+}
+.formularios--registro > .formularios__registro {
+  order: 2;
+}
+.formularios--registro > .ayuda {
+  order: 3;
+}
 .formularios__registro {
   width: 100%;
   max-width: 48rem;
@@ -2391,151 +2597,6 @@ html:has(.componentes) body {
   height: auto;
 }
 
-.rutinas {
-  width: 100%;
-  margin: 0 auto;
-  padding: var(--space-xl) var(--space-md);
-}
-
-.rutinas__header {
-  position: relative;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--space-xl);
-  padding-bottom: var(--space-md);
-  border-bottom: 1px solid var(--color-surface);
-}
-
-.rutinas__titulo {
-  font-size: var(--font-size-2xl);
-  color: var(--color-surface);
-}
-
-.rutinas__btnNueva {
-  position: absolute;
-  bottom: calc(-1.5rem - var(--space-2xl));
-  margin-left: 5rem;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background-color: var(--color-primary);
-  color: var(--color-on-surface);
-  border: none;
-  font-size: var(--font-size-2xl);
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-
-.rutinas__btnNueva:hover {
-  transform: scale(1.1);
-  box-shadow: var(--shadow-md);
-}
-
-@media (max-width: 48rem) {
-  .rutinas__btnNueva {
-    position: static;
-    margin: var(--space-md) auto 0;
-    display: block;
-  }
-  .rutinas__header {
-    justify-content: center;
-  }
-}
-
-.rutinas__lista {
-  min-height: 300px;
-}
-
-.rutinas__ul {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: var(--space-md);
-  padding: 0;
-  margin: 0;
-}
-
-.rutinas__item {
-  background-color: var(--color-on-surface);
-  border: 1px solid var(--color-surface);
-  border-radius: var(--radius-md);
-  padding: var(--space-lg);
-  cursor: pointer;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.rutinas__item:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--color-primary);
-}
-
-.rutinas__item-info {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-  flex: 1;
-  text-align: left;
-}
-
-.rutinas__itemNombre {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-surface);
-  margin: 0;
-}
-
-.rutinas__itemCount {
-  font-size: var(--font-size-sm);
-  color: var(--color-primary);
-  opacity: 0.8;
-}
-
-.rutinas__btnEliminar {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 50%;
-  background-color: transparent;
-  color: var(--color-error);
-  border: 1px solid var(--color-error);
-  font-size: var(--font-size-xl);
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color var(--transition-base), color var(--transition-base), transform var(--transition-base);
-  flex-shrink: 0;
-  margin-left: var(--space-md);
-}
-
-.rutinas__btnEliminar:hover {
-  background-color: var(--color-error);
-  color: var(--color-on-surface);
-  transform: scale(1.1);
-}
-
-.rutinas__vacio {
-  text-align: center;
-  padding: var(--space-2xl);
-  color: var(--color-surface);
-  opacity: 0.7;
-}
-
-.rutinas__error {
-  text-align: center;
-  padding: var(--space-xl);
-  color: var(--color-error);
-}
-
 .rutina-detalle {
   position: fixed;
   top: 0;
@@ -2640,6 +2701,31 @@ html:has(.componentes) body {
 .rutina-detalle__btnEliminar:hover {
   background-color: var(--color-error);
   color: var(--color-on-surface);
+}
+
+.rutina-detalle__btnVer {
+  padding: var(--space-xs) var(--space-md);
+  font-size: var(--font-size-sm);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+  margin-bottom: 0.7rem;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.rutina-detalle__btnVer:hover {
+  background-color: var(--color-primary);
+  color: var(--color-on-surface);
+}
+
+.rutina-detalle__acciones {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-md);
+  justify-content: flex-end;
+  margin-top: var(--space-sm);
 }
 
 .rutina-detalle__vacio {
@@ -2808,7 +2894,6 @@ html:has(.componentes) body {
     transform: translateY(0);
   }
 }
-
 .modal__titulo {
   font-size: var(--font-size-xl);
   color: var(--color-surface);
@@ -2899,54 +2984,8 @@ html:has(.componentes) body {
 }
 
 @media (max-width: 48rem) {
-  .rutinas {
-    padding: var(--space-md);
-  }
-
-  .rutinas__header {
-    flex-direction: column;
-    gap: var(--space-md);
-    text-align: center;
-  }
-
-  .rutinas__ul {
-    grid-template-columns: 1fr;
-  }
-
   .modal__contenido {
     padding: var(--space-lg);
     margin: var(--space-md);
-  }
-}
-
-/* Formulario de pesos como ventana aislada y centrada (igual que .detalle) */
-.peso__overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-xl);
-  background-color: var(--color-on-surface);
-}
-.peso__modal {
-  width: min(100%, 37.5rem);
-  max-height: 90vh;
-  overflow-y: scroll;
-  padding: var(--space-xl);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-on-surface);
-  border: 0.1rem solid var(--color-primary);
-  font-family: var(--font-family-base);
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-primary) transparent;
-}
-@media (max-width: 48rem) {
-  .peso__overlay {
-    padding: var(--space-md);
-  }
-  .peso__modal {
-    padding: var(--space-md);
   }
 }

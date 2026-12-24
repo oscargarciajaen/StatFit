@@ -12,7 +12,7 @@ export function validarNombre(nombre) {
 
 export function validarCorreo(correo) {
     const texto = correo.value.trim()
-    const regex = /^.+@.+\..+$/
+    const regex = /^[^\s@.]+(\.[^\s@.]+)*@[^\s@.]+(\.[^\s@.]+)+$/
 
     if (correo.required && texto === "") {
         return "El correo es obligatorio"

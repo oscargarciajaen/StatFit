@@ -1,8 +1,11 @@
 @use "../../tools/mixins" as *;
 
 .formularios {
+  margin-top: -1.5rem;
   height: 90vh;
   display: flex;
+  flex-direction: row;
+  width: 100%;
   justify-content: center;
   align-items: center;
   padding: 3rem;
@@ -19,20 +22,48 @@
     }
   }
 
+  &.formularios--perfil {
+    border: solid 0.2rem var(--color-primary);
+    background-color: var(--color-on-surface);
+    color: var(--color-surface);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-lg);
+    width: 50%;
+    max-width: 30rem;
+    max-height: 25rem;
+    min-height: 0;
+    margin: 0 auto;
+    padding: var(--space-lg);
+  }
+
+  &--perfil .perfil__info {
+    margin-bottom: var(--space-lg);
+  }
+
   &--registro {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-start;
     gap: var(--space-2xl);
+
+    > .formularios__mensajes { order: 1; }
+    > .formularios__registro { order: 2; }
+    > .ayuda { order: 3; }
   }
 
   &__registro {
     width: 100%;
     max-width: 48rem;
   }
+  &__contenedor {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
   &__mensajes {
     width: 100%;
     max-width: 32rem;
+    flex: 1 1 32rem;
   }
 }
 
@@ -57,6 +88,11 @@
     font-size: var(--font-size-lg);
     font-weight: var(--font-weight-bold);
     cursor: pointer;
+  }
+
+  &__boton--actualizar {
+    background-color: var(--color-actualizar);
+    color: var(--color-on-surface);
   }
 
   &__cabecera {
