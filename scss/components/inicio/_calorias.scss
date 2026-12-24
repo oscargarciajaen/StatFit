@@ -78,6 +78,43 @@
       background-color: var(--color-surface);
     }
   }
+
+  &__input {
+    width: 100%;
+    max-width: 12rem;
+    padding: var(--space-xs);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-lg);
+    text-align: center;
+    border: 0.0625rem solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-on-surface);
+    color: var(--color-primary);
+  }
+
+  &__total {
+    margin-top: var(--space-md);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-surface);
+    text-align: center;
+  }
+}
+
+.personales {
+  &__input {
+    width: 100%;
+    max-width: 12rem;
+    padding: var(--space-xs);
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-lg);
+    text-align: center;
+    border: 0.0625rem solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background-color: var(--color-on-surface);
+    color: var(--color-primary);
+  }
 }
 
 .datos {

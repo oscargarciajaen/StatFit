@@ -68,12 +68,30 @@ export async function renderEjercicios(contenedor) {
         const tarjeta = document.createElement('article');
         tarjeta.className = 'tipos__tarjeta';
         tarjeta.style.cursor = 'pointer';
-        tarjeta.addEventListener('click', () => {
+        tarjeta.addEventListener('click', async () => {
             const usuario = JSON.parse(sessionStorage.getItem('usuario'));
             if (!usuario) {
                 alert('Debes estar registrado para crear una rutina. Inicia sesión o regístrate.');
                 return;
             }
+
+            const nombreMap = {
+                'calistenia': 'Calistenia',
+                'casa': 'Casa',
+                'gimnasio': 'Gimnasio'
+            };
+            const nombre = nombreMap[alt.toLowerCase()] || alt;
+
+            try {
+                const rutinas = await obtenerRutinasPorUsuario(usuario.id);
+                const yaExiste = rutinas.some(r => r.nombre === nombre);
+                if (yaExiste) {
+                    return;
+                }
+            } catch {
+                // Si falla la consulta, dejamos continuar
+            }
+
             sessionStorage.setItem('nuevaRutinaTipo', alt.toLowerCase());
             location.hash = '#/rutinas';
         });

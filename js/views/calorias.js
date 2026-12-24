@@ -16,13 +16,17 @@ export async function renderCalorias(contenedor) {
     seccionCuerpo.appendChild(figura);
 
     const comidas = [
-        { nombre: 'Desayuno', valor: 70 },
-        { nombre: 'Almuerzo', valor: 70 },
-        { nombre: 'Merienda', valor: 70 },
-        { nombre: 'Cena', valor: 70 },
+        { nombre: 'Desayuno', key: 'desayuno' },
+        { nombre: 'Almuerzo', key: 'almuerzo' },
+        { nombre: 'Merienda', key: 'merienda' },
+        { nombre: 'Cena', key: 'cena' },
     ];
 
-    comidas.forEach(({ nombre, valor }) => {
+    const totalConsumido = document.createElement('p');
+    totalConsumido.className = 'comida__total';
+    totalConsumido.textContent = 'Total consumido: 0 Kcal';
+
+    comidas.forEach(({ nombre, key }) => {
         const article = document.createElement('article');
         article.className = 'cuerpo__comida';
 
@@ -31,15 +35,20 @@ export async function renderCalorias(contenedor) {
         pNombre.textContent = nombre;
         article.appendChild(pNombre);
 
-        const progress = document.createElement('progress');
-        progress.className = 'comida__barra';
-        progress.value = valor;
-        progress.max = 100;
-        progress.textContent = ` ${valor}% `;
-        article.appendChild(progress);
+        const input = document.createElement('input');
+        input.className = 'comida__input';
+        input.type = 'number';
+        input.min = '0';
+        input.placeholder = '0';
+        input.value = '0';
+        input.dataset.comida = key;
+        input.setAttribute('aria-label', `Calorías de ${nombre}`);
+        article.appendChild(input);
 
         seccionCuerpo.appendChild(article);
     });
+
+    seccionCuerpo.appendChild(totalConsumido);
 
     main.appendChild(seccionCuerpo);
 
@@ -267,6 +276,62 @@ export async function renderCalorias(contenedor) {
     // Calcular inicial si hay datos pre-rellenados
     if (usuario) {
         calcularTDEE();
+    }
+
+    // ---- Lógica consumo por comida ----
+    const inputsComida = contenedor.querySelectorAll('.comida__input');
+
+    function leerUsuario() {
+        try {
+            return JSON.parse(sessionStorage.getItem('usuario') || 'null');
+        } catch {
+            return null;
+        }
+    }
+
+    function actualizarTotalConsumido() {
+        let total = 0;
+        inputsComida.forEach(input => {
+            const v = parseFloat(input.value) || 0;
+            total += v;
+        });
+
+        totalConsumido.textContent = `Total consumido: ${total.toLocaleString('es-ES')} Kcal`;
+
+        const datos = {
+            desayuno: parseFloat(inputsComida[0]?.value) || 0,
+            almuerzo: parseFloat(inputsComida[1]?.value) || 0,
+            merienda: parseFloat(inputsComida[2]?.value) || 0,
+            cena: parseFloat(inputsComida[3]?.value) || 0,
+            total,
+        };
+        sessionStorage.setItem('caloriasConsumidas', JSON.stringify(datos));
+
+        const usuario = leerUsuario();
+        const meta = usuario && usuario.tdee ? usuario.tdee : 2400;
+        const porcentaje = meta > 0 ? Math.round((total / meta) * 100) : 0;
+        sessionStorage.setItem('caloriasPorcentaje', String(porcentaje));
+    }
+
+    inputsComida.forEach(input => {
+        input.addEventListener('input', actualizarTotalConsumido);
+    });
+
+    // Cargar valores guardados si existen
+    const guardado = sessionStorage.getItem('caloriasConsumidas');
+    if (guardado) {
+        try {
+            const datos = JSON.parse(guardado);
+            inputsComida[0].value = datos.desayuno ?? 0;
+            inputsComida[1].value = datos.almuerzo ?? 0;
+            inputsComida[2].value = datos.merienda ?? 0;
+            inputsComida[3].value = datos.cena ?? 0;
+            actualizarTotalConsumido();
+        } catch (e) {
+            console.error('Error cargando calorías consumidas:', e);
+        }
+    } else {
+        actualizarTotalConsumido();
     }
 
     return {

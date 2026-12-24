@@ -1,9 +1,6 @@
 export function renderInicio(contenedor) {
     contenedor.innerHTML = '';
 
-    const main = document.createElement('main');
-    main.className = 'inicio';
-
     // ---- Sección botones (portada + acciones) ----
     const seccionBotones = document.createElement('section');
     seccionBotones.className = 'inicio__seccionBotones';
@@ -39,10 +36,19 @@ export function renderInicio(contenedor) {
     btnRegistro.className = 'acciones__botonPrimario';
     btnRegistro.setAttribute('data-link', '');
     btnRegistro.textContent = 'Registrarse';
+    const handlerRegistro = (e) => {
+        e.preventDefault();
+        if (sessionStorage.getItem('usuario')) {
+            location.hash = '#/perfil';
+        } else {
+            location.hash = '#/registro';
+        }
+    };
+    btnRegistro.addEventListener('click', handlerRegistro);
     acciones.appendChild(btnRegistro);
     seccionBotones.appendChild(acciones);
 
-    main.appendChild(seccionBotones);
+    contenedor.appendChild(seccionBotones);
 
     // ---- Sección ejercicios (rutinas + calorías) ----
     const seccionEjercicios = document.createElement('section');
@@ -141,36 +147,98 @@ export function renderInicio(contenedor) {
     p1.textContent = 'Calorías Diarias';
     const p2 = document.createElement('p');
     p2.className = 'diarias__calorias etiquetaCalorias';
-    p2.textContent = '1850/2400Kcal';
+    const spanNumero = document.createElement('span');
+    spanNumero.className = 'diarias__numero';
+    spanNumero.textContent = '0/2400Kcal';
+    p2.appendChild(spanNumero);
     resumen.appendChild(p1);
     resumen.appendChild(p2);
     diarias.appendChild(resumen);
 
     const barra = document.createElement('progress');
     barra.className = 'diarias__barra';
-    barra.value = 70;
+    barra.value = 0;
     barra.max = 100;
-    barra.textContent = ' 70% ';
+    barra.textContent = ' 0% ';
     diarias.appendChild(barra);
 
     seccionCalorias.appendChild(diarias);
+
+    // ---- Lógica calorías diarias (consumido vs meta) ----
+    function actualizarDiarias() {
+        let consumido = 0;
+        const guardado = sessionStorage.getItem('caloriasConsumidas');
+        if (guardado) {
+            try {
+                consumido = JSON.parse(guardado).total || 0;
+            } catch {
+                consumido = 0;
+            }
+        }
+
+        const gastado = parseFloat(sessionStorage.getItem('caloriasGastadas')) || 0;
+
+        let meta = 2400;
+        const usuarioGuardado = sessionStorage.getItem('usuario');
+        if (usuarioGuardado) {
+            try {
+                const usuario = JSON.parse(usuarioGuardado);
+                if (usuario && usuario.tdee) {
+                    meta = usuario.tdee;
+                }
+            } catch {
+                // dejar meta por defecto
+            }
+        }
+
+        const neto = Math.max(0, consumido - gastado);
+        spanNumero.textContent = `${neto.toLocaleString('es-ES')}/${meta.toLocaleString('es-ES')}Kcal`;
+        const porcentaje = meta > 0 ? Math.round((neto / meta) * 100) : 0;
+        barra.value = porcentaje;
+        barra.textContent = ` ${porcentaje}% `;
+    }
 
     const personales = document.createElement('article');
     personales.className = 'seccionCalorias__personales';
     const p3 = document.createElement('p');
     p3.className = 'personales__calorias etiquetaCalorias';
     p3.textContent = 'Calorías gastadas';
-    const p4 = document.createElement('p');
-    p4.className = 'personales__calorias etiquetaCalorias';
-    p4.textContent = '152Kcal';
+    const inputGastadas = document.createElement('input');
+    inputGastadas.className = 'personales__input';
+    inputGastadas.type = 'number';
+    inputGastadas.min = '0';
+    inputGastadas.placeholder = '0';
+    inputGastadas.value = '0';
+    inputGastadas.setAttribute('aria-label', 'Calorías gastadas en ejercicio');
     personales.appendChild(p3);
-    personales.appendChild(p4);
+    personales.appendChild(inputGastadas);
     seccionCalorias.appendChild(personales);
 
+    // Cargar valor guardado de calorías gastadas
+    const gastadoGuardado = sessionStorage.getItem('caloriasGastadas');
+    if (gastadoGuardado) {
+        try {
+            inputGastadas.value = String(parseFloat(gastadoGuardado) || 0);
+        } catch {
+            inputGastadas.value = '0';
+        }
+    }
+
+    inputGastadas.addEventListener('input', () => {
+        sessionStorage.setItem('caloriasGastadas', String(parseFloat(inputGastadas.value) || 0));
+        actualizarDiarias();
+    });
+
+    actualizarDiarias();
+    window.addEventListener('storage', actualizarDiarias);
+
     seccionEjercicios.appendChild(seccionCalorias);
-    main.appendChild(seccionEjercicios);
+    contenedor.appendChild(seccionEjercicios);
 
-    contenedor.appendChild(main);
-
-    return { destruir() {} };
+    return {
+        destruir() {
+            btnRegistro.removeEventListener('click', handlerRegistro);
+            window.removeEventListener('storage', actualizarDiarias);
+        },
+    };
 }
