@@ -92,6 +92,10 @@
     &__navegador {
       padding: 0;
       gap: 0.1rem;
+
+      > a {
+        width: auto;
+      }
     }
 
     &__imagenSesionAntigua,
@@ -99,7 +103,7 @@
     .navegador__imagenSesion {
       width: 2.5rem;
       height: 2.5rem;
-      margin-right: var(--space-xs);
+      margin-right: var(--space-xl);
     }
   }
 }
@@ -121,6 +125,14 @@
         grid-column: 3;
         justify-self: end;
         width: 7rem;
+        margin-right: 4rem;
+        justify-content: flex-end;
+
+        > img {
+          width: calc(100% - 1rem);
+          height: calc(100% - 1rem);
+          margin-right: 0;
+        }
       }
     }
 
