@@ -60,7 +60,7 @@ export async function renderRegistro(contenedor) {
     `;
 
     const { validarNombre, validarCorreo, validarContraseña, validarContraseñaConfirmacion, validarFecha } = await import('../validacion.js');
-    const { crear, cargarAyuda } = await import('../almacen.js');
+    const { registrarUsuario, cargarAyuda } = await import('../almacen.js');
 
     const textoAyuda = contenedor.querySelector("#texto-ayuda");
     const nombre = contenedor.querySelector("#nombre");
@@ -322,14 +322,30 @@ export async function renderRegistro(contenedor) {
             errorFecha === null &&
             errorCondiciones === null
         ) {
-            const nuevoUsuario = {
-                nombre: nombre.value.trim(),
-                correo: correo.value.trim(),
-                fechaNacimiento: fecha.value.trim(),
-            };
-
-            await crear("usuarios", nuevoUsuario);
-            vaciarFormulario();
+            try {
+                const { perfil } = await registrarUsuario({
+                    email: correo.value.trim(),
+                    password: password.value.trim(),
+                    nombre: nombre.value.trim(),
+                    fechaNacimiento: fecha.value.trim(),
+                });
+                const usuarioSesion = {
+                    id: perfil.id,
+                    nombre: perfil.nombre,
+                    correo: perfil.correo,
+                    fechaNacimiento: perfil.fecha_nacimiento,
+                };
+                sessionStorage.setItem("usuario", JSON.stringify(usuarioSesion));
+                vaciarFormulario();
+                setTimeout(() => {
+                    const returnTo = sessionStorage.getItem("returnTo") || "#/";
+                    sessionStorage.removeItem("returnTo");
+                    location.hash = returnTo;
+                }, 1000);
+            } catch (error) {
+                console.error('Error registrando:', error);
+                alert(error.message || 'No se pudo registrar el usuario');
+            }
         }
     });
 

@@ -19,6 +19,10 @@
         actualizarImagenes(html.getAttribute("data-theme"));
     });
 
+    window.actualizarImagenesTema = function(tema) {
+        actualizarImagenes(tema);
+    };
+
     function aplicarTema(tema) {
         if (tema === "oscuro") {
             html.setAttribute("data-theme", "oscuro");

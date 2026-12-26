@@ -1,0 +1,13 @@
+db.json
+db-*.json
+.env.example
+opencode.json
+AGENTS.md
+DECISIONES.md
+README.md
+READMECLIENTE.md
+docs
+.opencode
+.idea
+.env
+node_modules

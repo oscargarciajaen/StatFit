@@ -1,33 +1,76 @@
+import { cerrarSesion } from '../almacen.js';
+
 export async function renderPerfil(contenedor) {
     const usuario = JSON.parse(sessionStorage.getItem('usuario'));
 
-    contenedor.innerHTML = `
-        <section class="formularios formularios--perfil">
-            <section class="formularios__registro" aria-labelledby="titulo-perfil">
-                <header class="formulario__cabecera">
-                    <img class="formulario__logo" src="assets/logo.png" alt="Logo">
-                    <h1 class="formulario__titulo" id="titulo-perfil">Mi perfil</h1>
-                </header>
+    const seccion = document.createElement('section');
+    seccion.className = 'formularios formularios--perfil';
 
-                <article class="perfil__info">
-                    <p class="perfil__campo"><strong>Nombre:</strong> <span>${usuario.nombre}</span></p>
-                    <p class="perfil__campo"><strong>Correo:</strong> <span>${usuario.correo}</span></p>
-                </article>
+    const registro = document.createElement('section');
+    registro.className = 'formularios__registro';
+    registro.setAttribute('aria-labelledby', 'titulo-perfil');
 
-                <button class="formulario__boton formulario__boton--cerrar" type="button" id="btn-cerrar-sesion">Cerrar sesión</button>
-            </section>
-        </section>
-    `;
+    const cabecera = document.createElement('header');
+    cabecera.className = 'formulario__cabecera';
 
-    const btnCerrar = contenedor.querySelector('#btn-cerrar-sesion');
+    const logo = document.createElement('img');
+    logo.className = 'formulario__logo';
+    logo.src = 'assets/logo.png';
+    logo.alt = 'Logo';
+
+    const h1 = document.createElement('h1');
+    h1.className = 'formulario__titulo';
+    h1.id = 'titulo-perfil';
+    h1.textContent = 'Mi perfil';
+
+    cabecera.appendChild(logo);
+    cabecera.appendChild(h1);
+
+    const info = document.createElement('article');
+    info.className = 'perfil__info';
+
+    const pNombre = document.createElement('p');
+    pNombre.className = 'perfil__campo';
+    const strongNombre = document.createElement('strong');
+    strongNombre.textContent = 'Nombre: ';
+    const spanNombre = document.createElement('span');
+    spanNombre.textContent = usuario?.nombre || '';
+    pNombre.appendChild(strongNombre);
+    pNombre.appendChild(spanNombre);
+
+    const pCorreo = document.createElement('p');
+    pCorreo.className = 'perfil__campo';
+    const strongCorreo = document.createElement('strong');
+    strongCorreo.textContent = 'Correo: ';
+    const spanCorreo = document.createElement('span');
+    spanCorreo.textContent = usuario?.correo || '';
+    pCorreo.appendChild(strongCorreo);
+    pCorreo.appendChild(spanCorreo);
+
+    info.appendChild(pNombre);
+    info.appendChild(pCorreo);
+
+    const btnCerrar = document.createElement('button');
+    btnCerrar.className = 'formulario__boton formulario__boton--cerrar';
+    btnCerrar.type = 'button';
+    btnCerrar.id = 'btn-cerrar-sesion';
+    btnCerrar.textContent = 'Cerrar sesión';
+
     btnCerrar.addEventListener('click', () => {
+        cerrarSesion();
         sessionStorage.removeItem('usuario');
         location.hash = '#/login';
     });
 
+    registro.appendChild(cabecera);
+    registro.appendChild(info);
+    registro.appendChild(btnCerrar);
+    seccion.appendChild(registro);
+    contenedor.appendChild(seccion);
+
     return {
         destruir() {
             btnCerrar.removeEventListener('click', () => {});
-        }
+        },
     };
 }

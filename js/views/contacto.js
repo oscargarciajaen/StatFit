@@ -260,9 +260,21 @@ export async function renderContacto(contenedor) {
             while (listaMensajes.firstChild) {
                 listaMensajes.removeChild(listaMensajes.lastChild);
             }
-            mensajes.forEach(pintarMensaje);
+            if (mensajes.length === 0) {
+                const aviso = document.createElement('p');
+                aviso.textContent = 'No hay mensajes aún.';
+                listaMensajes.appendChild(aviso);
+            } else {
+                mensajes.forEach(pintarMensaje);
+            }
         } catch (error) {
             console.error(error);
+            while (listaMensajes.firstChild) {
+                listaMensajes.removeChild(listaMensajes.lastChild);
+            }
+            const aviso = document.createElement('p');
+            aviso.textContent = 'Inicia sesión para ver los mensajes.';
+            listaMensajes.appendChild(aviso);
         }
     }
 
@@ -300,6 +312,7 @@ export async function renderContacto(contenedor) {
             errorMensaje === null
         ) {
             const nuevoMensaje = {
+                usuario_id: usuario?.id || '',
                 nombre: usuario?.nombre || '',
                 correo: usuario?.correo || '',
                 telefono: telefono.value.trim(),

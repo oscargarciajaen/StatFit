@@ -18,6 +18,11 @@ export async function renderLogin(contenedor) {
                         <input class="formulario__campo" type="email" id="correo" name="correo" aria-label="Correo electrónico" placeholder="Ej. carlosgarcia@gmail.com" required>
                     </article>
 
+                    <article class="formulario__grupo">
+                        <label class="formulario__etiqueta" for="password">Contraseña</label>
+                        <input class="formulario__campo" type="password" id="password" name="password" placeholder="**********" required>
+                    </article>
+
                     <p class="formulario__error" hidden></p>
                     <p class="formulario__exito" hidden></p>
 
@@ -33,13 +38,12 @@ export async function renderLogin(contenedor) {
     `;
 
     const { validarNombre, validarCorreo } = await import('../validacion.js');
-    const { obtenerTodos } = await import('../almacen.js');
-
-    const COLECCION = "usuarios";
+    const { iniciarSesion } = await import('../almacen.js');
 
     const formulario = contenedor.querySelector(".formulario--login");
     const nombre = contenedor.querySelector("#nombre");
     const correo = contenedor.querySelector("#correo");
+    const password = contenedor.querySelector("#password");
     const boton = contenedor.querySelector(".formulario__boton");
     const errorLogin = contenedor.querySelector(".formulario__error");
     const exitoLogin = contenedor.querySelector(".formulario__exito");
@@ -137,33 +141,24 @@ export async function renderLogin(contenedor) {
             errorLogin.hidden = true;
             exitoLogin.hidden = true;
 
-            const parametros = new URLSearchParams();
-            parametros.set('nombre', nombre.value.trim());
-            parametros.set('correo', correo.value.trim());
-
             try {
-                const usuarios = await obtenerTodos(COLECCION, parametros);
-
-                if (usuarios.length === 0) {
-                    errorLogin.hidden = false;
-                    errorLogin.textContent = "Usuario o correo incorrectos";
-                    exitoLogin.hidden = true;
-                } else {
-                    errorLogin.hidden = true;
-                    exitoLogin.hidden = false;
-                    exitoLogin.textContent = "Acceso correcto";
-                    const usuario = usuarios[0];
-                    sessionStorage.setItem("usuario", JSON.stringify(usuario));
-                    vaciarFormulario();
-                    setTimeout(() => {
-                        const returnTo = sessionStorage.getItem("returnTo") || "#/";
-                        sessionStorage.removeItem("returnTo");
-                        location.hash = returnTo;
-                    }, 1000);
-                }
+                const usuario = await iniciarSesion({
+                    email: correo.value.trim(),
+                    password: password.value.trim(),
+                });
+                errorLogin.hidden = true;
+                exitoLogin.hidden = false;
+                exitoLogin.textContent = "Acceso correcto";
+                sessionStorage.setItem("usuario", JSON.stringify(usuario));
+                vaciarFormulario();
+                setTimeout(() => {
+                    const returnTo = sessionStorage.getItem("returnTo") || "#/";
+                    sessionStorage.removeItem("returnTo");
+                    location.hash = returnTo;
+                }, 1000);
             } catch (error) {
                 errorLogin.hidden = false;
-                errorLogin.textContent = "No se pudo comprobar el acceso";
+                errorLogin.textContent = error.message || "Usuario o correo incorrectos";
                 exitoLogin.hidden = true;
                 console.error(error);
             } finally {
@@ -179,6 +174,7 @@ export async function renderLogin(contenedor) {
     function vaciarFormulario() {
         nombre.value = "";
         correo.value = "";
+        password.value = "";
         nombre.dataset.tocado = "false";
         correo.dataset.tocado = "false";
         limpiarErrorNombre();

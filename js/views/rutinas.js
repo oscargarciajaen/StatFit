@@ -125,7 +125,7 @@ export async function renderRutinas(contenedor) {
             const nombre = nombreMap[tipo] || tipo.charAt(0).toUpperCase() + tipo.slice(1);
 
             const nuevaRutina = await crearRutina({
-                usuarioId: usuario.id,
+                usuario_id: usuario.id,
                 nombre,
                 ejercicios: []
             });
@@ -187,16 +187,32 @@ export async function renderRutinas(contenedor) {
                 const li = document.createElement('li');
                 li.className = 'rutinas__item';
                 li.dataset.id = rutina.id;
-                li.innerHTML = `
-                    <section class="rutinas__item-info">
-                        <h3 class="rutinas__itemNombre">${rutina.nombre}</h3>
-                        <span class="rutinas__itemCount">${rutina.ejercicios?.length || 0} ejercicios</span>
-                    </section>
-                    <button type="button" class="rutinas__btnEliminar" aria-label="Eliminar rutina" title="Eliminar rutina">×</button>
-                `;
-                const infoDiv = li.querySelector('.rutinas__item-info');
+
+                const infoDiv = document.createElement('section');
+                infoDiv.className = 'rutinas__item-info';
+
+                const h3 = document.createElement('h3');
+                h3.className = 'rutinas__itemNombre';
+                h3.textContent = rutina.nombre;
+
+                const span = document.createElement('span');
+                span.className = 'rutinas__itemCount';
+                span.textContent = `${rutina.ejercicios?.length || 0} ejercicios`;
+
+                infoDiv.appendChild(h3);
+                infoDiv.appendChild(span);
+
+                const btnEliminar = document.createElement('button');
+                btnEliminar.type = 'button';
+                btnEliminar.className = 'rutinas__btnEliminar';
+                btnEliminar.setAttribute('aria-label', 'Eliminar rutina');
+                btnEliminar.setAttribute('title', 'Eliminar rutina');
+                btnEliminar.textContent = '×';
+
+                li.appendChild(infoDiv);
+                li.appendChild(btnEliminar);
+
                 infoDiv.addEventListener('click', () => mostrarDetalleRutina(rutina.id));
-                const btnEliminar = li.querySelector('.rutinas__btnEliminar');
                 btnEliminar.addEventListener('click', async (e) => {
                     e.stopPropagation();
                     if (confirm(`¿Eliminar la rutina "${rutina.nombre}"? Se borrarán también sus ejercicios.`)) {
@@ -235,7 +251,7 @@ export async function renderRutinas(contenedor) {
 
             try {
                 const nuevaRutina = await crearRutina({
-                    usuarioId: usuario.id,
+                    usuario_id: usuario.id,
                     nombre,
                     ejercicios: []
                 });
@@ -276,11 +292,19 @@ export async function renderRutinas(contenedor) {
         // Header con nombre de rutina y botón volver
         const header = document.createElement('header');
         header.className = 'rutina-detalle__header';
-        header.innerHTML = `
-            <h2 class="rutina-detalle__nombre">${rutinaNombre}</h2>
-            <button type="button" class="rutina-detalle__volver" aria-label="Volver a lista">←</button>
-        `;
-        const btnVolver = header.querySelector('.rutina-detalle__volver');
+
+        const h2 = document.createElement('h2');
+        h2.className = 'rutina-detalle__nombre';
+        h2.textContent = rutinaNombre;
+
+        const btnVolver = document.createElement('button');
+        btnVolver.type = 'button';
+        btnVolver.className = 'rutina-detalle__volver';
+        btnVolver.setAttribute('aria-label', 'Volver a lista');
+        btnVolver.textContent = '←';
+
+        header.appendChild(h2);
+        header.appendChild(btnVolver);
         btnVolver.addEventListener('click', () => {
             rutinaSeleccionadaId = null;
             setRutinaObjetivo(null);
@@ -310,21 +334,39 @@ export async function renderRutinas(contenedor) {
             const article = document.createElement('article');
             const esAlternado = index % 2 === 1;
             article.className = esAlternado ? 'rutina__ejercicioAlterno' : 'rutina__ejercicio';
-            article.innerHTML = `
-                <p class="ejercicio__texto ${esAlternado ? 'ejercicioAlterno__texto' : 'ejercicio__texto'} ejercicio__textoComun">${ej.nombre || 'Ejercicio'}</p>
-                <div class="rutina-detalle__acciones">
-                    <button type="button" class="rutina-detalle__btnVer" data-slug="${ej.id}" aria-label="Ver detalles del ejercicio">Detalles</button>
-                    <button type="button" class="rutina-detalle__btnEliminar" aria-label="Eliminar ejercicio" data-index="${index}">×</button>
-                </div>
-            `;
 
-            const btnVer = article.querySelector('.rutina-detalle__btnVer');
+            const p = document.createElement('p');
+            p.className = `ejercicio__texto ${esAlternado ? 'ejercicioAlterno__texto' : 'ejercicio__texto'} ejercicio__textoComun`;
+            p.textContent = ej.nombre || 'Ejercicio';
+
+            const acciones = document.createElement('div');
+            acciones.className = 'rutina-detalle__acciones';
+
+            const btnVer = document.createElement('button');
+            btnVer.type = 'button';
+            btnVer.className = 'rutina-detalle__btnVer';
+            btnVer.dataset.slug = ej.id;
+            btnVer.setAttribute('aria-label', 'Ver detalles del ejercicio');
+            btnVer.textContent = 'Detalles';
+
+            const btnEliminar = document.createElement('button');
+            btnEliminar.type = 'button';
+            btnEliminar.className = 'rutina-detalle__btnEliminar';
+            btnEliminar.dataset.index = index;
+            btnEliminar.setAttribute('aria-label', 'Eliminar ejercicio');
+            btnEliminar.textContent = '×';
+
+            acciones.appendChild(btnVer);
+            acciones.appendChild(btnEliminar);
+
+            article.appendChild(p);
+            article.appendChild(acciones);
+
             btnVer.addEventListener('click', (e) => {
                 e.stopPropagation();
                 mostrarDetalleEjercicio(ej.id);
             });
 
-            const btnEliminar = article.querySelector('.rutina-detalle__btnEliminar');
             btnEliminar.addEventListener('click', async (e) => {
                 e.stopPropagation();
                 if (confirm('¿Eliminar este ejercicio de la rutina?')) {

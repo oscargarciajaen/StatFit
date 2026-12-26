@@ -887,7 +887,7 @@ export async function renderEjercicios(contenedor) {
             }
             try {
                 const nuevaRutina = await (await import('../almacen.js')).crearRutina({
-                    usuarioId: usuario.id,
+                    usuario_id: usuario.id,
                     nombre,
                     ejercicios: []
                 });

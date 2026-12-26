@@ -55,7 +55,7 @@ export class Router {
         if (!rutaEncontrada) {
             const info404 = this.rutas.get('*');
             if (info404) {
-                this._montar(info404.view, {});
+                await this._montar(info404.view, {});
             } else {
                 this.contenedor.innerHTML = '<h1>404 - Página no encontrada</h1>';
             }
@@ -71,15 +71,19 @@ export class Router {
             }
         }
 
-        this._montar(rutaEncontrada.view, params);
+        await this._montar(rutaEncontrada.view, params);
     }
 
-    _montar(view, params) {
+    async _montar(view, params) {
         if (this.vistaActual && this.vistaActual.destruir) {
             this.vistaActual.destruir();
         }
         this.contenedor.innerHTML = '';
-        this.vistaActual = view(this.contenedor, params);
+        this.vistaActual = await view(this.contenedor, params);
+        if (window.actualizarImagenesTema) {
+            const tema = document.documentElement.getAttribute('data-theme') || 'claro';
+            window.actualizarImagenesTema(tema);
+        }
     }
 
     iniciar() {
