@@ -251,20 +251,21 @@ export async function registrarUsuario({ email, password, nombre, fechaNacimient
     });
     if (!respuesta.ok) {
         const error = await respuesta.json();
-        throw new Error(error.message || `Error ${respuesta.status} al registrarse`);
+        throw new Error(error.msg || error.message || `Error ${respuesta.status} al registrarse`);
     }
     const data = await respuesta.json();
-    if (!data.user) throw new Error('No se pudo crear el usuario');
+    const usuario = data.user || data;
+    if (!usuario) throw new Error('No se pudo crear el usuario');
 
     if (data.access_token) {
         guardarToken(data.access_token);
         const perfil = await crear('usuarios', {
-            id: data.user.id,
+            id: usuario.id,
             nombre,
             correo: email,
             fecha_nacimiento: fechaNacimiento,
         });
-        return { usuario: data.user, perfil };
+        return { usuario, perfil };
     }
 
     throw new Error('Usuario creado. Confirma tu correo electrónico para iniciar sesión.');

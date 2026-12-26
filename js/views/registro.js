@@ -322,6 +322,8 @@ export async function renderRegistro(contenedor) {
             errorFecha === null &&
             errorCondiciones === null
         ) {
+            boton.disabled = true;
+            boton.textContent = "Registrando…";
             try {
                 const { perfil } = await registrarUsuario({
                     email: correo.value.trim(),
@@ -345,6 +347,9 @@ export async function renderRegistro(contenedor) {
             } catch (error) {
                 console.error('Error registrando:', error);
                 alert(error.message || 'No se pudo registrar el usuario');
+            } finally {
+                boton.disabled = false;
+                boton.textContent = "Registrarse";
             }
         }
     });
