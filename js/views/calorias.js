@@ -308,7 +308,7 @@ export async function renderCalorias(contenedor) {
         sessionStorage.setItem('caloriasConsumidas', JSON.stringify(datos));
 
         const usuario = leerUsuario();
-        const meta = usuario && usuario.tdee ? usuario.tdee : 2400;
+        const meta = usuario && usuario.tdee ? usuario.tdee : 0;
         const porcentaje = meta > 0 ? Math.round((total / meta) * 100) : 0;
         sessionStorage.setItem('caloriasPorcentaje', String(porcentaje));
     }

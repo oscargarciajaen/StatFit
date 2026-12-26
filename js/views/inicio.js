@@ -149,7 +149,7 @@ export function renderInicio(contenedor) {
     p2.className = 'diarias__calorias etiquetaCalorias';
     const spanNumero = document.createElement('span');
     spanNumero.className = 'diarias__numero';
-    spanNumero.textContent = '0/2400Kcal';
+    spanNumero.textContent = '0/0Kcal';
     p2.appendChild(spanNumero);
     resumen.appendChild(p1);
     resumen.appendChild(p2);
@@ -178,7 +178,7 @@ export function renderInicio(contenedor) {
 
         const gastado = parseFloat(sessionStorage.getItem('caloriasGastadas')) || 0;
 
-        let meta = 2400;
+        let meta = 0;
         const usuarioGuardado = sessionStorage.getItem('usuario');
         if (usuarioGuardado) {
             try {
