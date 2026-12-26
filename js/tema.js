@@ -26,11 +26,10 @@
     function aplicarTema(tema) {
         if (tema === "oscuro") {
             html.setAttribute("data-theme", "oscuro");
-            if (iconoTema) iconoTema.setAttribute("data-icon", "mdi:weather-sunny");
         } else {
             html.removeAttribute("data-theme");
-            if (iconoTema) iconoTema.setAttribute("data-icon", "mingcute:full-moon-fill");
         }
+        if (iconoTema) iconoTema.setAttribute("data-icon", "mingcute:full-moon-fill");
         actualizarImagenes(tema);
     }
 
@@ -50,7 +49,7 @@
 
             if (tieneDark === null) {
                 html.setAttribute("data-theme", "oscuro");
-                if (iconoTema) iconoTema.setAttribute("data-icon", "mdi:weather-sunny");
+                if (iconoTema) iconoTema.setAttribute("data-icon", "mingcute:full-moon-fill");
                 actualizarImagenes("oscuro");
                 localStorage.setItem("tema", "oscuro");
             } else {
