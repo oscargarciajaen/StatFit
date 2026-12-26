@@ -347,3 +347,17 @@
     grid-template-columns: 1fr;
   }
 }
+
+// Móvil: títulos algo más pequeños. Se redefinen las variables solo en los títulos
+// para que valga también con los tamaños puestos en línea desde JavaScript.
+@include until($bp-md) {
+  .titulo,
+  .formulario__titulo,
+  .ayuda__titulo,
+  .mensajes__titulo {
+    --font-size-lg: 1.1rem;
+    --font-size-xl: 1.25rem;
+    --font-size-2xl: 1.6rem;
+    --font-size-3xl: 2.25rem;
+  }
+}

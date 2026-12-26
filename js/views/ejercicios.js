@@ -30,7 +30,7 @@ export async function renderEjercicios(contenedor) {
     const btnRutinas = document.createElement('a');
     btnRutinas.href = '#/rutinas';
     btnRutinas.className = 'acciones__botonPrimario';
-    btnRutinas.textContent = 'Elige estilo de rutina';
+    btnRutinas.textContent = 'Rutinas';
     acciones.appendChild(btnRutinas);
     seccionBotones.appendChild(acciones);
 

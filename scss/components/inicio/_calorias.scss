@@ -14,7 +14,7 @@
   &__datos {
     border-radius: var(--radius-md);
     width: 48%;
-    padding: 3rem 2.5rem;
+    padding: 1rem 2.5rem;
     background-color: var(--color-on-surface);
   }
 
@@ -244,5 +244,13 @@
 
   .resultado__unidad {
     font-size: var(--font-size-lg);
+  }
+}
+
+// Escritorio: acerca las secciones a la cabecera (solo si hay altura suficiente)
+@media (min-width: 48rem) and (min-height: 50rem) {
+  .calorias {
+    position: relative;
+    top: -4rem;
   }
 }
