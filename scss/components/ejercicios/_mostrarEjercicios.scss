@@ -21,6 +21,13 @@
   }
 }
 
+// La ventana que se abre desde Rutinas va 10rem más arriba (solo escritorio)
+@include from($bp-md) {
+  .rutinas .rutina__listado {
+    margin-top: 18rem;
+  }
+}
+
 .listado__grupo {
   font-size: var(--font-size-xs);
   margin: var(--space-xs);

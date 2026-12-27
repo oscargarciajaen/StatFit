@@ -1459,6 +1459,12 @@ body {
   visibility: visible;
 }
 
+@media (min-width: 48.0625rem) {
+  .rutinas .rutina__listado {
+    margin-top: 18rem;
+  }
+}
+
 .listado__grupo {
   font-size: var(--font-size-xs);
   margin: var(--space-xs);
