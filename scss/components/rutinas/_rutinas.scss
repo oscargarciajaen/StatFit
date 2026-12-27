@@ -51,7 +51,7 @@
     margin-top: var(--space-xs);
   }
 
-  // Espaciado compacto para que se vean al menos 4 ejercicios sin agrandar la caja
+  // Cabecera compacta; los ejercicios van amplios y el resto se ve bajando
   .rutinas__contenedor {
     padding-top: var(--space-md);
     padding-bottom: var(--space-xs);
@@ -75,13 +75,13 @@
 
   .contenedor__rutina .rutina__ejercicio,
   .contenedor__rutina .rutina__ejercicioAlterno {
-    min-height: 2.5rem;
-    margin-top: var(--space-xs);
-    padding: 0.2rem 0;
+    min-height: 4rem;
+    margin-top: var(--space-md);
+    padding: var(--space-xs) 0;
   }
 
   .contenedor__rutina .ejercicio__textoComun {
-    font-size: var(--font-size-md);
+    font-size: var(--font-size-lg);
   }
 
   .contenedor__rutina .rutina-detalle__acciones,
@@ -225,7 +225,7 @@ height: auto;
     height: auto;
     margin-top: 0;
     width: 92%;
-    gap: var(--space-md);
+    gap: var(--space-xl);
   }
 
   .rutina__ejercicio,
@@ -237,6 +237,11 @@ height: auto;
     margin-top: 0;
     padding: 0.5rem 0;
     gap: var(--space-xs);
+  }
+
+  .rutina__ejercicio,
+  .rutina__ejercicioAlterno {
+    min-height: 4.5rem;
   }
 
   .ejercicio__textoComun,
