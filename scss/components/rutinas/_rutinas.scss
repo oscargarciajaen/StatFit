@@ -26,10 +26,28 @@
 .contenedor {
   &__rutina {
     height: 90%;
+    min-height: 0;
     display: flex;
     flex-direction: column;
     margin-top: var(--space-2xl);
     width: 85%;
+    overflow-y: auto;
+  }
+}
+
+// Los ejercicios no se aplastan: si no caben, sale la barra de desplazamiento
+.contenedor__rutina > * {
+  flex-shrink: 0;
+}
+
+// En escritorio la caja tiene altura fija para que la lista pueda desplazarse
+@include from($bp-md) {
+  .rutinas__contenedor {
+    height: calc(100dvh - 8rem);
+  }
+
+  .contenedor__rutina {
+    flex: 1;
   }
 }
 

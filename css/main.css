@@ -1805,12 +1805,26 @@ body {
 
 .contenedor__rutina {
   height: 90%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   margin-top: var(--space-2xl);
   width: 85%;
+  overflow-y: auto;
 }
 
+.contenedor__rutina > * {
+  flex-shrink: 0;
+}
+
+@media (min-width: 48.0625rem) {
+  .rutinas__contenedor {
+    height: calc(100dvh - 8rem);
+  }
+  .contenedor__rutina {
+    flex: 1;
+  }
+}
 .rutina__ejercicio {
   height: auto;
   min-height: 3.5rem;
