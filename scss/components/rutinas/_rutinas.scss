@@ -35,21 +35,25 @@
 
 .rutina {
   &__ejercicio {
-    height: 10%;
-    align-items: center;
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    margin-top: var(--space-xl);
-    border: 0.1rem solid var(--color-primary);
-    background-color: var(--color-on-surface);
-    color: var(--color-primary);
-    width: 100%;
-    border-radius: var(--radius-md);
-  }
+height: auto;
+  min-height: 3.5rem;
+    padding: 0.5rem 0;
+  align-items: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: var(--space-xl);
+  border: 0.1rem solid var(--color-primary);
+  background-color: var(--color-on-surface);
+  color: var(--color-primary);
+  width: 100%;
+  border-radius: var(--radius-md);
+}
 
   &__ejercicioAlterno {
-    height: 10%;
+    height: auto;
+    min-height: 3.5rem;
+    padding: 0.5rem 0;
     align-items: center;
     display: flex;
     flex-direction: row;
@@ -63,7 +67,9 @@
   }
 
   &__crear {
-    height: 10%;
+    height: auto;
+    min-height: 3.5rem;
+    padding: 0.5rem 0;
     align-items: center;
     display: flex;
     flex-direction: row;
@@ -77,7 +83,9 @@
   }
 
   &__crearDos {
-    height: 10%;
+    height: auto;
+    min-height: 3.5rem;
+    padding: 0.5rem 0;
     align-items: center;
     display: flex;
     flex-direction: row;
@@ -115,7 +123,7 @@
 }
 
 .acciones__colorUno {
-  height: 10%;
+  height: auto;
   align-items: center;
   display: flex;
   flex-direction: row;
@@ -127,7 +135,7 @@
 }
 
 .acciones__colorDos {
-  height: 10%;
+  height: auto;
   align-items: center;
   display: flex;
   flex-direction: row;

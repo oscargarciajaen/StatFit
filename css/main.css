@@ -252,7 +252,7 @@ body {
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
-  height: 10%;
+  height: auto;
   background-color: var(--color-on-surface);
 }
 .cabecera .logo {
@@ -1464,7 +1464,6 @@ body {
     margin-top: 18rem;
   }
 }
-
 .listado__grupo {
   font-size: var(--font-size-xs);
   margin: var(--space-xs);
@@ -1813,7 +1812,9 @@ body {
 }
 
 .rutina__ejercicio {
-  height: 10%;
+  height: auto;
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
   align-items: center;
   display: flex;
   flex-direction: row;
@@ -1826,7 +1827,9 @@ body {
   border-radius: var(--radius-md);
 }
 .rutina__ejercicioAlterno {
-  height: 10%;
+  height: auto;
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
   align-items: center;
   display: flex;
   flex-direction: row;
@@ -1839,7 +1842,9 @@ body {
   border-radius: var(--radius-md);
 }
 .rutina__crear {
-  height: 10%;
+  height: auto;
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
   align-items: center;
   display: flex;
   flex-direction: row;
@@ -1852,7 +1857,9 @@ body {
   border-radius: var(--radius-md);
 }
 .rutina__crearDos {
-  height: 10%;
+  height: auto;
+  min-height: 3.5rem;
+  padding: 0.5rem 0;
   align-items: center;
   display: flex;
   flex-direction: row;
@@ -1889,7 +1896,7 @@ body {
 }
 
 .acciones__colorUno {
-  height: 10%;
+  height: auto;
   align-items: center;
   display: flex;
   flex-direction: row;
@@ -1901,7 +1908,7 @@ body {
 }
 
 .acciones__colorDos {
-  height: 10%;
+  height: auto;
   align-items: center;
   display: flex;
   flex-direction: row;
