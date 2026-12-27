@@ -1819,10 +1819,48 @@ body {
 
 @media (min-width: 48.0625rem) {
   .rutinas__contenedor {
-    height: calc(100dvh - 8rem);
+    height: calc(64dvh - 2.4rem);
   }
   .contenedor__rutina {
     flex: 1;
+    margin-top: var(--space-xs);
+  }
+  .rutinas__contenedor {
+    padding-top: var(--space-md);
+    padding-bottom: var(--space-xs);
+  }
+  .rutinas__contenedor .rutinas__header {
+    margin-bottom: 0;
+    padding-bottom: var(--space-xs);
+  }
+  .contenedor__rutina .rutina-detalle__header {
+    margin-bottom: var(--space-xs);
+    padding-bottom: var(--space-xs);
+  }
+  .contenedor__rutina .rutina-detalle__btn-add {
+    margin: 0;
+    padding-top: var(--space-xs);
+    padding-bottom: var(--space-xs);
+  }
+  .contenedor__rutina .rutina__ejercicio,
+  .contenedor__rutina .rutina__ejercicioAlterno {
+    min-height: 2.5rem;
+    margin-top: var(--space-xs);
+    padding: 0.2rem 0;
+  }
+  .contenedor__rutina .ejercicio__textoComun {
+    font-size: var(--font-size-md);
+  }
+  .contenedor__rutina .rutina-detalle__acciones,
+  .contenedor__rutina .rutina-detalle__btnVer {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+  .rutinas__header .rutinas__btnNueva {
+    top: 0;
+    bottom: auto;
+    left: calc(100% + var(--space-md));
+    margin: 0;
   }
 }
 .rutina__ejercicio {
