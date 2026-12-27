@@ -43,7 +43,7 @@
 // En escritorio la caja mantiene su tamaño original y la lista se desplaza dentro
 @include from($bp-md) {
   .rutinas__contenedor {
-    height: calc(64dvh - 2.4rem);
+    height: calc(64dvh + 7.6rem);
   }
 
   .contenedor__rutina {
