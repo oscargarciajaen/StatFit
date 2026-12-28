@@ -406,3 +406,8 @@ function crearLiEjercicio(element){
         item.append(nombre, descripcion, acciones);
         return item
 }
+
+/** Emojis del botón de contraseña; el CSS muestra uno u otro. */
+export const TEXTOS_VER = `
+    <span class="formulario__texto formulario__texto--ver" aria-hidden="true">👀</span>
+    <span class="formulario__texto formulario__texto--ocultar" aria-hidden="true">🙈</span>`;

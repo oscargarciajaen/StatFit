@@ -1,3 +1,4 @@
+import { TEXTOS_VER } from '../ui.js';
 export async function renderRegistro(contenedor) {
     contenedor.innerHTML = `
         <section class="formularios formularios--registro">
@@ -20,12 +21,18 @@ export async function renderRegistro(contenedor) {
 
                         <article class="formulario__grupo">
                             <label class="formulario__etiqueta" for="password">Contraseña</label>
-                            <input class="formulario__campo" type="password" id="password" name="password" placeholder="**********" minlength="8" required>
+                            <section class="formulario__grupo--password">
+                                <input class="formulario__campo" type="password" id="password" name="password" placeholder="**********" minlength="8" required>
+                                <button type="button" class="formulario__btnMostrar" aria-label="Mostrar contraseña">${TEXTOS_VER}</button>
+                            </section>
                         </article>
 
                         <article class="formulario__grupo">
                             <label class="formulario__etiqueta" for="confirm-password">Confirmar contraseña</label>
-                            <input class="formulario__campo" type="password" id="confirm-password" name="confirm-password" placeholder="**********" minlength="8" required>
+                            <section class="formulario__grupo--password">
+                                <input class="formulario__campo" type="password" id="confirm-password" name="confirm-password" placeholder="**********" minlength="8" required>
+                                <button type="button" class="formulario__btnMostrar" aria-label="Mostrar contraseña">${TEXTOS_VER}</button>
+                            </section>
                         </article>
 
                         <article class="formulario__grupo">
@@ -68,6 +75,16 @@ export async function renderRegistro(contenedor) {
     const password = contenedor.querySelector("#password");
     const cpassword = contenedor.querySelector("#confirm-password");
     const fecha = contenedor.querySelector("#fecha");
+
+    const btnsMostrarPassword = contenedor.querySelectorAll(".formulario__btnMostrar");
+    btnsMostrarPassword.forEach((btn, index) => {
+        btn.addEventListener("click", () => {
+            const input = index === 0 ? password : cpassword;
+            const mostrar = input.type === "password";
+            input.type = mostrar ? "text" : "password";
+            btn.setAttribute("aria-label", mostrar ? "Ocultar contraseña" : "Mostrar contraseña");
+        });
+    });
     const condiciones = contenedor.querySelector(".formulario__grupo--condiciones input[type='checkbox']");
     const boton = contenedor.querySelector(".formulario__boton");
 

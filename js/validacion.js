@@ -30,7 +30,7 @@ export function validarContraseña(password) {
     if (password.required && texto === "") {
         return "La contraseña es obligatoria"
     }
-    if (password.type === "password" && texto !== "" && !regex.test(texto)) {
+    if (texto !== "" && !regex.test(texto)) {
         return "Mínimo 8 caracteres, con al menos 1 número y 1 mayúscula"
     }
     return null
@@ -43,7 +43,7 @@ export function validarContraseñaConfirmacion(cpassword, password) {
     if (cpassword.required && texto === "") {
         return "Debes confirmar la contraseña"
     }
-    if (cpassword.type === "password" && (texto !== "" || valorPassword !== "") && texto !== valorPassword) {
+    if ((texto !== "" || valorPassword !== "") && texto !== valorPassword) {
         return "Las contraseñas no coinciden"
     }
     return null

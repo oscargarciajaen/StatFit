@@ -2604,6 +2604,41 @@ body {
   text-align: center;
 }
 
+.formulario__grupo--password {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.formulario__grupo--password > .formulario__campo,
+.formulario__grupo--password > .formulario__btnMostrar {
+  grid-area: 1/1;
+}
+
+.formulario .formulario__grupo--password > .formulario__campo {
+  padding-right: 3.5rem;
+}
+
+.formulario__btnMostrar {
+  justify-self: end;
+  align-self: center;
+  margin-right: var(--space-xs);
+  padding: 0.25rem 0.5rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-size: var(--font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+.formulario__btnMostrar:focus-visible {
+  outline: 0.15rem solid var(--color-primary);
+}
+.formulario__btnMostrar .formulario__texto--ocultar, .formulario__btnMostrar[aria-label="Ocultar contraseña"] .formulario__texto--ver {
+  display: none;
+}
+.formulario__btnMostrar[aria-label="Ocultar contraseña"] .formulario__texto--ocultar {
+  display: inline;
+}
+
 .ayuda {
   width: 20%;
   background-color: var(--color-on-surface);

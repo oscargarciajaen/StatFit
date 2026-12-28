@@ -1,3 +1,4 @@
+import { TEXTOS_VER } from '../ui.js';
 export async function renderLogin(contenedor) {
     contenedor.innerHTML = `
         <section class="formularios formularios--login">
@@ -20,7 +21,10 @@ export async function renderLogin(contenedor) {
 
                     <article class="formulario__grupo">
                         <label class="formulario__etiqueta" for="password">Contraseña</label>
-                        <input class="formulario__campo" type="password" id="password" name="password" placeholder="**********" required>
+                        <section class="formulario__grupo--password">
+                            <input class="formulario__campo" type="password" id="password" name="password" placeholder="**********" required>
+                            <button type="button" class="formulario__btnMostrar" aria-label="Mostrar contraseña">${TEXTOS_VER}</button>
+                        </section>
                     </article>
 
                     <p class="formulario__error" hidden></p>
@@ -44,7 +48,14 @@ export async function renderLogin(contenedor) {
     const nombre = contenedor.querySelector("#nombre");
     const correo = contenedor.querySelector("#correo");
     const password = contenedor.querySelector("#password");
+    const btnMostrarPassword = contenedor.querySelector(".formulario__btnMostrar");
     const boton = contenedor.querySelector(".formulario__boton");
+
+    btnMostrarPassword.addEventListener("click", () => {
+        const mostrar = password.type === "password";
+        password.type = mostrar ? "text" : "password";
+        btnMostrarPassword.setAttribute("aria-label", mostrar ? "Ocultar contraseña" : "Mostrar contraseña");
+    });
     const errorLogin = contenedor.querySelector(".formulario__error");
     const exitoLogin = contenedor.querySelector(".formulario__exito");
 
