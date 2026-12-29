@@ -114,7 +114,7 @@ export async function obtenerTodos(coleccion, parametros) {
     if (query) {
         url = `${url}?${query}`;
     }
-    const respuesta = await fetch(url, { headers: cabeceras() });
+    const respuesta = await fetchConAuth(url, { headers: cabeceras() });
     if (!respuesta.ok) {
         throw new Error(mensajeDeEstado(respuesta.status, `cargar los datos de ${coleccion}`));
     }
@@ -128,7 +128,7 @@ export async function obtenerTodos(coleccion, parametros) {
  * @returns {Promise<Object|undefined>}
  */
 export async function obtenerPorId(coleccion, id) {
-    const respuesta = await fetch(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, { headers: cabeceras() });
+    const respuesta = await fetchConAuth(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, { headers: cabeceras() });
     if (respuesta.status === 404) {
         return undefined;
     }
@@ -146,7 +146,7 @@ export async function obtenerPorId(coleccion, id) {
  * @returns {Promise<Object>}
  */
 export async function crear(coleccion, dato) {
-    const respuesta = await fetch(`${BASE}/${coleccion}`, {
+    const respuesta = await fetchConAuth(`${BASE}/${coleccion}`, {
         method: 'POST',
         headers: cabeceras({ Prefer: 'return=representation' }),
         body: JSON.stringify(dato),
@@ -168,7 +168,7 @@ export async function crear(coleccion, dato) {
  * @returns {Promise<Object>}
  */
 export async function actualizar(coleccion, id, dato) {
-    const respuesta = await fetch(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, {
+    const respuesta = await fetchConAuth(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, {
         method: 'PATCH',
         headers: cabeceras({ Prefer: 'return=representation' }),
         body: JSON.stringify(dato),
@@ -189,7 +189,7 @@ export async function actualizar(coleccion, id, dato) {
  * @returns {Promise<void>}
  */
 export async function borrar(coleccion, id) {
-    const respuesta = await fetch(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, {
+    const respuesta = await fetchConAuth(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: cabeceras(),
     });
@@ -210,7 +210,7 @@ export async function cargarAyuda(ruta) {
 export async function obtenerRutinasPorUsuario(usuarioId) {
     const params = new URLSearchParams();
     params.set('usuario_id', `eq.${usuarioId}`);
-    const respuesta = await fetch(`${BASE}/rutinas?${params.toString()}`, {
+    const respuesta = await fetchConAuth(`${BASE}/rutinas?${params.toString()}`, {
         headers: cabeceras(),
     });
     if (!respuesta.ok) {
@@ -220,7 +220,7 @@ export async function obtenerRutinasPorUsuario(usuarioId) {
 }
 
 export async function crearRutina(rutina) {
-    const respuesta = await fetch(`${BASE}/rutinas`, {
+    const respuesta = await fetchConAuth(`${BASE}/rutinas`, {
         method: 'POST',
         headers: cabeceras({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
         body: JSON.stringify(rutina),
@@ -233,7 +233,7 @@ export async function crearRutina(rutina) {
 }
 
 export async function obtenerRutinaPorId(id) {
-    const respuesta = await fetch(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, { headers: cabeceras() });
+    const respuesta = await fetchConAuth(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, { headers: cabeceras() });
     if (respuesta.status === 404) {
         return undefined;
     }
@@ -245,7 +245,7 @@ export async function obtenerRutinaPorId(id) {
 }
 
 export async function actualizarRutina(id, datos) {
-    const respuesta = await fetch(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, {
+    const respuesta = await fetchConAuth(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, {
         method: 'PATCH',
         headers: cabeceras({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
         body: JSON.stringify(datos),
@@ -258,7 +258,7 @@ export async function actualizarRutina(id, datos) {
 }
 
 export async function borrarRutina(id) {
-    const respuesta = await fetch(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, {
+    const respuesta = await fetchConAuth(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, {
         method: 'DELETE',
         headers: cabeceras(),
     });
@@ -350,6 +350,31 @@ export async function iniciarSesion({ email, password }) {
  */
 export function cerrarSesion() {
     eliminarToken();
+    sessionStorage.removeItem('usuario');
+}
+
+/**
+ * Limpia toda la sesión (token y datos de usuario) de sessionStorage.
+ */
+export function limpiarSesion() {
+    eliminarToken();
+    sessionStorage.removeItem('usuario');
+}
+
+/**
+ * Ejecuta fetch y, si el servidor responde 401, limpia la sesión y redirige al login.
+ * @param {string|Request} input
+ * @param {RequestInit} opts
+ * @returns {Promise<Response>}
+ */
+export async function fetchConAuth(input, opts = {}) {
+    const respuesta = await fetch(input, opts);
+    if (respuesta.status === 401) {
+        limpiarSesion();
+        location.hash = '#/login';
+        throw new Error('tu sesión ha caducado, vuelve a iniciar sesión');
+    }
+    return respuesta;
 }
 
 /**

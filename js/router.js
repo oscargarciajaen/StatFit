@@ -79,11 +79,35 @@ export class Router {
             this.vistaActual.destruir();
         }
         this.contenedor.innerHTML = '';
-        this.vistaActual = await view(this.contenedor, params);
+        this._mostrarCargando();
+
+        try {
+            this.vistaActual = await view(this.contenedor, params);
+        } catch (error) {
+            console.error('Error montando vista:', error);
+            this._mostrarError('No se pudo cargar la vista. Inténtalo de nuevo.');
+            return;
+        }
+
         if (window.actualizarImagenesTema) {
             const tema = document.documentElement.getAttribute('data-theme') || 'claro';
             window.actualizarImagenesTema(tema);
         }
+    }
+
+    _mostrarCargando() {
+        const p = document.createElement('p');
+        p.className = 'router__cargando';
+        p.textContent = 'Cargando…';
+        this.contenedor.appendChild(p);
+    }
+
+    _mostrarError(mensaje) {
+        this.contenedor.innerHTML = '';
+        const p = document.createElement('p');
+        p.className = 'router__error';
+        p.textContent = mensaje;
+        this.contenedor.appendChild(p);
     }
 
     iniciar() {

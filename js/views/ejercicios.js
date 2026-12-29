@@ -551,7 +551,7 @@ export async function renderEjercicios(contenedor) {
         const ejerciciosConCambios = [];
 
         ejerciciosForms.forEach(ejForm => {
-            const ejercicioId = parseInt(ejForm.dataset.ejercicioId, 10);
+            const ejercicioId = ejForm.dataset.ejercicioId;
             const selectSeries = ejForm.querySelector('.peso__select-series');
             const numSeries = parseInt(selectSeries.value, 10);
             const pesosContainer = ejForm.querySelector('.peso__pesos-container');
@@ -671,6 +671,7 @@ export async function renderEjercicios(contenedor) {
 
     // ---------- Lógica ----------
     let cargando = false;
+    let cancelada = false;
     let ejercicioPendiente = null;
     let modoModalRutinas = null;
 
@@ -745,6 +746,7 @@ export async function renderEjercicios(contenedor) {
             return;
         }
         cargando = true;
+        cancelada = false;
         limpiarLista();
         try {
             const todos = await obtenerEjercicios();
@@ -757,8 +759,10 @@ export async function renderEjercicios(contenedor) {
             if (tipo) {
                 filtrados = filtrados.filter((e) => e.category === tipo);
             }
+            if (cancelada) return;
             renderLista(filtrados);
         } catch (error) {
+            if (cancelada) return;
             mostrarEstado('No se pudieron cargar los ejercicios');
             console.error(error);
         } finally {
@@ -957,8 +961,10 @@ export async function renderEjercicios(contenedor) {
         const encontrados = todos.filter((e) =>
             e.name.toLowerCase().includes(texto)
         );
+            if (cancelada) return;
             renderLista(encontrados);
         } catch {
+            if (cancelada) return;
             mostrarEstado('No se pudo buscar');
         }
     });
@@ -984,6 +990,7 @@ export async function renderEjercicios(contenedor) {
 
     return {
         destruir() {
+            cancelada = true;
             pesosFormContainer.remove();
             destroyUI();
         }
