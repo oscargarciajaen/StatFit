@@ -2362,6 +2362,7 @@ body {
 }
 .formulario__exito {
   color: var(--color-primary);
+  text-align: center;
 }
 .formulario__pie {
   margin-top: var(--space-xs);

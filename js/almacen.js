@@ -40,18 +40,43 @@ function cabeceras(extra = {}) {
  * @returns {string} Mensaje descriptivo en español.
  */
 function mensajeDeEstado(estado, accion) {
-    const mensajeServidor = {
-        400: 'Solicitud inválida al ' + accion,
-        401: 'Sesión expirada o no autorizada al ' + accion,
-        403: 'No tienes permiso para ' + accion,
-        404: 'No se encontró el recurso al ' + accion,
-        409: 'Ya existe un registro duplicado al ' + accion,
-        422: 'Datos incorrectos al ' + accion,
-        500: 'Error interno del servidor al ' + accion,
-        502: 'El servidor no responde ahora, inténtalo más tarde al ' + accion,
-        503: 'Servicio no disponible al ' + accion,
+    const motivos = {
+        400: 'los datos enviados no son válidos',
+        401: 'tu sesión ha caducado, vuelve a iniciar sesión',
+        403: 'no tienes permiso',
+        404: 'no se ha encontrado',
+        409: 'ese registro ya existe',
+        422: 'revisa los datos introducidos',
+        429: 'demasiados intentos, espera un momento',
+        500: 'error interno del servidor',
+        502: 'el servidor no responde, inténtalo más tarde',
+        503: 'el servicio no está disponible, inténtalo más tarde',
     };
-    return mensajeServidor[estado] || 'Error inesperado al ' + accion + '.';
+    return `No se pudo ${accion}: ${motivos[estado] || 'ha ocurrido un error inesperado'}.`;
+}
+
+/** Mensajes para los códigos de error de Supabase Auth. */
+const ERRORES_AUTENTICACION = {
+    invalid_credentials: 'Credenciales inválidas. Revisa tu correo y contraseña.',
+    email_not_confirmed: 'Debes confirmar tu correo antes de iniciar sesión.',
+    user_already_exists: 'Ya existe una cuenta con ese correo.',
+    email_exists: 'Ya existe una cuenta con ese correo.',
+    email_address_invalid: 'La dirección de correo no es válida.',
+    weak_password: 'La contraseña es demasiado débil.',
+    signup_disabled: 'El registro de nuevas cuentas está desactivado.',
+    over_request_rate_limit: 'Demasiados intentos, espera un momento.',
+    over_email_send_rate_limit: 'Demasiados intentos, espera un momento.',
+};
+
+/**
+ * Traduce el error de Supabase Auth a un mensaje en español.
+ * @param {Object} error - Cuerpo de la respuesta de error.
+ * @param {number} estado - Código de estado HTTP.
+ * @param {string} accion - Acción que se estaba realizando.
+ * @returns {string}
+ */
+function mensajeDeAutenticacion(error, estado, accion) {
+    return ERRORES_AUTENTICACION[error.error_code || error.code] || mensajeDeEstado(estado, accion);
 }
 
 function construirQuery(parametros) {
@@ -91,7 +116,7 @@ export async function obtenerTodos(coleccion, parametros) {
     }
     const respuesta = await fetch(url, { headers: cabeceras() });
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `leer la ${coleccion}`));
+        throw new Error(mensajeDeEstado(respuesta.status, `cargar los datos de ${coleccion}`));
     }
     return respuesta.json();
 }
@@ -108,7 +133,7 @@ export async function obtenerPorId(coleccion, id) {
         return undefined;
     }
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `leer la ${coleccion}/${id}`));
+        throw new Error(mensajeDeEstado(respuesta.status, `cargar el elemento de ${coleccion}`));
     }
     const datos = await respuesta.json();
     return datos.length > 0 ? datos[0] : undefined;
@@ -128,7 +153,7 @@ export async function crear(coleccion, dato) {
     });
 
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `escribir en ${coleccion}`));
+        throw new Error(mensajeDeEstado(respuesta.status, `guardar en ${coleccion}`));
     }
 
     const datos = await respuesta.json();
@@ -150,7 +175,7 @@ export async function actualizar(coleccion, id, dato) {
     });
 
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `actualizar ${coleccion}/${id}`));
+        throw new Error(mensajeDeEstado(respuesta.status, `actualizar el elemento de ${coleccion}`));
     }
 
     const datos = await respuesta.json();
@@ -170,14 +195,14 @@ export async function borrar(coleccion, id) {
     });
 
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `eliminar ${coleccion}/${id}`));
+        throw new Error(mensajeDeEstado(respuesta.status, `eliminar el elemento de ${coleccion}`));
     }
 }
 
 export async function cargarAyuda(ruta) {
     const respuesta = await fetch(ruta);
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `cargar ${ruta}`));
+        throw new Error(mensajeDeEstado(respuesta.status, 'cargar el archivo'));
     }
     return respuesta.text();
 }
@@ -189,7 +214,7 @@ export async function obtenerRutinasPorUsuario(usuarioId) {
         headers: cabeceras(),
     });
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, 'leer rutinas del usuario'));
+        throw new Error(mensajeDeEstado(respuesta.status, 'cargar tus rutinas'));
     }
     return respuesta.json();
 }
@@ -201,7 +226,7 @@ export async function crearRutina(rutina) {
         body: JSON.stringify(rutina),
     });
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, 'crear rutina'));
+        throw new Error(mensajeDeEstado(respuesta.status, 'crear la rutina'));
     }
     const datos = await respuesta.json();
     return datos.length > 0 ? datos[0] : null;
@@ -213,7 +238,7 @@ export async function obtenerRutinaPorId(id) {
         return undefined;
     }
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `leer rutina ${id}`));
+        throw new Error(mensajeDeEstado(respuesta.status, 'cargar la rutina'));
     }
     const datos = await respuesta.json();
     return datos.length > 0 ? datos[0] : undefined;
@@ -226,7 +251,7 @@ export async function actualizarRutina(id, datos) {
         body: JSON.stringify(datos),
     });
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `actualizar rutina ${id}`));
+        throw new Error(mensajeDeEstado(respuesta.status, 'actualizar la rutina'));
     }
     const resultado = await respuesta.json();
     return resultado.length > 0 ? resultado[0] : undefined;
@@ -238,7 +263,7 @@ export async function borrarRutina(id) {
         headers: cabeceras(),
     });
     if (!respuesta.ok) {
-        throw new Error(mensajeDeEstado(respuesta.status, `borrar rutina ${id}`));
+        throw new Error(mensajeDeEstado(respuesta.status, 'borrar la rutina'));
     }
 }
 
@@ -272,7 +297,7 @@ export async function registrarUsuario({ email, password, nombre, fechaNacimient
     });
     if (!respuesta.ok) {
         const error = await respuesta.json();
-        throw new Error(error.msg || error.message || mensajeDeEstado(respuesta.status, 'registrarse'));
+        throw new Error(mensajeDeAutenticacion(error, respuesta.status, 'completar el registro'));
     }
     const data = await respuesta.json();
     const usuario = data.user || data;
@@ -310,7 +335,7 @@ export async function iniciarSesion({ email, password }) {
     });
     if (!respuesta.ok) {
         const error = await respuesta.json();
-        throw new Error(error.message || mensajeDeEstado(respuesta.status, 'iniciar sesión'));
+        throw new Error(mensajeDeAutenticacion(error, respuesta.status, 'iniciar sesión'));
     }
     const data = await respuesta.json();
     if (!data.access_token) throw new Error('No se obtuvo token de sesión');
