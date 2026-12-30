@@ -47,6 +47,7 @@ export async function renderContacto(contenedor) {
                     </article>
 
                     ${estaLogueado ? '<button class="formulario__boton" type="submit">Enviar mensaje</button>' : ''}
+                    <p class="formulario__error-mensaje" hidden></p>
                 </form>
         </section>
 
@@ -71,6 +72,17 @@ export async function renderContacto(contenedor) {
     const contadorCaracteres = contenedor.querySelector(".formulario__contador");
     const formulario = contenedor.querySelector(".formulario");
     const listaMensajes = contenedor.querySelector(".mensajes__lista");
+    const errorGlobal = contenedor.querySelector(".formulario__error-mensaje");
+
+    function mostrarErrorGlobal(texto) {
+        errorGlobal.hidden = false;
+        errorGlobal.textContent = texto;
+    }
+
+    function limpiarErrorGlobal() {
+        errorGlobal.hidden = true;
+        errorGlobal.textContent = "";
+    }
 
     telefono.addEventListener("blur", () => {
         telefono.dataset.tocado = "true";
@@ -210,7 +222,7 @@ export async function renderContacto(contenedor) {
         span.className = "mensaje__motivo";
         span.textContent = datos.motivo;
 
-        const esPropio = estaLogueado && usuario && datos.correo === usuario.correo;
+        const esPropio = estaLogueado && usuario && datos.usuario_id === usuario.id;
 
         if (esPropio) {
             const btnBorrar = document.createElement("button");
@@ -224,7 +236,7 @@ export async function renderContacto(contenedor) {
                     await borrar(COLECCION, datos.id);
                     article.remove();
                 } catch (error) {
-                    console.error(error);
+                    mostrarErrorGlobal(error.message || 'No se pudo borrar el mensaje.');
                 }
             });
             header.append(span, btnBorrar);
@@ -234,13 +246,7 @@ export async function renderContacto(contenedor) {
 
         const pAutor = document.createElement("p");
         pAutor.className = "mensaje__autor";
-        let infoAutor = `${datos.nombre} (${datos.correo})`;
-        if (datos.telefono !== "") {
-            infoAutor += ` · ${datos.telefono}`;
-        }
-        if (datos.prefieroLlamada) {
-            infoAutor += " · Prefiere llamada";
-        }
+        let infoAutor = datos.nombre;
         if (esPropio) {
             infoAutor += " · Tuyo";
         }
@@ -268,12 +274,12 @@ export async function renderContacto(contenedor) {
                 mensajes.forEach(pintarMensaje);
             }
         } catch (error) {
-            console.error(error);
             while (listaMensajes.firstChild) {
                 listaMensajes.removeChild(listaMensajes.lastChild);
             }
             const aviso = document.createElement('p');
-            aviso.textContent = 'Inicia sesión para ver los mensajes.';
+            aviso.textContent = error.message || 'No se pudieron cargar los mensajes.';
+            aviso.className = 'formulario__error-mensaje';
             listaMensajes.appendChild(aviso);
         }
     }
@@ -288,7 +294,6 @@ export async function renderContacto(contenedor) {
     }
 
     formulario.addEventListener("submit", async (e) => {
-        console.log("Entra en el manejador");
         e.preventDefault();
 
         if (!estaLogueado) {
@@ -324,9 +329,10 @@ export async function renderContacto(contenedor) {
             try {
                 await crear(COLECCION, nuevoMensaje);
                 vaciarFormulario();
+                limpiarErrorGlobal();
                 mostrarTodos();
             } catch (error) {
-                console.error(error);
+                mostrarErrorGlobal(error.message || 'No se pudo enviar el mensaje.');
             }
         }
     });

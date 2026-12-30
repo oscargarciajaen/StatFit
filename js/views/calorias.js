@@ -61,7 +61,7 @@ export async function renderCalorias(contenedor) {
     datosMedidas.className = 'datos__medidas';
 
     const camposConfig = [
-        { name: 'peso', type: 'number', min: '1', placeholder: '-- KG', label: 'Peso en kilos' },
+        { name: 'peso', type: 'number', min: '1', step: '0.01', placeholder: '-- KG', label: 'Peso en kilos' },
         { name: 'altura', type: 'number', min: '1', placeholder: '--- CM', label: 'Altura en centímetros' },
         { name: 'edad', type: 'number', min: '1', placeholder: '-- años', label: 'Edad en años' },
     ];
@@ -72,6 +72,7 @@ export async function renderCalorias(contenedor) {
         input.type = cfg.type;
         input.name = cfg.name;
         if (cfg.min) input.min = cfg.min;
+        if (cfg.step) input.step = cfg.step;
         input.placeholder = cfg.placeholder;
         input.setAttribute('aria-label', cfg.label);
         datosMedidas.appendChild(input);
@@ -159,8 +160,8 @@ export async function renderCalorias(contenedor) {
     if (usuarioGuardado) {
         try {
             usuario = JSON.parse(usuarioGuardado);
-        } catch (e) {
-            console.error('Error parseando usuario:', e);
+        } catch {
+            usuario = null;
         }
     }
 
@@ -176,6 +177,24 @@ export async function renderCalorias(contenedor) {
         if (usuario.sexo) selectSexo.value = usuario.sexo;
         if (usuario.frecuencia) selectFrecuencia.value = usuario.frecuencia;
         if (usuario.objetivo) selectObjetivo.value = usuario.objetivo;
+    }
+
+    let temporizadorGuardado = null;
+
+    function guardarEnServidor(datosActualizados) {
+        clearTimeout(temporizadorGuardado);
+        temporizadorGuardado = setTimeout(async () => {
+            try {
+                const usuarioActualizado = await actualizar('usuarios', usuario.id, datosActualizados);
+                usuario = { ...usuario, ...usuarioActualizado };
+                sessionStorage.setItem('usuario', JSON.stringify(usuario));
+                avisoNoGuardado.hidden = true;
+            } catch (err) {
+                console.error('Error guardando calorías:', err);
+                avisoNoGuardado.textContent = 'Error al guardar en el servidor';
+                avisoNoGuardado.hidden = false;
+            }
+        }, 600);
     }
 
     function calcularTDEE() {
@@ -205,7 +224,7 @@ export async function renderCalorias(contenedor) {
         const tdee = Math.round(tmb * factor + ajuste);
         spanResultado.textContent = tdee.toLocaleString('es-ES');
 
-        // Si hay usuario logueado, guardar en API
+        // Si hay usuario logueado, guardar en API (con debounce)
         if (usuario && usuario.id) {
             const datosActualizados = {
                 peso,
@@ -217,18 +236,7 @@ export async function renderCalorias(contenedor) {
                 tdee,
             };
 
-            actualizar('usuarios', usuario.id, datosActualizados)
-                .then(usuarioActualizado => {
-                    // Actualizar sessionStorage
-                    usuario = { ...usuario, ...usuarioActualizado };
-                    sessionStorage.setItem('usuario', JSON.stringify(usuario));
-                    avisoNoGuardado.hidden = true;
-                })
-                .catch(err => {
-                    console.error('Error guardando calorías:', err);
-                    avisoNoGuardado.textContent = 'Error al guardar en el servidor';
-                    avisoNoGuardado.hidden = false;
-                });
+            guardarEnServidor(datosActualizados);
         } else {
             // Usuario no logueado: mostrar aviso
             avisoNoGuardado.textContent = 'Inicia sesión para guardar el resultado';
@@ -249,7 +257,7 @@ export async function renderCalorias(contenedor) {
             const esCaracter = e.key.length === 1;
             const esAtajo = e.ctrlKey || e.metaKey;
 
-            if (esCaracter && !esAtajo && !/\d/.test(e.key)) {
+            if (esCaracter && !esAtajo && !/[\d.]/.test(e.key)) {
                 e.preventDefault();
                 marcarError(campo, true);
             }
@@ -314,8 +322,32 @@ export async function renderCalorias(contenedor) {
     }
 
     inputsComida.forEach(input => {
-        input.addEventListener('input', actualizarTotalConsumido);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === '-') {
+                e.preventDefault();
+                marcarErrorComida(input, true);
+            }
+        });
+
+        input.addEventListener('input', () => {
+            const v = parseFloat(input.value) || 0;
+            if (v < 0) {
+                input.value = '0';
+                marcarErrorComida(input, true);
+            } else {
+                marcarErrorComida(input, false);
+            }
+            actualizarTotalConsumido();
+        });
     });
+
+    function marcarErrorComida(campo, hayError) {
+        if (hayError) {
+            campo.setAttribute('aria-invalid', 'true');
+        } else {
+            campo.removeAttribute('aria-invalid');
+        }
+    }
 
     // Cargar valores guardados si existen
     const guardado = sessionStorage.getItem('caloriasConsumidas');
@@ -327,14 +359,16 @@ export async function renderCalorias(contenedor) {
             inputsComida[2].value = datos.merienda ?? 0;
             inputsComida[3].value = datos.cena ?? 0;
             actualizarTotalConsumido();
-        } catch (e) {
-            console.error('Error cargando calorías consumidas:', e);
+        } catch {
+            // fallo silencioso al leer valores guardados
         }
     } else {
         actualizarTotalConsumido();
     }
 
     return {
-        destruir() {}
+        destruir() {
+            clearTimeout(temporizadorGuardado);
+        }
     };
 }

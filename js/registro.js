@@ -426,9 +426,8 @@ async function mostrarAyuda() {
   try {
     const texto = await cargarAyuda('ayuda.txt');
     contenedor.textContent = texto;
-  } catch (error) {
+  } catch {
     contenedor.textContent = 'No se pudo cargar la ayuda.';
-    console.error(error);
   }
 }
 

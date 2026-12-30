@@ -64,10 +64,28 @@ export async function renderEjercicios(contenedor) {
         },
     ];
 
+    const nombreMap = {
+        'calistenia': 'Calistenia',
+        'casa': 'Casa',
+        'gimnasio': 'Gimnasio'
+    };
+
     tarjetas.forEach(({ img, alt }) => {
         const tarjeta = document.createElement('article');
         tarjeta.className = 'tipos__tarjeta';
         tarjeta.style.cursor = 'pointer';
+        tarjeta.tabIndex = 0;
+        tarjeta.dataset.tipo = alt.toLowerCase();
+        tarjeta.dataset.nombre = nombreMap[alt.toLowerCase()] || alt;
+
+        const aviso = document.createElement('p');
+        aviso.className = 'tipos__tarjeta-aviso';
+        aviso.hidden = true;
+        aviso.style.color = 'var(--color-error)';
+        aviso.style.textAlign = 'center';
+        aviso.style.margin = 'var(--space-m) 0 0';
+        aviso.textContent = 'La rutina ya está creada';
+
         tarjeta.addEventListener('click', async () => {
             const usuario = JSON.parse(sessionStorage.getItem('usuario'));
             if (!usuario) {
@@ -75,17 +93,13 @@ export async function renderEjercicios(contenedor) {
                 return;
             }
 
-            const nombreMap = {
-                'calistenia': 'Calistenia',
-                'casa': 'Casa',
-                'gimnasio': 'Gimnasio'
-            };
-            const nombre = nombreMap[alt.toLowerCase()] || alt;
+            const nombre = tarjeta.dataset.nombre;
 
             try {
-                const rutinas = await obtenerRutinasPorUsuario(usuario.id);
-                const yaExiste = rutinas.some(r => r.nombre === nombre);
+                const misRutinas = await obtenerRutinasPorUsuario(usuario.id);
+                const yaExiste = misRutinas.some(r => r.nombre === nombre);
                 if (yaExiste) {
+                    marcarTarjetaCreada(tarjeta);
                     return;
                 }
             } catch {
@@ -105,9 +119,37 @@ export async function renderEjercicios(contenedor) {
         imagen.style.width = '70%';
         imagen.style.height = 'auto';
         tarjeta.appendChild(imagen);
+        tarjeta.appendChild(aviso);
 
         rutinas.appendChild(tarjeta);
     });
+
+    function marcarTarjetaCreada(tarjeta) {
+        tarjeta.setAttribute('aria-disabled', 'true');
+        tarjeta.tabIndex = -1;
+        tarjeta.style.cursor = 'default';
+        tarjeta.style.opacity = '0.5';
+        const aviso = tarjeta.querySelector('.tipos__tarjeta-aviso');
+        aviso.hidden = false;
+    }
+
+    async function actualizarTarjetas() {
+        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        if (!usuario) return;
+        try {
+            const misRutinas = await obtenerRutinasPorUsuario(usuario.id);
+            contenedor.querySelectorAll('.tipos__tarjeta').forEach((tarjeta) => {
+                const nombre = tarjeta.dataset.nombre;
+                if (misRutinas.some(r => r.nombre === nombre)) {
+                    marcarTarjetaCreada(tarjeta);
+                }
+            });
+        } catch {
+            // Si falla la consulta, no deshabilitamos ninguna tarjeta
+        }
+    }
+
+    actualizarTarjetas();
 
     crearRutina.appendChild(rutinas);
 
@@ -130,11 +172,15 @@ export async function renderEjercicios(contenedor) {
 
     const selectGrupo = document.createElement('select');
     selectGrupo.className = 'filtros__selectorGrupo';
+    const opTodosGrupo = document.createElement('option');
+    opTodosGrupo.value = '';
+    opTodosGrupo.textContent = 'Todos';
+    opTodosGrupo.selected = true;
+    selectGrupo.appendChild(opTodosGrupo);
     const opGrupo = document.createElement('option');
     opGrupo.value = '';
     opGrupo.textContent = 'Seleccionar grupo...';
     opGrupo.disabled = true;
-    opGrupo.selected = true;
     opGrupo.hidden = true;
     selectGrupo.appendChild(opGrupo);
     Object.entries(etiquetas.body_part || {}).forEach(([valor, texto]) => {
@@ -146,11 +192,15 @@ export async function renderEjercicios(contenedor) {
 
     const selectTipo = document.createElement('select');
     selectTipo.className = 'filtros__selectorTipo';
+    const opTodosTipo = document.createElement('option');
+    opTodosTipo.value = '';
+    opTodosTipo.textContent = 'Todos';
+    opTodosTipo.selected = true;
+    selectTipo.appendChild(opTodosTipo);
     const opTipo = document.createElement('option');
     opTipo.value = '';
     opTipo.textContent = 'Seleccionar tipo...';
     opTipo.disabled = true;
-    opTipo.selected = true;
     opTipo.hidden = true;
     selectTipo.appendChild(opTipo);
     Object.entries(etiquetas.category || {}).forEach(([valor, texto]) => {
@@ -221,8 +271,7 @@ export async function renderEjercicios(contenedor) {
         try {
             const rutinas = await obtenerRutinasPorUsuario(usuario.id);
             renderRutinasPeso(rutinas);
-        } catch (error) {
-            console.error('Error cargando rutinas:', error);
+        } catch {
             rutinasContainer.innerHTML = '<p class="peso__error">No se pudieron cargar las rutinas</p>';
         }
     }
@@ -358,8 +407,7 @@ export async function renderEjercicios(contenedor) {
                 }
             });
 
-        } catch (error) {
-            console.error('Error cargando formulario:', error);
+        } catch {
             alert('No se pudo cargar el formulario');
         }
     }
@@ -541,8 +589,17 @@ export async function renderEjercicios(contenedor) {
         const usuario = JSON.parse(sessionStorage.getItem('usuario'));
         if (!usuario) return;
 
-        const rutina = await obtenerRutinaPorId(rutinaId);
-        if (!rutina) return;
+        let rutina;
+        try {
+            rutina = await obtenerRutinaPorId(rutinaId);
+        } catch {
+            alert('No se pudo cargar la rutina. Inténtalo de nuevo.');
+            return;
+        }
+        if (!rutina) {
+            alert('No se encontró la rutina. Vuelve a intentarlo.');
+            return;
+        }
 
         const ejerciciosActualizados = [...rutina.ejercicios];
         const ejerciciosForms = form.querySelectorAll('.peso__ejercicio-form');
@@ -616,8 +673,7 @@ export async function renderEjercicios(contenedor) {
             if (pesosFormContainer.style.display === 'none') {
                 return;
             }
-        } catch (error) {
-            console.error('Error guardando pesos:', error);
+        } catch {
             alert('No se pudieron guardar los pesos');
         }
     }
@@ -632,9 +688,14 @@ export async function renderEjercicios(contenedor) {
     const detalle = document.createElement('section');
     detalle.className = 'detalle';
     detalle.style.visibility = 'hidden';
+    detalle.setAttribute('aria-hidden', 'true');
     const modalDetalle = document.createElement('article');
     modalDetalle.className = 'detalle__modal';
     detalle.appendChild(modalDetalle);
+
+    detalle.addEventListener('click', (e) => {
+        if (e.target === detalle) ocultarDetalle();
+    });
 
     // ---------- Modal selector de rutinas ----------
     const modalRutinas = document.createElement('section');
@@ -741,7 +802,7 @@ export async function renderEjercicios(contenedor) {
         ul.appendChild(fragment);
     }
 
-    async function cargarEjercicios() {
+    async function aplicarFiltros() {
         if (cargando) {
             return;
         }
@@ -752,6 +813,7 @@ export async function renderEjercicios(contenedor) {
             const todos = await obtenerEjercicios();
             const grupo = selectGrupo.value;
             const tipo = selectTipo.value;
+            const texto = inputBuscador.value.trim().toLowerCase();
             let filtrados = todos;
             if (grupo) {
                 filtrados = filtrados.filter((e) => e.body_part === grupo);
@@ -759,12 +821,16 @@ export async function renderEjercicios(contenedor) {
             if (tipo) {
                 filtrados = filtrados.filter((e) => e.category === tipo);
             }
+            if (texto) {
+                filtrados = filtrados.filter((e) =>
+                    e.name.toLowerCase().includes(texto)
+                );
+            }
             if (cancelada) return;
             renderLista(filtrados);
-        } catch (error) {
+        } catch {
             if (cancelada) return;
             mostrarEstado('No se pudieron cargar los ejercicios');
-            console.error(error);
         } finally {
             cargando = false;
         }
@@ -806,11 +872,13 @@ export async function renderEjercicios(contenedor) {
         modalDetalle.appendChild(creditoEnlace);
         modalDetalle.appendChild(btnAnadirModal);
         detalle.style.visibility = 'visible';
+        detalle.setAttribute('aria-hidden', 'false');
         btnVolver.style.display = 'block';
     }
 
     function ocultarDetalle() {
         detalle.style.visibility = 'hidden';
+        detalle.setAttribute('aria-hidden', 'true');
         btnVolver.style.display = 'none';
     }
 
@@ -858,8 +926,8 @@ export async function renderEjercicios(contenedor) {
                     modalSelect.appendChild(opt);
                 });
             }
-        } catch (error) {
-            console.error('Error cargando select:', error);
+        } catch {
+            // fallo silencioso al cargar el select
         }
     }
 
@@ -897,8 +965,7 @@ export async function renderEjercicios(contenedor) {
                 });
                 await añadirEjercicioARutina(nuevaRutina.id);
                 cerrarModalRutinas();
-            } catch (error) {
-                console.error('Error creando rutina:', error);
+            } catch {
                 modalError.textContent = 'No se pudo crear la rutina';
                 modalError.hidden = false;
             }
@@ -912,8 +979,7 @@ export async function renderEjercicios(contenedor) {
             try {
                 await añadirEjercicioARutina(rutinaId);
                 cerrarModalRutinas();
-            } catch (error) {
-                console.error('Error añadiendo a rutina:', error);
+            } catch {
                 modalError.textContent = 'No se pudo añadir a la rutina';
                 modalError.hidden = false;
             }
@@ -947,26 +1013,12 @@ export async function renderEjercicios(contenedor) {
     }
 
     btnVolver.addEventListener('click', ocultarDetalle);
-    btnFiltrar.addEventListener('click', cargarEjercicios);
+    btnFiltrar.addEventListener('click', aplicarFiltros);
+    selectGrupo.addEventListener('change', aplicarFiltros);
+    selectTipo.addEventListener('change', aplicarFiltros);
 
-    inputBuscador.addEventListener('blur', async () => {
-        const texto = inputBuscador.value.trim().toLowerCase();
-        if (!texto) {
-            cargarEjercicios();
-            return;
-        }
-        limpiarLista();
-        try {
-        const todos = await obtenerEjercicios();
-        const encontrados = todos.filter((e) =>
-            e.name.toLowerCase().includes(texto)
-        );
-            if (cancelada) return;
-            renderLista(encontrados);
-        } catch {
-            if (cancelada) return;
-            mostrarEstado('No se pudo buscar');
-        }
+    inputBuscador.addEventListener('input', async () => {
+        aplicarFiltros();
     });
 
     btnCancelar.addEventListener('click', cerrarModalRutinas);
@@ -986,12 +1038,18 @@ export async function renderEjercicios(contenedor) {
         }
     });
 
-    await cargarEjercicios();
+    function onRutinaActualizadaPesos() {
+        cargarRutinasPeso();
+    }
+    document.addEventListener('rutina-actualizada', onRutinaActualizadaPesos);
+
+    await aplicarFiltros();
 
     return {
         destruir() {
             cancelada = true;
             pesosFormContainer.remove();
+            document.removeEventListener('rutina-actualizada', onRutinaActualizadaPesos);
             destroyUI();
         }
     };

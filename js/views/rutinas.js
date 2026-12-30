@@ -1,4 +1,4 @@
-import { obtenerRutinasPorUsuario, crearRutina, obtenerRutinaPorId, borrarEjercicioDeRutina, borrarRutina } from '../almacen.js';
+import { obtenerRutinasPorUsuario, crearRutina, obtenerRutinaPorId, borrarEjercicioDeRutina, borrarRutina, mensajeDeRed } from '../almacen.js';
 import { implementarMusculos, mostrar, setRutinaObjetivo, init as initUI, destroy as destroyUI } from '../ui.js';
 import { obtenerEjercicioPorId, rutaImagen } from '../repdb.js';
 
@@ -133,16 +133,9 @@ export async function renderRutinas(contenedor) {
             await mostrarDetalleRutina(nuevaRutina.id);
             setRutinaObjetivo(nuevaRutina.id);
 
-            if (typeof implementarMusculos === 'function') {
-                mostrar();
-                implementarMusculos();
-                const selectTipo = document.querySelector('.filtros__selectorTipo');
-                if (selectTipo) {
-                    selectTipo.value = tipo;
-                }
-            }
-        } catch (error) {
-            console.error('Error creando rutina por tipo:', error);
+            mostrar();
+            implementarMusculos();
+        } catch {
             cargarRutinas();
         }
     }
@@ -156,13 +149,22 @@ export async function renderRutinas(contenedor) {
 
     await handleNuevaRutinaTipo();
 
+    function mostrarCargando() {
+        rutinaActual.innerHTML = '<p class="rutinas__cargando">Cargando rutinas…</p>';
+    }
+
+    function mostrarErrorRutinas(mensaje) {
+        rutinaActual.innerHTML = `<p class="rutinas__error">${mensaje}</p>`;
+    }
+
     async function cargarRutinas() {
+        mostrarCargando();
         try {
             const rutinas = await obtenerRutinasPorUsuario(usuario.id);
             renderListaRutinas(rutinas);
         } catch (error) {
-            console.error('Error cargando rutinas:', error);
-            rutinaActual.innerHTML = '<p class="rutinas__error">No se pudieron cargar las rutinas</p>';
+            const mensajeRed = mensajeDeRed(error);
+            mostrarErrorRutinas(mensajeRed || 'No se pudieron cargar las rutinas');
         }
     }
 
@@ -219,8 +221,7 @@ export async function renderRutinas(contenedor) {
                         try {
                             await borrarRutina(rutina.id);
                             cargarRutinas();
-                        } catch (err) {
-                            console.error('Error eliminando rutina:', err);
+                        } catch {
                             alert('No se pudo eliminar la rutina');
                         }
                     }
@@ -258,8 +259,7 @@ export async function renderRutinas(contenedor) {
                 modoCrear = false;
                 await cargarRutinas();
                 await mostrarDetalleRutina(nuevaRutina.id);
-            } catch (error) {
-                console.error('Error creando rutina:', error);
+            } catch {
                 alert('No se pudo crear la rutina');
             }
         });
@@ -281,8 +281,8 @@ export async function renderRutinas(contenedor) {
             rutinaSeleccionadaId = rutinaId;
             setRutinaObjetivo(rutinaId);
             renderEjerciciosRutina(rutina.nombre, rutina.ejercicios || []);
-        } catch (error) {
-            console.error('Error cargando detalle:', error);
+        } catch {
+            rutinaActual.innerHTML = '<p class="rutinas__error">No se pudo cargar la rutina</p>';
         }
     }
 
@@ -374,9 +374,7 @@ export async function renderRutinas(contenedor) {
                         await borrarEjercicioDeRutina(rutinaSeleccionadaId, index);
                         const rutinaActualizada = await obtenerRutinaPorId(rutinaSeleccionadaId);
                         renderEjerciciosRutina(rutinaActualizada.nombre, rutinaActualizada.ejercicios || []);
-                        await cargarRutinas();
-                    } catch (err) {
-                        console.error('Error eliminando ejercicio:', err);
+                    } catch {
                         alert('No se pudo eliminar el ejercicio');
                     }
                 }

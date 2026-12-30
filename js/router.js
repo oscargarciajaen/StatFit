@@ -83,8 +83,7 @@ export class Router {
 
         try {
             this.vistaActual = await view(this.contenedor, params);
-        } catch (error) {
-            console.error('Error montando vista:', error);
+        } catch {
             this._mostrarError('No se pudo cargar la vista. Inténtalo de nuevo.');
             return;
         }

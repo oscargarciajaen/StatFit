@@ -346,11 +346,13 @@ export async function iniciarSesion({ email, password }) {
 }
 
 /**
- * Cierra la sesión eliminando el token de sessionStorage.
+ * Cierra la sesión eliminando el token y los datos de sesión sensibles.
  */
 export function cerrarSesion() {
     eliminarToken();
     sessionStorage.removeItem('usuario');
+    sessionStorage.removeItem('caloriasConsumidas');
+    sessionStorage.removeItem('caloriasGastadas');
 }
 
 /**
@@ -359,6 +361,8 @@ export function cerrarSesion() {
 export function limpiarSesion() {
     eliminarToken();
     sessionStorage.removeItem('usuario');
+    sessionStorage.removeItem('caloriasConsumidas');
+    sessionStorage.removeItem('caloriasGastadas');
 }
 
 /**
@@ -383,4 +387,16 @@ export async function fetchConAuth(input, opts = {}) {
  */
 export function obtenerTokenSesion() {
     return obtenerToken();
+}
+
+/**
+ * Detecta si el error es de red (sin conexión) y devuelve un mensaje en español.
+ * @param {Error} error - Error capturado del fetch.
+ * @returns {string|null} Mensaje en español si es error de red, null en otro caso.
+ */
+export function mensajeDeRed(error) {
+    if (error instanceof TypeError && /failed to fetch|network/i.test(error.message)) {
+        return 'Sin conexión a internet. Comprueba la red e inténtalo de nuevo.';
+    }
+    return null;
 }

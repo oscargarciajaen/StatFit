@@ -115,7 +115,7 @@ export function validarNumero(campo) {
     if (campo.validity && campo.validity.badInput) {
         return "Solo se permiten números"
     }
-    if (texto !== "" && !/^\d+$/.test(texto)) {
+    if (texto !== "" && !/^\d+(\.\d+)?$/.test(texto)) {
         return "Solo se permiten números"
     }
     return null

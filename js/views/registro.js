@@ -67,8 +67,7 @@ export async function renderRegistro(contenedor) {
     `;
 
     const { validarNombre, validarCorreo, validarContraseña, validarContraseñaConfirmacion, validarFecha } = await import('../validacion.js');
-    const { registrarUsuario, cargarAyuda } = await import('../almacen.js');
-
+    const { registrarUsuario, cargarAyuda, mensajeDeRed } = await import('../almacen.js');
     const textoAyuda = contenedor.querySelector("#texto-ayuda");
     const nombre = contenedor.querySelector("#nombre");
     const correo = contenedor.querySelector("#correo");
@@ -362,8 +361,8 @@ export async function renderRegistro(contenedor) {
                     location.hash = returnTo;
                 }, 1000);
             } catch (error) {
-                console.error('Error registrando:', error);
-                alert(error.message || 'No se pudo registrar el usuario');
+                const mensajeRed = mensajeDeRed(error);
+                alert(mensajeRed || error.message || 'No se pudo registrar el usuario');
             } finally {
                 boton.disabled = false;
                 boton.textContent = "Registrarse";
@@ -389,9 +388,8 @@ export async function renderRegistro(contenedor) {
         try {
             const texto = await cargarAyuda('ayuda.txt');
             textoAyuda.textContent = texto;
-        } catch (error) {
+        } catch {
             textoAyuda.textContent = 'No se pudo cargar la ayuda.';
-            console.error(error);
         }
     }
 

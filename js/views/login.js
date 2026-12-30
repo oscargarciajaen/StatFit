@@ -42,7 +42,7 @@ export async function renderLogin(contenedor) {
     `;
 
     const { validarNombre, validarCorreo } = await import('../validacion.js');
-    const { iniciarSesion } = await import('../almacen.js');
+    const { iniciarSesion, mensajeDeRed } = await import('../almacen.js');
 
     const formulario = contenedor.querySelector(".formulario--login");
     const nombre = contenedor.querySelector("#nombre");
@@ -168,10 +168,10 @@ export async function renderLogin(contenedor) {
                     location.hash = returnTo;
                 }, 1000);
             } catch (error) {
+                const mensajeRed = mensajeDeRed(error);
                 errorLogin.hidden = false;
-                errorLogin.textContent = error.message || "Usuario o correo incorrectos";
+                errorLogin.textContent = mensajeRed || error.message || "Usuario o correo incorrectos";
                 exitoLogin.hidden = true;
-                console.error(error);
             } finally {
                 boton.disabled = false;
                 boton.textContent = "Iniciar sesión";

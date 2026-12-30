@@ -61,6 +61,7 @@ function ponerX(funcion) {
     const x = document.createElement("p");
     x.textContent = "X";
     x.className = "detalle__botonVolver";
+    x.addEventListener("mousedown", (e) => e.preventDefault());
     x.addEventListener("click", () => {
         const inputExistente = listadoOculto.querySelector(".buscador__campo");
         if (inputExistente) inputExistente.value = "";
@@ -142,8 +143,7 @@ async function anadirEjercicioARutina(element) {
         await actualizarRutina(rutinaId, { ejercicios });
         document.dispatchEvent(new CustomEvent('rutina-actualizada', { detail: { rutinaId } }));
         return 'anadido';
-    } catch (error) {
-        console.error('Error añadiendo ejercicio:', error);
+    } catch {
         alert('No se pudo añadir el ejercicio');
         return null;
     }
@@ -322,9 +322,8 @@ export async function implementarMusculos() {
         listadoOculto.appendChild(grupo);
     });
 
-    inputBuscador.addEventListener("blur", async () => {
+    async function buscarPorTexto() {
         const texto = inputBuscador.value.trim().toLowerCase();
-
         if (texto === "") {
             return;
         }
@@ -352,6 +351,23 @@ export async function implementarMusculos() {
             mostrarError(grupoSec);
             listadoOculto.appendChild(grupoSec);
         }
+    }
+
+    inputBuscador.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            buscarPorTexto();
+        }
+    });
+
+    inputBuscador.addEventListener("blur", (e) => {
+        const destino = e.relatedTarget;
+        const esBoton = destino instanceof Element &&
+            destino.closest(".filtros__boton, .detalle__botonVolver") !== null;
+        if (esBoton) {
+            return;
+        }
+        buscarPorTexto();
     });
 }
 

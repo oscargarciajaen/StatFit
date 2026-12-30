@@ -2,7 +2,8 @@ const PARES = [
     { oscuro: "calisteniaOscuro.png", claro: "calisteniaClaro.png" },
     { oscuro: "casaOscuro.png", claro: "casaClaro.png" },
     { oscuro: "gimnasioOscuro.png", claro: "gimnasio_Claro.png" },
-    { oscuro: "iconoSesion.png", claro: "inicioSesionClaro.png" }
+    { oscuro: "iconoSesion.png", claro: "inicioSesionClaro.png" },
+    { oscuro: "torsoOscuro.png", claro: "torso_light.png" }
 ];
 
 function cambiarImagenes(de, a) {

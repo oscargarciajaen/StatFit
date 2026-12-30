@@ -127,11 +127,10 @@ boton.addEventListener("click", async (e) => {
             sessionStorage.setItem("usuario", JSON.stringify(usuario))
             mostrarUsuarioSesion(usuario)
             vaciarFormulario()
-        } catch (error) {
+        } catch {
             errorAcceso.hidden = false
             errorAcceso.textContent = "No se pudo comprobar el acceso"
             exitoAcceso.hidden = true
-            console.error(error)
         }
     }
 })
