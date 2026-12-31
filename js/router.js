@@ -3,6 +3,7 @@ export class Router {
         this.contenedor = document.getElementById(contenedorId);
         this.rutas = new Map();
         this.vistaActual = null;
+        this._generacion = 0;
     }
 
     register(path, view, opciones = {}) {
@@ -30,6 +31,11 @@ export class Router {
     }
 
     async _renderizar() {
+        // Cada navegación incrementa la generación; las monturas viejas la
+        // detectan al terminar y se descartan sin tocar el DOM visible.
+        this._generacion += 1;
+        const generacion = this._generacion;
+
         let hash = location.hash.replace('#', '') || '/';
         const [ruta] = hash.split('?');
 
@@ -55,7 +61,7 @@ export class Router {
         if (!rutaEncontrada) {
             const info404 = this.rutas.get('*');
             if (info404) {
-                await this._montar(info404.view, {});
+                await this._montar(info404.view, {}, generacion);
             } else {
                 this.contenedor.innerHTML = '<h1>404 - Página no encontrada</h1>';
             }
@@ -71,22 +77,47 @@ export class Router {
             }
         }
 
-        await this._montar(rutaEncontrada.view, params);
+        await this._montar(rutaEncontrada.view, params, generacion);
     }
 
-    async _montar(view, params) {
+    /**
+     * Monta una vista en un div temporal y, si sigue siendo la navegación
+     * vigente, mueve su contenido al contenedor real.
+     * @param {Function} view Función que pinta la vista en el contenedor recibido.
+     * @param {Object} params Parámetros de la ruta.
+     * @param {number} generacion Número de navegación al empezar el montaje.
+     */
+    async _montar(view, params, generacion) {
         if (this.vistaActual && this.vistaActual.destruir) {
             this.vistaActual.destruir();
         }
+        this.vistaActual = null;
         this.contenedor.innerHTML = '';
         this._mostrarCargando();
 
+        const temporal = document.createElement('div');
+        let instancia;
+
         try {
-            this.vistaActual = await view(this.contenedor, params);
+            instancia = await view(temporal, params);
         } catch {
-            this._mostrarError('No se pudo cargar la vista. Inténtalo de nuevo.');
+            if (generacion === this._generacion) {
+                this._mostrarError('No se pudo cargar la vista. Inténtalo de nuevo.');
+            }
             return;
         }
+
+        if (generacion !== this._generacion) {
+            // Vista obsoleta: se limpia (escuchadores, nodos del body)
+            // sin escribir en el DOM visible.
+            if (instancia && instancia.destruir) {
+                instancia.destruir();
+            }
+            return;
+        }
+
+        this.vistaActual = instancia;
+        this.contenedor.replaceChildren(...temporal.childNodes);
 
         if (window.actualizarImagenesTema) {
             const tema = document.documentElement.getAttribute('data-theme') || 'claro';

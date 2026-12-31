@@ -4,6 +4,7 @@ import { obtenerEjercicios, obtenerEtiquetas, rutaImagen } from "./repdb.js";
 let listadoOculto = document.querySelector('.rutina__listado');
 let detalles = document.querySelector('.detalle');
 let card = document.querySelector('.detalle__modal');
+let contenedorActual = null;
 let rutinaObjetivoId = null;
 
 export function setRutinaObjetivo(id) {
@@ -18,12 +19,22 @@ export function init(contenedor) {
     if (!contenedor) {
         return;
     }
+    contenedorActual = contenedor;
     listadoOculto = contenedor.querySelector('.rutina__listado');
     detalles = contenedor.querySelector('.detalle');
     card = contenedor.querySelector('.detalle__modal');
 }
 
-export function destroy() {
+/**
+ * Libera las referencias de ui.js solo si siguen perteneciendo a ese
+ * contenedor: una vista obsoleta no debe pisar las de la vista actual.
+ * @param {HTMLElement} contenedor Contenedor de la vista que se destruye.
+ */
+export function destroy(contenedor) {
+    if (contenedor !== contenedorActual) {
+        return;
+    }
+    contenedorActual = null;
     listadoOculto = null;
     detalles = null;
     card = null;

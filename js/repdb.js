@@ -1,4 +1,4 @@
-const RUTA_JSON = '/public/repdb-free/free.es.json';
+const RUTA_JSON = 'public/repdb-free/free.es.json';
 
 let datos = null;
 
@@ -57,5 +57,5 @@ export function rutaImagen(ejercicio) {
         return undefined;
     }
     const variante = variantes[0];
-    return `/public/repdb-free/images/flat/${ejercicio.id}-${variante}.webp`;
+    return `public/repdb-free/images/flat/${ejercicio.id}-${variante}.webp`;
 }

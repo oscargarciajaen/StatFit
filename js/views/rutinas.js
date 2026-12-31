@@ -236,7 +236,7 @@ export async function renderRutinas(contenedor) {
         const form = document.createElement('form');
         form.className = 'rutina__formulario-nueva';
         form.innerHTML = `
-            <input type="text" class="rutina__input-nombre" placeholder="Nombre de la rutina" maxlength="40" required autofocus>
+            <input type="text" class="rutina__input-nombre" placeholder="Nombre de la rutina" maxlength="40" required>
             <section class="rutina__form-acciones">
                 <button type="submit" class="rutina__btn-aceptar">Añadir</button>
                 <button type="button" class="rutina__btn-cancelar">Cancelar</button>
@@ -392,7 +392,7 @@ export async function renderRutinas(contenedor) {
 
     return {
         destruir() {
-            destroyUI();
+            destroyUI(contenedor);
             document.removeEventListener('rutina-actualizada', onRutinaActualizada);
             document.removeEventListener('keydown', onKeyDown);
         }

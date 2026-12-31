@@ -140,6 +140,9 @@ export async function renderCalorias(contenedor) {
     const selectFrecuencia = contenedor.querySelector('[name="frecuencia"]');
     const selectObjetivo = contenedor.querySelector('[name="objetivo"]');
     const spanResultado = contenedor.querySelector('.resultado__numero');
+    const inputPeso = contenedor.querySelector('[name="peso"]');
+    const inputAltura = contenedor.querySelector('[name="altura"]');
+    const inputEdad = contenedor.querySelector('[name="edad"]');
 
     const factoresActividad = {
         'Sedentario': 1.2,
@@ -167,13 +170,9 @@ export async function renderCalorias(contenedor) {
 
     // Pre-rellenar formulario si hay datos guardados en el usuario
     if (usuario) {
-        const pesoInput = contenedor.querySelector('[name="peso"]');
-        const alturaInput = contenedor.querySelector('[name="altura"]');
-        const edadInput = contenedor.querySelector('[name="edad"]');
-
-        if (usuario.peso) pesoInput.value = usuario.peso;
-        if (usuario.altura) alturaInput.value = usuario.altura;
-        if (usuario.edad) edadInput.value = usuario.edad;
+        if (usuario.peso) inputPeso.value = usuario.peso;
+        if (usuario.altura) inputAltura.value = usuario.altura;
+        if (usuario.edad) inputEdad.value = usuario.edad;
         if (usuario.sexo) selectSexo.value = usuario.sexo;
         if (usuario.frecuencia) selectFrecuencia.value = usuario.frecuencia;
         if (usuario.objetivo) selectObjetivo.value = usuario.objetivo;
@@ -198,9 +197,9 @@ export async function renderCalorias(contenedor) {
     }
 
     function calcularTDEE() {
-        const peso = parseFloat(contenedor.querySelector('[name="peso"]').value);
-        const altura = parseFloat(contenedor.querySelector('[name="altura"]').value);
-        const edad = parseFloat(contenedor.querySelector('[name="edad"]').value);
+        const peso = parseFloat(inputPeso.value);
+        const altura = parseFloat(inputAltura.value);
+        const edad = parseFloat(inputEdad.value);
         const sexo = selectSexo.value;
         const frecuencia = selectFrecuencia.value;
         const objetivo = selectObjetivo.value;

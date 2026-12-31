@@ -22,9 +22,30 @@ router.register('/login', renderLogin);
 router.register('/calorias', renderCalorias);
 router.register('/perfil', renderPerfil, { requiereSesion: true });
 
-router.register('*', () => {
-    const contenedor = document.getElementById('app');
-    contenedor.innerHTML = '<h1>404 - Página no encontrada</h1>';
+router.register('*', (contenedor) => {
+    const seccion = document.createElement('section');
+    seccion.className = 'error404';
+
+    const titulo = document.createElement('h1');
+    titulo.className = 'error404__titulo';
+    titulo.textContent = '404';
+
+    const mensaje = document.createElement('p');
+    mensaje.className = 'error404__mensaje';
+    mensaje.textContent = 'Página no encontrada';
+
+    const ayuda = document.createElement('p');
+    ayuda.className = 'error404__ayuda';
+    ayuda.textContent = 'La dirección no existe o se ha movido. ¡Vuelve al entrenamiento!';
+
+    const enlace = document.createElement('a');
+    enlace.className = 'error404__boton';
+    enlace.href = '#/';
+    enlace.textContent = 'Volver al inicio';
+
+    seccion.append(titulo, mensaje, ayuda, enlace);
+    contenedor.appendChild(seccion);
+
     return { destruir() {} };
 });
 

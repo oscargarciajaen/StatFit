@@ -10,11 +10,6 @@ export async function renderLogin(contenedor) {
                     </header>
 
                     <article class="formulario__grupo">
-                        <label class="formulario__etiqueta" for="nombre">Nombre Usuario</label>
-                        <input class="formulario__campo" type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Garcia" minlength="4" maxlength="10" required>
-                    </article>
-
-                    <article class="formulario__grupo">
                         <label class="formulario__etiqueta" for="correo">Correo</label>
                         <input class="formulario__campo" type="email" id="correo" name="correo" aria-label="Correo electrónico" placeholder="Ej. carlosgarcia@gmail.com" required>
                     </article>
@@ -41,11 +36,10 @@ export async function renderLogin(contenedor) {
         </section>
     `;
 
-    const { validarNombre, validarCorreo } = await import('../validacion.js');
+    const { validarCorreo } = await import('../validacion.js');
     const { iniciarSesion, mensajeDeRed } = await import('../almacen.js');
 
     const formulario = contenedor.querySelector(".formulario--login");
-    const nombre = contenedor.querySelector("#nombre");
     const correo = contenedor.querySelector("#correo");
     const password = contenedor.querySelector("#password");
     const btnMostrarPassword = contenedor.querySelector(".formulario__btnMostrar");
@@ -58,45 +52,6 @@ export async function renderLogin(contenedor) {
     });
     const errorLogin = contenedor.querySelector(".formulario__error");
     const exitoLogin = contenedor.querySelector(".formulario__exito");
-
-    nombre.addEventListener("blur", () => {
-        nombre.dataset.tocado = "true";
-        const error = validarNombre(nombre);
-        if (error !== null) {
-            mostrarErrorNombre(error);
-        } else {
-            limpiarErrorNombre();
-        }
-    });
-
-    nombre.addEventListener("input", () => {
-        if (nombre.dataset.tocado === "true") {
-            const error = validarNombre(nombre);
-            if (error !== null) {
-                mostrarErrorNombre(error);
-            } else {
-                limpiarErrorNombre();
-            }
-        }
-    });
-
-    function mostrarErrorNombre(error) {
-        limpiarErrorNombre();
-        const grupo = nombre.parentElement;
-        const p = document.createElement("p");
-        p.className = "grupo__error";
-        p.textContent = error;
-        grupo.appendChild(p);
-        nombre.setAttribute("aria-invalid", "true");
-    }
-
-    function limpiarErrorNombre() {
-        const grupo = nombre.parentElement;
-        while (grupo.querySelector("p")) {
-            grupo.removeChild(grupo.lastChild);
-        }
-        nombre.removeAttribute("aria-invalid");
-    }
 
     correo.addEventListener("blur", () => {
         correo.dataset.tocado = "true";
@@ -140,13 +95,10 @@ export async function renderLogin(contenedor) {
     async function manejarLogin(e) {
         e.preventDefault();
 
-        const errorNombre = validarNombre(nombre);
-        errorNombre !== null ? mostrarErrorNombre(errorNombre) : limpiarErrorNombre();
-
         const errorCorreo = validarCorreo(correo);
         errorCorreo !== null ? mostrarErrorCorreo(errorCorreo) : limpiarErrorCorreo();
 
-        if (errorNombre === null && errorCorreo === null) {
+        if (errorCorreo === null) {
             boton.disabled = true;
             boton.textContent = "Accediendo...";
             errorLogin.hidden = true;
@@ -170,7 +122,7 @@ export async function renderLogin(contenedor) {
             } catch (error) {
                 const mensajeRed = mensajeDeRed(error);
                 errorLogin.hidden = false;
-                errorLogin.textContent = mensajeRed || error.message || "Usuario o correo incorrectos";
+                errorLogin.textContent = mensajeRed || error.message || "Correo o contraseña incorrectos";
                 exitoLogin.hidden = true;
             } finally {
                 boton.disabled = false;
@@ -183,12 +135,9 @@ export async function renderLogin(contenedor) {
     formulario.addEventListener("submit", manejarLogin);
 
     function vaciarFormulario() {
-        nombre.value = "";
         correo.value = "";
         password.value = "";
-        nombre.dataset.tocado = "false";
         correo.dataset.tocado = "false";
-        limpiarErrorNombre();
         limpiarErrorCorreo();
     }
 

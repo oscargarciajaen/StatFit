@@ -1,0 +1,76 @@
+@use "../../tools/mixins" as *;
+
+// Página 404: tarjeta centrada con los colores de las tarjetas de ejercicio.
+.error404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--space-md), 36rem);
+  min-height: 24rem;
+  margin: var(--space-2xl) auto;
+  padding: var(--space-2xl);
+  border: 0.1rem solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-on-surface);
+  box-shadow: var(--shadow-lg);
+  font-family: var(--font-family-base);
+  text-align: center;
+}
+
+.error404__titulo {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: calc(var(--font-size-4xl) * 1.6);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-none);
+  letter-spacing: 0.05em;
+}
+
+.error404__mensaje {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.error404__ayuda {
+  margin: 0;
+  max-width: 24rem;
+  color: #FFFFFF;
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-base);
+  opacity: 0.8;
+}
+
+.error404__boton {
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-2xl);
+  border: 0.1rem solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary);
+  color: #14213D;
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+  transition: background-color var(--transition-base), color var(--transition-base);
+
+  &:hover,
+  &:focus-visible {
+    background-color: transparent;
+    color: var(--color-primary);
+  }
+}
+
+@include until($bp-md) {
+  .error404 {
+    min-height: 20rem;
+    margin: var(--space-xl) auto;
+    padding: var(--space-xl) var(--space-md);
+  }
+
+  .error404__titulo {
+    font-size: var(--font-size-4xl);
+  }
+}

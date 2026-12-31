@@ -138,7 +138,7 @@ export async function renderEjercicios(contenedor) {
         if (!usuario) return;
         try {
             const misRutinas = await obtenerRutinasPorUsuario(usuario.id);
-            contenedor.querySelectorAll('.tipos__tarjeta').forEach((tarjeta) => {
+            rutinas.querySelectorAll('.tipos__tarjeta').forEach((tarjeta) => {
                 const nombre = tarjeta.dataset.nombre;
                 if (misRutinas.some(r => r.nombre === nombre)) {
                     marcarTarjetaCreada(tarjeta);
@@ -1050,7 +1050,7 @@ export async function renderEjercicios(contenedor) {
             cancelada = true;
             pesosFormContainer.remove();
             document.removeEventListener('rutina-actualizada', onRutinaActualizadaPesos);
-            destroyUI();
+            destroyUI(contenedor);
         }
     };
 }
