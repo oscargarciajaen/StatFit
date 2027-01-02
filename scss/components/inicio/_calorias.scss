@@ -187,7 +187,7 @@
 
 @include until($bp-md) {
   .calorias {
-    height: calc(100dvh - 7rem);
+    height: auto;
     min-height: 0;
     margin-top: var(--space-xs);
     margin-bottom: var(--space-xs);
@@ -205,21 +205,14 @@
       gap: var(--space-xs);
     }
 
-    &__cuerpo {
-      flex: 1.3 1 0;
-    }
-
     &__datos {
-      flex: 1 1 0;
       justify-content: center;
     }
   }
 
   .cuerpo__figura {
-    width: auto;
+    width: 9rem;
     max-width: 45%;
-    flex: 1 1 0;
-    min-height: 0;
     object-fit: contain;
   }
 
@@ -248,7 +241,7 @@
 }
 
 // Escritorio: acerca las secciones a la cabecera (solo si hay altura suficiente)
-@media (min-width: 48rem) and (min-height: 50rem) {
+@media (min-width: 48.0625rem) and (min-height: 50rem) {
   .calorias {
     position: relative;
     top: -4rem;

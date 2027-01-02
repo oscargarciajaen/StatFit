@@ -30,13 +30,17 @@ export async function renderContacto(contenedor) {
                     </article>
 
                     <article class="formulario__grupo">
-                        <label class="formulario__etiqueta" for="motivo">Motivo de consulta</label>
+                        <label class="formulario__etiqueta" for="motivo">Tipo de error</label>
                         <select class="formulario__campo formulario__campo--seleccion" id="motivo" name="motivo" required ${estaLogueado ? '' : 'disabled'}>
-                            <option value="" disabled selected>Selecciona un motivo...</option>
-                            <option value="rutina">Duda sobre una rutina o ejercicio</option>
-                            <option value="calorias">Error en el cálculo de calorías</option>
-                            <option value="proponer">Proponer un nuevo ejercicio</option>
-                            <option value="cuenta">Incidencia con mi cuenta</option>
+                            <option value="" disabled selected>Selecciona un error...</option>
+                            <option value="sesion">No puedo iniciar sesión o se me cierra</option>
+                            <option value="rutina">Fallo al crear o guardar una rutina</option>
+                            <option value="ejercicios">Un ejercicio o su imagen no carga o está mal</option>
+                            <option value="calorias">El cálculo de calorías no es correcto</option>
+                            <option value="visual">Algo se ve mal en la pantalla</option>
+                            <option value="pesos">Los pesos no se guardan o no se ven</option>
+                            <option value="otro-error">Otro error</option>
+                            <option value="otro">Otro motivo</option>
                         </select>
                     </article>
 
@@ -45,10 +49,10 @@ export async function renderContacto(contenedor) {
                             <label class="formulario__etiqueta" for="mensaje">Mensaje</label>
                             <span class="formulario__contador">0 / 300</span>
                         </header>
-                        <textarea class="formulario__campo formulario__campo--areaTexto" id="mensaje" name="mensaje" rows="4" minlength="15" maxlength="300" placeholder="Cuéntanos en qué podemos ayudarte..." required ${estaLogueado ? '' : 'disabled'}></textarea>
+                        <textarea class="formulario__campo formulario__campo--areaTexto" id="mensaje" name="mensaje" rows="4" minlength="15" maxlength="300" placeholder="Cuéntanos qué ha fallado y qué estabas haciendo..." required ${estaLogueado ? '' : 'disabled'}></textarea>
                     </article>
 
-                    ${estaLogueado ? '<button class="formulario__boton" type="submit">Enviar mensaje</button>' : ''}
+                    ${estaLogueado ? '<button class="formulario__boton" type="submit">Reportar error</button>' : ''}
                     <p class="formulario__error-mensaje" hidden></p>
                 </form>
         </section>

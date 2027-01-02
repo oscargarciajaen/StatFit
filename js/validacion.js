@@ -90,7 +90,7 @@ export function validarTelefono(telefono, prefieroLlamada) {
 
 export function validarMotivo(motivo) {
     if (motivo.required && motivo.value === "") {
-        return "Selecciona un motivo de consulta"
+        return "Selecciona un tipo de error"
     }
     return null
 }

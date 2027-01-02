@@ -64,6 +64,11 @@
   }
 }
 
+// El texto corto solo se ve en móvil
+.titulo__textoCorto {
+  display: none;
+}
+
 @include until($bp-md) {
   .inicio {
     margin-top: var(--space-md);
@@ -119,14 +124,6 @@
     margin-right: 0;
     padding: 1.5rem 0;
     gap: var(--space-lg);
-  }
-
-  .tipos__tarjeta {
-    height: 45%;
-    width: 28%;
-    padding: var(--space-xs);
-    gap: 0.4rem;
-    min-height: 9rem;
   }
 
   .tipos__descripcion {

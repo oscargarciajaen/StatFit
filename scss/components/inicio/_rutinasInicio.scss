@@ -83,7 +83,8 @@
     min-height: 0;
   }
 
-  .crearRutina__rutinas {
+  // Selector anidado: la regla base de .crearRutina__rutinas va después en el CSS
+  .seccionEjercicios__crearRutina .crearRutina__rutinas {
     height: auto;
     align-items: stretch;
   }

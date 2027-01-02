@@ -492,6 +492,11 @@
 @media (min-height: 50rem) {
   .formularios--registro > .formularios__registro {
     max-width: 38rem;
+
+    @include until($bp-md) {
+      width: 100%;
+      margin-inline: auto;
+    }
   }
 
   .formulario--registro {
@@ -569,5 +574,60 @@
 
   &[aria-label="Ocultar contraseña"] .formulario__texto--ocultar {
     display: inline;
+  }
+}
+
+// Perfil en móvil: tarjeta a todo el ancho y textos que no se salen
+@include until($bp-md) {
+  .formularios.formularios--perfil {
+    // En columna y con align-items: stretch ocupa el ancho disponible
+    width: auto;
+    max-width: none;
+    max-height: none;
+    margin: var(--space-md);
+    padding: var(--space-xl) var(--space-md);
+    font-size: var(--font-size-md);
+
+    .formularios__registro {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .formulario__logo {
+      width: 5rem;
+      height: 5rem;
+    }
+
+    .formulario__titulo {
+      font-size: var(--font-size-xl);
+    }
+
+    .perfil__info {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-bottom: 0;
+    }
+
+    // Cada dato en su propia caja
+    .perfil__campo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: var(--space-sm) var(--space-md);
+      border: 0.0625rem solid var(--color-primary);
+      border-radius: var(--radius-md);
+      overflow-wrap: anywhere;
+
+      strong {
+        color: var(--color-primary);
+        font-size: var(--font-size-sm);
+      }
+    }
+
+    .formulario__boton {
+      width: 100%;
+    }
   }
 }

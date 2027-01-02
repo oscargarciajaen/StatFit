@@ -96,9 +96,19 @@
   }
 
   @include until($bp-sm) {
+    padding-inline: 0.5rem;
+
+    .navegador__lista {
+      gap: 0.25rem;
+    }
+
     .logo {
-      width: 3rem;
-      height: 3rem;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+
+    .navegador__item {
+      margin: 0 0.1rem;
     }
 
     &__navegador {
@@ -113,9 +123,9 @@
     &__imagenSesionAntigua,
     &__imagenSesion,
     .navegador__imagenSesion {
-      width: 2.5rem;
-      height: 2.5rem;
-      margin-right: var(--space-xl);
+      width: 2rem;
+      height: 2rem;
+      margin-right: 0.25rem;
     }
   }
 }
