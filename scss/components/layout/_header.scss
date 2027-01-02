@@ -16,6 +16,10 @@
     flex-shrink: 0;
   }
 
+  .logo--movil {
+    display: none;
+  }
+
   &__navegador {
     display: flex;
     justify-content: center;
@@ -56,6 +60,14 @@
       width: 3rem;
       height: 3rem;
       margin-left: 0;
+    }
+
+    .logo:not(.logo--movil) {
+      display: none;
+    }
+
+    .logo--movil {
+      display: block;
     }
 
     &__navegador {

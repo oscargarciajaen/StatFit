@@ -1,6 +1,7 @@
 import { obtenerRutinasPorUsuario, obtenerRutinaPorId, actualizarRutina } from '../almacen.js';
 import { init as initUI, destroy as destroyUI } from '../ui.js';
 import { obtenerEjercicios, obtenerEtiquetas, rutaImagen } from '../repdb.js';
+import { obtenerUsuario } from '../sesion.js';
 
 
 
@@ -75,6 +76,7 @@ export async function renderEjercicios(contenedor) {
         tarjeta.className = 'tipos__tarjeta';
         tarjeta.style.cursor = 'pointer';
         tarjeta.tabIndex = 0;
+        tarjeta.setAttribute('role', 'button');
         tarjeta.dataset.tipo = alt.toLowerCase();
         tarjeta.dataset.nombre = nombreMap[alt.toLowerCase()] || alt;
 
@@ -87,7 +89,7 @@ export async function renderEjercicios(contenedor) {
         aviso.textContent = 'La rutina ya está creada';
 
         tarjeta.addEventListener('click', async () => {
-            const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+            const usuario = obtenerUsuario();
             if (!usuario) {
                 alert('Debes estar registrado para crear una rutina. Inicia sesión o regístrate.');
                 return;
@@ -108,6 +110,14 @@ export async function renderEjercicios(contenedor) {
 
             sessionStorage.setItem('nuevaRutinaTipo', alt.toLowerCase());
             location.hash = '#/rutinas';
+        });
+
+        // Intro y Espacio activan la tarjeta igual que el clic
+        tarjeta.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                tarjeta.click();
+            }
         });
 
         const imagen = document.createElement('img');
@@ -134,7 +144,7 @@ export async function renderEjercicios(contenedor) {
     }
 
     async function actualizarTarjetas() {
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         if (!usuario) return;
         try {
             const misRutinas = await obtenerRutinasPorUsuario(usuario.id);
@@ -263,7 +273,7 @@ export async function renderEjercicios(contenedor) {
     seccionEjercicios.appendChild(seccionPeso);
 
     async function cargarRutinasPeso() {
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         if (!usuario) {
             rutinasContainer.innerHTML = '<p class="peso__aviso">Inicia sesión para ver tus rutinas</p>';
             return;
@@ -321,7 +331,7 @@ export async function renderEjercicios(contenedor) {
     }
 
     async function mostrarFormularioPesos(rutina) {
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         try {
             const rutinaCompleta = await obtenerRutinaPorId(rutina.id);
             if (!rutinaCompleta || !rutinaCompleta.ejercicios || rutinaCompleta.ejercicios.length === 0) {
@@ -586,7 +596,7 @@ export async function renderEjercicios(contenedor) {
     }
 
     async function guardarPesosRutina(rutinaId, form) {
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         if (!usuario) return;
 
         let rutina;
@@ -883,7 +893,7 @@ export async function renderEjercicios(contenedor) {
     }
 
     async function abrirModalRutinas(ejercicio) {
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         if (!usuario) {
             alert('Debes estar registrado para añadir ejercicios a una rutina. Inicia sesión o regístrate.');
             return;
@@ -906,7 +916,7 @@ export async function renderEjercicios(contenedor) {
     }
 
     async function cargarSelectRutinas() {
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         if (!usuario) return;
 
         modalSelect.innerHTML = '<option value="" disabled selected>Elige una rutina...</option>';
@@ -943,7 +953,7 @@ export async function renderEjercicios(contenedor) {
         e.preventDefault();
         modalError.hidden = true;
 
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         if (!usuario) {
             modalError.textContent = 'Debes estar registrado';
             modalError.hidden = false;
@@ -1031,12 +1041,13 @@ export async function renderEjercicios(contenedor) {
         if (e.target === modalRutinas) cerrarModalRutinas();
     });
 
-    document.addEventListener('keydown', (e) => {
+    const onKeyDownEscape = (e) => {
         if (e.key === 'Escape') {
             if (!modalRutinas.classList.contains('modal--oculto')) cerrarModalRutinas();
             else if (detalle.style.visibility === 'visible') ocultarDetalle();
         }
-    });
+    };
+    document.addEventListener('keydown', onKeyDownEscape);
 
     function onRutinaActualizadaPesos() {
         cargarRutinasPeso();
@@ -1050,6 +1061,7 @@ export async function renderEjercicios(contenedor) {
             cancelada = true;
             pesosFormContainer.remove();
             document.removeEventListener('rutina-actualizada', onRutinaActualizadaPesos);
+            document.removeEventListener('keydown', onKeyDownEscape);
             destroyUI(contenedor);
         }
     };

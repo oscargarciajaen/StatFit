@@ -4,7 +4,17 @@
     var html = document.documentElement;
     var imagenes = null;
 
+    const RUTA_FAVICON_CLARO = "assets/statfit-icono-redondo-claro.png";
+    const RUTA_FAVICON_OSCURO = "assets/statfit-icono-redondo-oscuro.png";
+
+    function actualizarFavicon(tema) {
+        const enlace = document.querySelector("link[rel='icon']");
+        if (enlace === null) return;
+        enlace.setAttribute("href", tema === "oscuro" ? RUTA_FAVICON_OSCURO : RUTA_FAVICON_CLARO);
+    }
+
     function actualizarImagenes(tema) {
+        actualizarFavicon(tema);
         if (imagenes === null) return;
 
         if (tema === "oscuro") {

@@ -1,3 +1,5 @@
+import { obtenerUsuario, haySesion } from './sesion.js';
+
 export class Router {
     constructor(contenedorId) {
         this.contenedor = document.getElementById(contenedorId);
@@ -39,9 +41,9 @@ export class Router {
         let hash = location.hash.replace('#', '') || '/';
         const [ruta] = hash.split('?');
 
-        const haySesion = !!sessionStorage.getItem('usuario');
+        const sesionActiva = haySesion();
 
-        if ((ruta === '/login' || ruta === '/registro') && haySesion) {
+        if ((ruta === '/login' || ruta === '/registro') && sesionActiva) {
             location.hash = '#/perfil';
             return;
         }
@@ -69,7 +71,7 @@ export class Router {
         }
 
         if (rutaEncontrada.requiereSesion) {
-            const usuario = sessionStorage.getItem('usuario');
+            const usuario = obtenerUsuario();
             if (!usuario) {
                 sessionStorage.setItem('returnTo', hash);
                 location.hash = '#/login';

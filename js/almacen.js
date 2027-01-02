@@ -1,30 +1,17 @@
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+import { guardarSesion, guardarUsuario, cerrarSesion, tokenVigente, renovarToken, obtenerTokens, esErrorDeRed } from './sesion.js';
 
 const BASE = `${SUPABASE_URL}/rest/v1`;
 const AUTH_BASE = `${SUPABASE_URL}/auth/v1`;
-const TOKEN_KEY = 'supabase_token';
 
-function obtenerToken() {
-    try {
-        const raw = sessionStorage.getItem(TOKEN_KEY);
-        if (!raw) return null;
-        const data = JSON.parse(raw);
-        return data.access_token || null;
-    } catch {
-        return null;
-    }
-}
-
-function guardarToken(access_token) {
-    sessionStorage.setItem(TOKEN_KEY, JSON.stringify({ access_token }));
-}
-
-function eliminarToken() {
-    sessionStorage.removeItem(TOKEN_KEY);
-}
-
-function cabeceras(extra = {}) {
-    const token = obtenerToken();
+/**
+ * Construye las cabeceras de una petición autenticada. Renueva el token
+ * justo antes de enviar si ha caducado o le queda menos de un minuto.
+ * @param {Object} extra - Cabeceras adicionales (p. ej. Prefer).
+ * @returns {Promise<Object>}
+ */
+async function cabeceras(extra = {}) {
+    const token = await tokenVigente();
     return {
         apikey: SUPABASE_ANON_KEY,
         Authorization: `Bearer ${token || SUPABASE_ANON_KEY}`,
@@ -114,7 +101,7 @@ export async function obtenerTodos(coleccion, parametros) {
     if (query) {
         url = `${url}?${query}`;
     }
-    const respuesta = await fetchConAuth(url, { headers: cabeceras() });
+    const respuesta = await fetchConAuth(url, { headers: await cabeceras() });
     if (!respuesta.ok) {
         throw new Error(mensajeDeEstado(respuesta.status, `cargar los datos de ${coleccion}`));
     }
@@ -128,7 +115,7 @@ export async function obtenerTodos(coleccion, parametros) {
  * @returns {Promise<Object|undefined>}
  */
 export async function obtenerPorId(coleccion, id) {
-    const respuesta = await fetchConAuth(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, { headers: cabeceras() });
+    const respuesta = await fetchConAuth(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, { headers: await cabeceras() });
     if (respuesta.status === 404) {
         return undefined;
     }
@@ -148,7 +135,7 @@ export async function obtenerPorId(coleccion, id) {
 export async function crear(coleccion, dato) {
     const respuesta = await fetchConAuth(`${BASE}/${coleccion}`, {
         method: 'POST',
-        headers: cabeceras({ Prefer: 'return=representation' }),
+        headers: await cabeceras({ Prefer: 'return=representation' }),
         body: JSON.stringify(dato),
     });
 
@@ -170,7 +157,7 @@ export async function crear(coleccion, dato) {
 export async function actualizar(coleccion, id, dato) {
     const respuesta = await fetchConAuth(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, {
         method: 'PATCH',
-        headers: cabeceras({ Prefer: 'return=representation' }),
+        headers: await cabeceras({ Prefer: 'return=representation' }),
         body: JSON.stringify(dato),
     });
 
@@ -191,7 +178,7 @@ export async function actualizar(coleccion, id, dato) {
 export async function borrar(coleccion, id) {
     const respuesta = await fetchConAuth(`${BASE}/${coleccion}?id=eq.${encodeURIComponent(id)}`, {
         method: 'DELETE',
-        headers: cabeceras(),
+        headers: await cabeceras(),
     });
 
     if (!respuesta.ok) {
@@ -211,7 +198,7 @@ export async function obtenerRutinasPorUsuario(usuarioId) {
     const params = new URLSearchParams();
     params.set('usuario_id', `eq.${usuarioId}`);
     const respuesta = await fetchConAuth(`${BASE}/rutinas?${params.toString()}`, {
-        headers: cabeceras(),
+        headers: await cabeceras(),
     });
     if (!respuesta.ok) {
         throw new Error(mensajeDeEstado(respuesta.status, 'cargar tus rutinas'));
@@ -222,7 +209,7 @@ export async function obtenerRutinasPorUsuario(usuarioId) {
 export async function crearRutina(rutina) {
     const respuesta = await fetchConAuth(`${BASE}/rutinas`, {
         method: 'POST',
-        headers: cabeceras({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+        headers: await cabeceras({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
         body: JSON.stringify(rutina),
     });
     if (!respuesta.ok) {
@@ -233,7 +220,7 @@ export async function crearRutina(rutina) {
 }
 
 export async function obtenerRutinaPorId(id) {
-    const respuesta = await fetchConAuth(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, { headers: cabeceras() });
+    const respuesta = await fetchConAuth(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, { headers: await cabeceras() });
     if (respuesta.status === 404) {
         return undefined;
     }
@@ -247,7 +234,7 @@ export async function obtenerRutinaPorId(id) {
 export async function actualizarRutina(id, datos) {
     const respuesta = await fetchConAuth(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, {
         method: 'PATCH',
-        headers: cabeceras({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
+        headers: await cabeceras({ 'Content-Type': 'application/json', Prefer: 'return=representation' }),
         body: JSON.stringify(datos),
     });
     if (!respuesta.ok) {
@@ -260,7 +247,7 @@ export async function actualizarRutina(id, datos) {
 export async function borrarRutina(id) {
     const respuesta = await fetchConAuth(`${BASE}/rutinas?id=eq.${encodeURIComponent(id)}`, {
         method: 'DELETE',
-        headers: cabeceras(),
+        headers: await cabeceras(),
     });
     if (!respuesta.ok) {
         throw new Error(mensajeDeEstado(respuesta.status, 'borrar la rutina'));
@@ -286,7 +273,7 @@ export async function borrarEjercicioDeRutina(rutinaId, ejercicioIndex) {
  * @param {string} datos.fechaNacimiento
  * @returns {Promise<{usuario: Object, perfil: Object}>}
  */
-export async function registrarUsuario({ email, password, nombre, fechaNacimiento }) {
+export async function registrarUsuario({ email, password, nombre, fechaNacimiento, recordar = false }) {
     const respuesta = await fetch(`${AUTH_BASE}/signup`, {
         method: 'POST',
         headers: {
@@ -304,7 +291,13 @@ export async function registrarUsuario({ email, password, nombre, fechaNacimient
     if (!usuario) throw new Error('No se pudo crear el usuario');
 
     if (data.access_token) {
-        guardarToken(data.access_token);
+        guardarSesion({
+            usuario: { id: usuario.id, nombre, correo: email, fechaNacimiento },
+            access_token: data.access_token,
+            refresh_token: data.refresh_token,
+            expires_in: data.expires_in,
+            recordar,
+        });
         const perfil = await crear('usuarios', {
             id: usuario.id,
             nombre,
@@ -324,7 +317,7 @@ export async function registrarUsuario({ email, password, nombre, fechaNacimient
  * @param {string} datos.password
  * @returns {Promise<Object>} usuario autenticado
  */
-export async function iniciarSesion({ email, password }) {
+export async function iniciarSesion({ email, password, recordar = false }) {
     const respuesta = await fetch(`${AUTH_BASE}/token?grant_type=password`, {
         method: 'POST',
         headers: {
@@ -339,44 +332,58 @@ export async function iniciarSesion({ email, password }) {
     }
     const data = await respuesta.json();
     if (!data.access_token) throw new Error('No se obtuvo token de sesión');
-    guardarToken(data.access_token);
 
-    const perfil = await obtenerPorId('usuarios', data.user.id);
-    return { id: data.user.id, email: data.user.email, ...perfil };
+    guardarSesion({
+        usuario: { id: data.user.id, email: data.user.email },
+        access_token: data.access_token,
+        refresh_token: data.refresh_token,
+        expires_in: data.expires_in,
+        recordar,
+    });
+    // Si el perfil no carga, no se deja la sesión a medias
+    let perfil;
+    try {
+        perfil = await obtenerPorId('usuarios', data.user.id);
+    } catch (error) {
+        await cerrarSesion();
+        throw error;
+    }
+    const usuario = { id: data.user.id, email: data.user.email, ...perfil };
+    guardarUsuario(usuario);
+    return usuario;
 }
 
 /**
- * Cierra la sesión eliminando el token y los datos de sesión sensibles.
+ * Cierra la sesión: borra usuario, tokens y los datos del día de calorías.
  */
-export function cerrarSesion() {
-    eliminarToken();
-    sessionStorage.removeItem('usuario');
-    sessionStorage.removeItem('caloriasConsumidas');
-    sessionStorage.removeItem('caloriasGastadas');
-}
+export { cerrarSesion };
 
 /**
- * Limpia toda la sesión (token y datos de usuario) de sessionStorage.
+ * Limpia toda la sesión (alias de cerrarSesion).
  */
-export function limpiarSesion() {
-    eliminarToken();
-    sessionStorage.removeItem('usuario');
-    sessionStorage.removeItem('caloriasConsumidas');
-    sessionStorage.removeItem('caloriasGastadas');
+export async function limpiarSesion() {
+    await cerrarSesion();
 }
 
 /**
- * Ejecuta fetch y, si el servidor responde 401, limpia la sesión y redirige al login.
+ * Ejecuta fetch y, si el servidor responde 401, renueva el token y reintenta
+ * una sola vez; si sigue fallando, cierra la sesión y redirige al login.
  * @param {string|Request} input
  * @param {RequestInit} opts
  * @returns {Promise<Response>}
  */
 export async function fetchConAuth(input, opts = {}) {
-    const respuesta = await fetch(input, opts);
+    let respuesta = await fetch(input, opts);
     if (respuesta.status === 401) {
-        limpiarSesion();
-        location.hash = '#/login';
-        throw new Error('tu sesión ha caducado, vuelve a iniciar sesión');
+        const renovado = await renovarToken();
+        if (renovado) {
+            respuesta = await fetch(input, { ...opts, headers: { ...opts.headers, ...(await cabeceras()) } });
+        }
+        if (respuesta.status === 401) {
+            await cerrarSesion();
+            location.hash = '#/login';
+            throw new Error('tu sesión ha caducado, vuelve a iniciar sesión');
+        }
     }
     return respuesta;
 }
@@ -386,7 +393,8 @@ export async function fetchConAuth(input, opts = {}) {
  * @returns {string|null}
  */
 export function obtenerTokenSesion() {
-    return obtenerToken();
+    const tokens = obtenerTokens();
+    return tokens ? tokens.access_token : null;
 }
 
 /**
@@ -395,7 +403,7 @@ export function obtenerTokenSesion() {
  * @returns {string|null} Mensaje en español si es error de red, null en otro caso.
  */
 export function mensajeDeRed(error) {
-    if (error instanceof TypeError && /failed to fetch|network/i.test(error.message)) {
+    if (esErrorDeRed(error)) {
         return 'Sin conexión a internet. Comprueba la red e inténtalo de nuevo.';
     }
     return null;

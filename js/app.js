@@ -14,7 +14,7 @@ router.register('/', renderInicio);
 
 router.register('/ejercicios', renderEjercicios);
 
-router.register('/rutinas', renderRutinas);
+router.register('/rutinas', renderRutinas, { requiereSesion: true });
 
 router.register('/contacto', renderContacto);
 router.register('/registro', renderRegistro);
@@ -49,8 +49,10 @@ router.register('*', (contenedor) => {
     return { destruir() {} };
 });
 
-document.querySelector('.logo').addEventListener('click', () => {
-    location.hash = '#/';
+document.querySelectorAll('.logo').forEach((logo) => {
+    logo.addEventListener('click', () => {
+        location.hash = '#/';
+    });
 });
 
 router.iniciar();

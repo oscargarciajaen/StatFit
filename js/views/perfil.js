@@ -1,7 +1,7 @@
-import { cerrarSesion } from '../almacen.js';
+import { cerrarSesion, obtenerUsuario } from '../sesion.js';
 
 export async function renderPerfil(contenedor) {
-    const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+    const usuario = obtenerUsuario();
 
     const seccion = document.createElement('section');
     seccion.className = 'formularios formularios--perfil';
@@ -15,7 +15,7 @@ export async function renderPerfil(contenedor) {
 
     const logo = document.createElement('img');
     logo.className = 'formulario__logo';
-    logo.src = 'assets/logo.png';
+    logo.src = 'assets/statfit-insignia.png';
     logo.alt = 'Logo';
 
     const h1 = document.createElement('h1');
@@ -56,8 +56,8 @@ export async function renderPerfil(contenedor) {
     btnCerrar.id = 'btn-cerrar-sesion';
     btnCerrar.textContent = 'Cerrar sesión';
 
-    btnCerrar.addEventListener('click', () => {
-        cerrarSesion();
+    btnCerrar.addEventListener('click', async () => {
+        await cerrarSesion();
         sessionStorage.removeItem('usuario');
         location.hash = '#/login';
     });

@@ -3,7 +3,10 @@ const PARES = [
     { oscuro: "casaOscuro.png", claro: "casaClaro.png" },
     { oscuro: "gimnasioOscuro.png", claro: "gimnasio_Claro.png" },
     { oscuro: "iconoSesion.png", claro: "inicioSesionClaro.png" },
-    { oscuro: "torsoOscuro.png", claro: "torso_light.png" }
+    { oscuro: "torsoOscuro.png", claro: "torso_light.png" },
+    { oscuro: "statfit-logo-fondo-oscuro.png", claro: "statfit-logo-fondo-claro.png" },
+    { oscuro: "statfit-insignia.png", claro: "statfit-insignia-clara.png" },
+    { oscuro: "statfit-icono-redondo-oscuro.png", claro: "statfit-icono-redondo-claro.png" }
 ];
 
 function cambiarImagenes(de, a) {

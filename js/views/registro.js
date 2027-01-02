@@ -5,7 +5,7 @@ export async function renderRegistro(contenedor) {
         <section class="formularios__registro" aria-labelledby="titulo-registro">
             <form class="formulario formulario--registro" action="#" method="POST" novalidate>
                         <header class="formulario__cabecera">
-                            <img class="formulario__logo" src="assets/logo.png" alt="Logo">
+                            <img class="formulario__logo" src="assets/statfit-insignia.png" alt="Logo">
                             <h1 class="formulario__titulo" id="titulo-registro">Regístrate</h1>
                         </header>
 
@@ -37,12 +37,17 @@ export async function renderRegistro(contenedor) {
 
                         <article class="formulario__grupo">
                             <label class="formulario__etiqueta" for="fecha">Fecha de nacimiento</label>
-                            <input class="formulario__campo formulario__campo--fecha" type="date" id="fecha" name="fecha" max="2026-11-24" required>
+                            <input class="formulario__campo formulario__campo--fecha" type="date" id="fecha" name="fecha" required>
                         </article>
 
                         <article class="formulario__grupo formulario__grupo--condiciones">
                             <label class="formulario__etiqueta formulario__etiqueta--enLinea" for="condiciones">Acepto condiciones:</label>
                             <input class="formulario__casilla" type="checkbox" id="condiciones" name="condiciones" required>
+                        </article>
+
+                        <article class="formulario__grupo formulario__grupo--recordar">
+                            <label class="formulario__etiqueta formulario__etiqueta--enLinea" for="recordar">Recuérdame:</label>
+                            <input class="formulario__casilla" type="checkbox" id="recordar" name="recordar">
                         </article>
 
                         <button class="formulario__boton" type="submit">Registrarse</button>
@@ -74,6 +79,13 @@ export async function renderRegistro(contenedor) {
     const password = contenedor.querySelector("#password");
     const cpassword = contenedor.querySelector("#confirm-password");
     const fecha = contenedor.querySelector("#fecha");
+    const casillaRecordar = contenedor.querySelector("#recordar");
+
+    // La fecha máxima es siempre hoy (en hora local, formato aaaa-mm-dd)
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+    fecha.max = `${hoy.getFullYear()}-${mes}-${dia}`;
 
     const btnsMostrarPassword = contenedor.querySelectorAll(".formulario__btnMostrar");
     btnsMostrarPassword.forEach((btn, index) => {
@@ -341,19 +353,13 @@ export async function renderRegistro(contenedor) {
             boton.disabled = true;
             boton.textContent = "Registrando…";
             try {
-                const { perfil } = await registrarUsuario({
+                await registrarUsuario({
                     email: correo.value.trim(),
                     password: password.value.trim(),
                     nombre: nombre.value.trim(),
                     fechaNacimiento: fecha.value.trim(),
+                    recordar: casillaRecordar.checked,
                 });
-                const usuarioSesion = {
-                    id: perfil.id,
-                    nombre: perfil.nombre,
-                    correo: perfil.correo,
-                    fechaNacimiento: perfil.fecha_nacimiento,
-                };
-                sessionStorage.setItem("usuario", JSON.stringify(usuarioSesion));
                 vaciarFormulario();
                 setTimeout(() => {
                     const returnTo = sessionStorage.getItem("returnTo") || "#/";

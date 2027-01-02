@@ -5,7 +5,7 @@ export async function renderLogin(contenedor) {
             <section class="formularios__registro" aria-labelledby="titulo-login">
                 <form class="formulario formulario--login" action="#" method="POST" novalidate>
                     <header class="formulario__cabecera">
-                        <img class="formulario__logo" src="assets/logo.png" alt="Logo">
+                        <img class="formulario__logo" src="assets/statfit-insignia.png" alt="Logo">
                         <h1 class="formulario__titulo" id="titulo-login">Iniciar sesión</h1>
                     </header>
 
@@ -24,6 +24,11 @@ export async function renderLogin(contenedor) {
 
                     <p class="formulario__error" hidden></p>
                     <p class="formulario__exito" hidden></p>
+
+                    <article class="formulario__grupo formulario__grupo--recordar">
+                        <label class="formulario__etiqueta formulario__etiqueta--enLinea" for="recordar">Recuérdame</label>
+                        <input class="formulario__casilla" type="checkbox" id="recordar" name="recordar">
+                    </article>
 
                     <button class="formulario__boton" type="submit">Iniciar sesión</button>
 
@@ -44,6 +49,7 @@ export async function renderLogin(contenedor) {
     const password = contenedor.querySelector("#password");
     const btnMostrarPassword = contenedor.querySelector(".formulario__btnMostrar");
     const boton = contenedor.querySelector(".formulario__boton");
+    const casillaRecordar = contenedor.querySelector("#recordar");
 
     btnMostrarPassword.addEventListener("click", () => {
         const mostrar = password.type === "password";
@@ -105,14 +111,14 @@ export async function renderLogin(contenedor) {
             exitoLogin.hidden = true;
 
             try {
-                const usuario = await iniciarSesion({
+                await iniciarSesion({
                     email: correo.value.trim(),
                     password: password.value.trim(),
+                    recordar: casillaRecordar.checked,
                 });
                 errorLogin.hidden = true;
                 exitoLogin.hidden = false;
                 exitoLogin.textContent = "Acceso correcto";
-                sessionStorage.setItem("usuario", JSON.stringify(usuario));
                 vaciarFormulario();
                 setTimeout(() => {
                     const returnTo = sessionStorage.getItem("returnTo") || "#/";

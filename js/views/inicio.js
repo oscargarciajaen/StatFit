@@ -1,3 +1,5 @@
+import { obtenerUsuario, haySesion } from '../sesion.js';
+
 export function renderInicio(contenedor) {
     contenedor.innerHTML = '';
 
@@ -38,7 +40,7 @@ export function renderInicio(contenedor) {
     btnRegistro.textContent = 'Registrarse';
     const handlerRegistro = (e) => {
         e.preventDefault();
-        if (sessionStorage.getItem('usuario')) {
+        if (haySesion()) {
             location.hash = '#/perfil';
         } else {
             location.hash = '#/registro';
@@ -179,16 +181,9 @@ export function renderInicio(contenedor) {
         const gastado = parseFloat(sessionStorage.getItem('caloriasGastadas')) || 0;
 
         let meta = 0;
-        const usuarioGuardado = sessionStorage.getItem('usuario');
-        if (usuarioGuardado) {
-            try {
-                const usuario = JSON.parse(usuarioGuardado);
-                if (usuario && usuario.tdee) {
-                    meta = usuario.tdee;
-                }
-            } catch {
-                // dejar meta por defecto
-            }
+        const usuario = obtenerUsuario();
+        if (usuario && usuario.tdee) {
+            meta = usuario.tdee;
         }
 
         const neto = Math.max(0, consumido - gastado);

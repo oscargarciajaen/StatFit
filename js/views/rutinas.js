@@ -1,9 +1,10 @@
 import { obtenerRutinasPorUsuario, crearRutina, obtenerRutinaPorId, borrarEjercicioDeRutina, borrarRutina, mensajeDeRed } from '../almacen.js';
 import { implementarMusculos, mostrar, setRutinaObjetivo, init as initUI, destroy as destroyUI } from '../ui.js';
 import { obtenerEjercicioPorId, rutaImagen } from '../repdb.js';
+import { obtenerUsuario } from '../sesion.js';
 
 export async function renderRutinas(contenedor) {
-    const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+    const usuario = obtenerUsuario();
     if (!usuario) {
         location.hash = '#/login';
         return { destruir() {} };
@@ -109,6 +110,7 @@ export async function renderRutinas(contenedor) {
 
     let rutinaSeleccionadaId = null;
     let modoCrear = false;
+    let vieneDeTarjeta = false;
 
     async function handleNuevaRutinaTipo() {
         const tipo = sessionStorage.getItem('nuevaRutinaTipo');
@@ -133,8 +135,7 @@ export async function renderRutinas(contenedor) {
             await mostrarDetalleRutina(nuevaRutina.id);
             setRutinaObjetivo(nuevaRutina.id);
 
-            mostrar();
-            implementarMusculos();
+            vieneDeTarjeta = true;
         } catch {
             cargarRutinas();
         }
@@ -388,7 +389,9 @@ export async function renderRutinas(contenedor) {
         cargarRutinas();
     });
 
-    await cargarRutinas();
+    if (!vieneDeTarjeta) {
+        await cargarRutinas();
+    }
 
     return {
         destruir() {

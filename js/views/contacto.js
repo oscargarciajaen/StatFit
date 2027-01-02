@@ -1,5 +1,7 @@
+import { obtenerUsuario } from '../sesion.js';
+
 export async function renderContacto(contenedor) {
-    const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+    const usuario = obtenerUsuario();
     const estaLogueado = !!usuario;
 
     contenedor.innerHTML = `
@@ -7,8 +9,8 @@ export async function renderContacto(contenedor) {
         <section class="formularios__registro" aria-labelledby="titulo-contacto">
             <form class="formulario" action="#" method="POST" novalidate>
                     <header class="formulario__cabecera">
-                        <img class="formulario__logo" src="assets/logo.png" alt="Logo">
-                        <h1 class="formulario__titulo" id="titulo-contacto">Contacto</h1>
+                        <img class="formulario__logo" src="assets/statfit-insignia.png" alt="Logo">
+                        <h1 class="solo-lectores" id="titulo-contacto">Contacto</h1>
                     </header>
 
                     ${!estaLogueado ? `
@@ -301,7 +303,7 @@ export async function renderContacto(contenedor) {
             return;
         }
 
-        const usuario = JSON.parse(sessionStorage.getItem('usuario'));
+        const usuario = obtenerUsuario();
         const errorTelefono = validarTelefono(telefono, prefieroLlamada);
         if (errorTelefono !== null) mostrarErrorTelefono(errorTelefono);
 

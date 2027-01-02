@@ -134,6 +134,7 @@ export async function renderCalorias(contenedor) {
     // ---- Lógica TDEE ----
     const { validarNumero } = await import('../validacion.js');
     const { actualizar } = await import('../almacen.js');
+    const { guardarUsuario, obtenerUsuario } = await import('../sesion.js');
 
     const inputsNumero = contenedor.querySelectorAll('.datos__campo[type="number"]');
     const selectSexo = contenedor.querySelector('[name="sexo"]');
@@ -157,16 +158,8 @@ export async function renderCalorias(contenedor) {
         'Ganar músculo': 500,
     };
 
-    // Leer usuario de sessionStorage
-    const usuarioGuardado = sessionStorage.getItem('usuario');
-    let usuario = null;
-    if (usuarioGuardado) {
-        try {
-            usuario = JSON.parse(usuarioGuardado);
-        } catch {
-            usuario = null;
-        }
-    }
+    // Leer usuario de la sesión
+    let usuario = obtenerUsuario();
 
     // Pre-rellenar formulario si hay datos guardados en el usuario
     if (usuario) {
@@ -186,7 +179,7 @@ export async function renderCalorias(contenedor) {
             try {
                 const usuarioActualizado = await actualizar('usuarios', usuario.id, datosActualizados);
                 usuario = { ...usuario, ...usuarioActualizado };
-                sessionStorage.setItem('usuario', JSON.stringify(usuario));
+                guardarUsuario(usuario);
                 avisoNoGuardado.hidden = true;
             } catch (err) {
                 console.error('Error guardando calorías:', err);
@@ -290,7 +283,7 @@ export async function renderCalorias(contenedor) {
 
     function leerUsuario() {
         try {
-            return JSON.parse(sessionStorage.getItem('usuario') || 'null');
+            return obtenerUsuario();
         } catch {
             return null;
         }

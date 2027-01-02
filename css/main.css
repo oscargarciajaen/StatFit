@@ -118,6 +118,16 @@ body {
   cursor: not-allowed;
 }
 
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 .inicio {
   margin-top: var(--space-2xl);
   display: grid;
@@ -262,6 +272,9 @@ body {
   object-fit: contain;
   flex-shrink: 0;
 }
+.cabecera .logo--movil {
+  display: none;
+}
 .cabecera__navegador {
   display: flex;
   justify-content: center;
@@ -299,6 +312,12 @@ body {
     width: 3rem;
     height: 3rem;
     margin-left: 0;
+  }
+  .cabecera .logo:not(.logo--movil) {
+    display: none;
+  }
+  .cabecera .logo--movil {
+    display: block;
   }
   .cabecera__navegador {
     width: auto;
@@ -2301,7 +2320,7 @@ body {
   flex-direction: column;
   gap: 0.35rem;
 }
-.formulario__grupo--condiciones {
+.formulario__grupo--condiciones, .formulario__grupo--recordar {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -2347,10 +2366,33 @@ body {
   box-shadow: 0 0 0 0.15rem var(--color-error);
 }
 .formulario__casilla {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
   width: 1.1rem;
   height: 1.1rem;
-  accent-color: var(--color-primary);
+  margin: 0;
+  border: 0.125rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-on-surface);
   cursor: pointer;
+}
+.formulario__casilla:checked::after {
+  content: "";
+  width: 0.3rem;
+  height: 0.6rem;
+  border: solid var(--color-primary);
+  border-width: 0 0.15rem 0.15rem 0;
+  transform: translateY(-0.06rem) rotate(45deg);
+}
+.formulario__casilla:focus-visible {
+  outline: 0.125rem solid var(--color-primary);
+  outline-offset: 0.125rem;
+}
+.formulario__casilla:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 .formulario__error, .formulario__exito {
   margin-top: var(--space-xs);
@@ -2510,7 +2552,7 @@ body {
   .formulario__grupo {
     gap: 0.2rem;
   }
-  .formulario__grupo--condiciones {
+  .formulario__grupo--condiciones, .formulario__grupo--recordar {
     margin-top: 0;
   }
   .formulario__etiqueta {
